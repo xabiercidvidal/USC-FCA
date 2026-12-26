@@ -1,8 +1,6 @@
 # Table of contents, following the order of index.ipynb
 # Learn more at https://jupyterbook.org/customize/toc.html
-#
-# Not published yet (not listed in index.ipynb): Fourier.ipynb,
-# PDEs_notebook.ipynb, PDE_Fourier_more_exercises.ipynb
+# plus the Fourier and PDE notebooks
 
 format: jb-book
 root: index
@@ -42,6 +40,14 @@ parts:
         title: "NumPy and SciPy"
       - file: pandas
         title: "Pandas"
+  - caption: Fourier analysis and PDEs
+    chapters:
+      - file: Fourier
+        title: "Fourier series and transforms"
+      - file: PDEs_notebook
+        title: "Numerical methods for PDEs"
+      - file: PDE_Fourier_more_exercises
+        title: "More exercises on PDEs and Fourier"
   - caption: Shortcuts
     chapters:
       - file: shortcut_matplotlib1
