@@ -1,0 +1,1610 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Advanced Computational Physics &#8212; Física Computacional Avanzada - USC</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" href="_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/clipboard.min.js"></script>
+    <script src="_static/copybutton.js"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="_static/sphinx-thebe.js"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'sympy';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Advanced Computational Physics" href="numpy_scipy.html" />
+    <link rel="prev" title="Advanced Computational Physics" href="concurrency_parallelism.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Física Computacional Avanzada - USC</p>
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="index.html">
+                    Advanced Computational Physics
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Preparing the course</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="setup.html">About the materials of this course</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">More about Python</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="python_intro.html">Introduction</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Functional programming</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="about_functions.html">Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about_list_expressions.html">List comprehensions, iterators and generators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about_testing.html">Decorators and testing</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Object-oriented Python</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="classes_intro.html">Introduction to classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="classes.html">Implementation of classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="classes_inheritance.html">Inheritance, exceptions and testing classes</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Scientific Python</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="concurrency_parallelism.html">Subprocesses, concurrency and parallelism</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Symbolic computing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numpy_scipy.html">NumPy and SciPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pandas.html">Pandas</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Fourier analysis and PDEs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="Fourier.html">Fourier series and transforms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PDEs_notebook.html">Numerical Methods for PDEs</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="PDE_Fourier_more_exercises.html">More exercises on PDEs and Fourier</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Shortcuts</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="shortcut_matplotlib1.html">Matplotlib shortcut (1)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shortcut_matplotlib2.html">Matplotlib shortcut (2)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Cookbooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="cookbook_numpy.html">NumPy cookbook</a></li>
+
+
+
+
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="cookbook_pandas.html">Pandas cookbook</a></li>
+
+
+
+
+
+
+
+
+
+
+
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://mybinder.org/v2/gh/xabiercidvidal/USC-FCA/main?urlpath=tree/./sympy.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch onBinder"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img src="_static/images/logo_binder.svg">
+  </span>
+<span class="btn__text-container">Binder</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/xabiercidvidal/USC-FCA/blob/main/./sympy.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch onColab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img src="_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+<a href="https://github.com/xabiercidvidal/USC-FCA" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/sympy.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Advanced Computational Physics</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-about-python-functions-classes-and-symbolic-computing">More about Python: Functions, Classes and Symbolic computing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#symbolic-computing">Symbolic computing</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#x-cid-vidal"><em>X. Cid Vidal</em></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#usc-october-2025">USC, October 2025</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction-to-symbolic-computing">1. Introduction to symbolic computing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sympy">1.1 Sympy</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#symbols">1.2 Symbols</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simpify-evalf-and-lambdify">1.3 Simpify, evalf and Lambdify</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simplification">1.4 Simplification</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#derivative-and-integration">1.5 Derivative and integration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#matrices">1.6 Matrices</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#geometry">1.7 Geometry</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solvers">1.8 Solvers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#plotters">1.9 Plotters</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise">++ Exercise</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="advanced-computational-physics">
+<h1>Advanced Computational Physics<a class="headerlink" href="#advanced-computational-physics" title="Permalink to this heading">#</a></h1>
+<section id="more-about-python-functions-classes-and-symbolic-computing">
+<h2>More about Python: Functions, Classes and Symbolic computing<a class="headerlink" href="#more-about-python-functions-classes-and-symbolic-computing" title="Permalink to this heading">#</a></h2>
+<section id="symbolic-computing">
+<h3>Symbolic computing<a class="headerlink" href="#symbolic-computing" title="Permalink to this heading">#</a></h3>
+<section id="x-cid-vidal">
+<h4><em>X. Cid Vidal</em><a class="headerlink" href="#x-cid-vidal" title="Permalink to this heading">#</a></h4>
+</section>
+<section id="usc-october-2025">
+<h4>USC, October 2025<a class="headerlink" href="#usc-october-2025" title="Permalink to this heading">#</a></h4>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Last revision '</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">asctime</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Last revision  Sun Oct 12 22:22:10 2025
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="introduction-to-symbolic-computing">
+<h3>1. Introduction to symbolic computing<a class="headerlink" href="#introduction-to-symbolic-computing" title="Permalink to this heading">#</a></h3>
+<p>Symbolic computing is a very handy tool to manipulate math expressions symbolically, not numerically. With symbolic computing we can:</p>
+<ul class="simple">
+<li><p>Represent precise mathematical objects for exact manipulation.</p></li>
+<li><p>Perform tasks like simplification, differentiation, and integration symbolically.</p></li>
+<li><p>Handle complex math as that used in science and engineering.</p></li>
+</ul>
+<a class="reference internal image-reference" href="https://miro.medium.com/v2/resize:fit:563/1*DVd8MRxm1kYxwgucciLiXw.png"><img alt="drawing" src="https://miro.medium.com/v2/resize:fit:563/1*DVd8MRxm1kYxwgucciLiXw.png" style="width: 450px;" /></a>
+</section>
+<section id="sympy">
+<h3>1.1 Sympy<a class="headerlink" href="#sympy" title="Permalink to this heading">#</a></h3>
+<p>Sympy is the <strong>very powerful</strong> Python library for symbolic mathematics. It allows to perform various symbolic operations like algebra and calculus, supporting tasks such as simplification, differentiation, and integration.
+An excellent documentation can be found <a class="reference external" href="https://docs.sympy.org/latest/index.html">here</a>.
+Let’s see an example:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="nb">print</span> <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">12</span><span class="p">))</span>
+<span class="nb">print</span> <span class="p">(</span><span class="n">sympy</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">12</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>3.4641016151377544
+2*sqrt(3)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span>
+<span class="n">expr</span> <span class="o">=</span> <span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">x</span>
+<span class="n">exprd</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Unicode"</span><span class="p">)</span>
+<span class="n">pprint</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span><span class="n">use_unicode</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">pprint</span><span class="p">(</span><span class="n">exprd</span><span class="p">,</span><span class="n">use_unicode</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"LaTex"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">latex</span><span class="p">(</span><span class="n">expr</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">latex</span><span class="p">(</span><span class="n">exprd</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Unicode
+         2   
+2⋅x + sin (x)
+2⋅sin(x)⋅cos(x) + 2
+LaTex
+2 x + \sin^{2}{\left(x \right)}
+2 \sin{\left(x \right)} \cos{\left(x \right)} + 2
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="symbols">
+<h3>1.2 Symbols<a class="headerlink" href="#symbols" title="Permalink to this heading">#</a></h3>
+<p>The most crucial category within the SymPy library is the ‘Symbol’ class, which is essential for carrying out symbolic computations. The variables in SymPy are instances of the ‘Symbols’ class.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="kn">import</span> <span class="n">Symbol</span><span class="p">,</span> <span class="n">symbols</span>
+<span class="n">x</span><span class="o">=</span><span class="n">Symbol</span><span class="p">(</span><span class="s1">'x'</span><span class="p">)</span> 
+<span class="n">y</span><span class="o">=</span><span class="n">Symbol</span><span class="p">(</span><span class="s1">'y'</span><span class="p">)</span> 
+<span class="n">expr</span><span class="o">=</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="o">+</span><span class="n">y</span><span class="o">**</span><span class="mi">2</span> 
+<span class="n">expr</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle x^{2} + y^{2}\]</div>
+</div>
+</div>
+<p>Other definitions are possible</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="o">=</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'x y'</span><span class="p">)</span>
+<span class="n">c</span><span class="p">,</span><span class="n">d</span><span class="o">=</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'c,d'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">c</span><span class="p">,</span><span class="n">d</span><span class="p">)</span>
+<span class="c1">######</span>
+<span class="n">s</span><span class="o">=</span><span class="n">Symbol</span><span class="p">(</span><span class="s1">'side'</span><span class="p">)</span> 
+<span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="o">**</span><span class="mi">3</span><span class="p">)</span>
+<span class="c1">######</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'mark(1:4)'</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>x y c d
+side**3
+(mark1, mark2, mark3)
+</pre></div>
+</div>
+</div>
+</div>
+<p>One can easily replace a symbol by:</p>
+<p>a) another one</p>
+<p>b) an expression</p>
+<p>c) a number</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">expr</span><span class="o">=</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="o">+</span><span class="n">y</span><span class="o">**</span><span class="mi">2</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"expr0="</span><span class="p">)</span>
+<span class="n">pprint</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"expr1="</span><span class="p">)</span>
+<span class="n">pprint</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="n">x</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"expr2="</span><span class="p">)</span>
+<span class="n">pprint</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"expr3="</span><span class="p">)</span>
+<span class="n">pprint</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>expr0=
+ 2    2
+x  + y 
+expr1=
+   2
+2⋅x 
+expr2=
+ 2      2   
+x  + sin (x)
+expr3=
+13
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="simpify-evalf-and-lambdify">
+<h3>1.3 Simpify, evalf and Lambdify<a class="headerlink" href="#simpify-evalf-and-lambdify" title="Permalink to this heading">#</a></h3>
+<p>One cool feature of sympy is that it allows to parse a simple string and covert into a sympy expression</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">expr</span><span class="o">=</span><span class="s2">"x**2+3*x+2"</span> 
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">expr</span><span class="p">))</span>
+<span class="n">expr1</span><span class="o">=</span><span class="n">sympify</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span> 
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">expr1</span><span class="p">))</span>
+<span class="n">pprint</span><span class="p">(</span><span class="n">expr1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">expr1</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span>
+<span class="c1">## yet another example</span>
+<span class="n">pprint</span><span class="p">(</span><span class="n">sympify</span><span class="p">(</span><span class="s2">"10/5+4/2"</span><span class="p">,</span> <span class="n">evaluate</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;class 'str'&gt;
+&lt;class 'sympy.core.add.Add'&gt;
+ 2          
+x  + 3⋅x + 2
+6
+10   4
+── + ─
+5    2
+</pre></div>
+</div>
+</div>
+</div>
+<p>Let’s look at another example, now introducing evalf</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="o">=</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"a b"</span><span class="p">)</span>
+<span class="n">expr</span><span class="o">=</span><span class="n">sympify</span><span class="p">(</span><span class="s2">"a/b"</span><span class="p">)</span>
+<span class="c1">## evaluate the expression, with 20 digits of precision</span>
+<span class="n">expr</span><span class="o">.</span><span class="n">evalf</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="n">subs</span><span class="o">=</span><span class="p">{</span><span class="n">a</span><span class="p">:</span><span class="mi">100</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span><span class="mi">3</span><span class="p">})</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle 33.333333333333333333\]</div>
+</div>
+</div>
+<p>The opposite to sympify is done by Lambdify. It converts an expression into a python function!</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">expr</span><span class="o">=</span><span class="n">a</span><span class="o">**</span><span class="mi">2</span><span class="o">+</span><span class="n">b</span><span class="o">**</span><span class="mi">2</span> 
+<span class="n">f</span><span class="o">=</span><span class="n">lambdify</span><span class="p">([</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">],</span><span class="n">expr</span><span class="p">)</span> 
+<span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>13
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="simplification">
+<h3>1.4 Simplification<a class="headerlink" href="#simplification" title="Permalink to this heading">#</a></h3>
+<p>Sympy allows the manipulation of mathematical expressions: simplification, expansion, factorization…</p>
+<p>For instance, <strong>simplify</strong> just tries to <em>generally</em> arrive to the simplest form of mathematical expressions. <strong>Expand</strong> does the opposite</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span> 
+<span class="n">x</span><span class="o">=</span><span class="n">Symbol</span><span class="p">(</span><span class="s1">'x'</span><span class="p">)</span>
+<span class="n">expr</span><span class="o">=</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">cos</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> 
+<span class="nb">print</span><span class="p">(</span><span class="s2">"simplify"</span><span class="p">,</span><span class="n">expr</span><span class="p">,</span><span class="s1">'-&gt;'</span><span class="p">,</span><span class="n">simplify</span><span class="p">(</span><span class="n">expr</span><span class="p">))</span>
+<span class="c1">########</span>
+<span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="o">=</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'a b'</span><span class="p">)</span> 
+<span class="nb">print</span><span class="p">(</span><span class="s2">"expand: (a+b)**2"</span><span class="p">)</span>
+<span class="n">expand</span><span class="p">((</span><span class="n">a</span><span class="o">+</span><span class="n">b</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>simplify sin(x)**2 + cos(x)**2 -&gt; 1
+expand: (a+b)**2
+</pre></div>
+</div>
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle a^{2} + 2 a b + b^{2}\]</div>
+</div>
+</div>
+<p>Other methods for you to explore are <strong>factor</strong>, <strong>collect</strong>, <strong>cancel</strong>, <strong>trigsimp</strong>…</p>
+</section>
+<section id="derivative-and-integration">
+<h3>1.5 Derivative and integration<a class="headerlink" href="#derivative-and-integration" title="Permalink to this heading">#</a></h3>
+<p>This is one of the most handy aspects of sympy… Would have been useful in many undergrad courses! :-)</p>
+<p>The derivatives are just done with <strong>diff</strong>, where one needs to provide an expression and the variable we’re differentiating</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="kn">import</span> <span class="n">diff</span><span class="p">,</span> <span class="n">sin</span><span class="p">,</span> <span class="n">exp</span> 
+<span class="kn">from</span><span class="w"> </span><span class="nn">sympy.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">x</span><span class="p">,</span><span class="n">y</span> 
+<span class="n">expr</span><span class="o">=</span><span class="n">x</span><span class="o">*</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="o">*</span><span class="n">x</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span>
+<span class="n">pprint</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
+<span class="n">pprint</span><span class="p">(</span><span class="n">diff</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span><span class="n">x</span><span class="p">))</span>
+<span class="n">pprint</span><span class="p">(</span><span class="n">diff</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span><span class="n">y</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>     ⎛ 2⎞    
+x⋅sin⎝x ⎠ + 1
+   2    ⎛ 2⎞      ⎛ 2⎞
+2⋅x ⋅cos⎝x ⎠ + sin⎝x ⎠
+0
+</pre></div>
+</div>
+</div>
+</div>
+<p>One can also compute derivatives of higher order!</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">expr</span> <span class="o">=</span> <span class="n">x</span><span class="o">**</span><span class="mi">5</span>
+<span class="p">[</span><span class="n">diff</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">7</span><span class="p">)]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[5*x**4, 20*x**3, 60*x**2, 120*x, 120, 0]
+</pre></div>
+</div>
+</div>
+</div>
+<p>To integrate, the syntax is what you would expect: integrate(expression,variable) or integrate(expression,(variable,lower_limit,upper_limit))</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span> 
+<span class="n">x</span><span class="p">,</span><span class="n">y</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'x y'</span><span class="p">)</span> 
+<span class="n">expr</span><span class="o">=</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">x</span> <span class="o">+</span> <span class="mi">1</span> 
+<span class="n">integrate</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{x^{3}}{3} + \frac{x^{2}}{2} + x\]</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## a definite example, note notation for infinity</span>
+<span class="n">integrate</span><span class="p">(</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">),(</span><span class="n">x</span><span class="p">,</span><span class="o">-</span><span class="n">oo</span><span class="p">,</span><span class="n">oo</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \sqrt{\pi}\]</div>
+</div>
+</div>
+<p>You can also do n-dimensional integrals! Let’s get the volume of a radius 1 sphere</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">r</span><span class="p">,</span><span class="n">theta</span><span class="p">,</span><span class="n">phi</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s2">"r theta phi"</span><span class="p">)</span>
+<span class="n">integrate</span><span class="p">(</span><span class="n">r</span><span class="o">**</span><span class="mi">2</span><span class="o">*</span><span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">),(</span><span class="n">r</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">),(</span><span class="n">theta</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="n">pi</span><span class="p">),(</span><span class="n">phi</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="o">*</span><span class="n">pi</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{4 \pi}{3}\]</div>
+</div>
+</div>
+<p>Sympy also supports the well-know integral transforms</p>
+<ul class="simple">
+<li><p>laplace_transform</p></li>
+<li><p>fourier_transform</p></li>
+<li><p>sine_transform</p></li>
+<li><p>cosine_transform</p></li>
+<li><p>hankel_transform</p></li>
+</ul>
+<p>as well as other important operations, such as limits, Fourier series…</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">k</span> <span class="o">=</span> <span class="n">Symbol</span><span class="p">(</span><span class="s2">"k"</span><span class="p">)</span>
+<span class="c1">##piecewise function 0&lt;x,1&gt;x</span>
+<span class="n">f</span> <span class="o">=</span> <span class="n">Piecewise</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span><span class="n">x</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">),(</span><span class="mi">1</span><span class="p">,</span><span class="kc">True</span><span class="p">))</span>
+<span class="n">fourier_series</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="o">-</span><span class="n">pi</span><span class="p">,</span><span class="n">pi</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{2 \sin{\left(x \right)}}{\pi} + \frac{2 \sin{\left(3 x \right)}}{3 \pi} + \frac{1}{2} + \ldots\]</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">limit</span><span class="p">(</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">/</span><span class="n">x</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle 1\]</div>
+</div>
+</div>
+</section>
+<section id="matrices">
+<h3>1.6 Matrices<a class="headerlink" href="#matrices" title="Permalink to this heading">#</a></h3>
+<p>Matrices can also dealt with by sympy in a very intuitive way. It allows all sort of operations!</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sympy.matrices</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
+<span class="n">m</span><span class="o">=</span><span class="n">Matrix</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">3</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]])</span> 
+<span class="n">m</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\begin{split}\displaystyle \left[\begin{matrix}1 &amp; 2 &amp; 3\\2 &amp; 3 &amp; 1\\3 &amp; 0 &amp; 1\end{matrix}\right]\end{split}\]</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">dir</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>['C',
+ 'D',
+ 'H',
+ 'LDLdecomposition',
+ 'LDLsolve',
+ 'LUdecomposition',
+ 'LUdecompositionFF',
+ 'LUdecomposition_Simple',
+ 'LUsolve',
+ 'QRdecomposition',
+ 'QRsolve',
+ 'T',
+ '__abs__',
+ '__add__',
+ '__annotations__',
+ '__array__',
+ '__array_priority__',
+ '__class__',
+ '__delattr__',
+ '__dict__',
+ '__dir__',
+ '__doc__',
+ '__eq__',
+ '__format__',
+ '__ge__',
+ '__getattribute__',
+ '__getitem__',
+ '__gt__',
+ '__hash__',
+ '__init__',
+ '__init_subclass__',
+ '__le__',
+ '__len__',
+ '__lt__',
+ '__matmul__',
+ '__mod__',
+ '__module__',
+ '__mul__',
+ '__ne__',
+ '__neg__',
+ '__new__',
+ '__pow__',
+ '__radd__',
+ '__reduce__',
+ '__reduce_ex__',
+ '__repr__',
+ '__rmatmul__',
+ '__rmul__',
+ '__rsub__',
+ '__setattr__',
+ '__setitem__',
+ '__sizeof__',
+ '__slots__',
+ '__str__',
+ '__sub__',
+ '__subclasshook__',
+ '__truediv__',
+ '__weakref__',
+ '_class_priority',
+ '_diff_wrt',
+ '_dod_to_DomainMatrix',
+ '_eval_Abs',
+ '_eval_Mod',
+ '_eval_add',
+ '_eval_adjoint',
+ '_eval_applyfunc',
+ '_eval_as_real_imag',
+ '_eval_atoms',
+ '_eval_col_del',
+ '_eval_col_insert',
+ '_eval_col_join',
+ '_eval_col_op_add_multiple_to_other_col',
+ '_eval_col_op_multiply_col_by_const',
+ '_eval_col_op_swap',
+ '_eval_conjugate',
+ '_eval_derivative',
+ '_eval_det_bareiss',
+ '_eval_det_berkowitz',
+ '_eval_det_lu',
+ '_eval_determinant',
+ '_eval_diag',
+ '_eval_extract',
+ '_eval_eye',
+ '_eval_free_symbols',
+ '_eval_get_diag_blocks',
+ '_eval_has',
+ '_eval_inverse',
+ '_eval_is_Identity',
+ '_eval_is_anti_symmetric',
+ '_eval_is_diagonal',
+ '_eval_is_lower',
+ '_eval_is_lower_hessenberg',
+ '_eval_is_matrix_hermitian',
+ '_eval_is_symbolic',
+ '_eval_is_symmetric',
+ '_eval_is_upper_hessenberg',
+ '_eval_is_zero_matrix',
+ '_eval_jordan_block',
+ '_eval_matrix_exp_jblock',
+ '_eval_matrix_log_jblock',
+ '_eval_matrix_mul',
+ '_eval_matrix_mul_elementwise',
+ '_eval_matrix_rmul',
+ '_eval_ones',
+ '_eval_permute_cols',
+ '_eval_permute_rows',
+ '_eval_pow_by_cayley',
+ '_eval_pow_by_recursion',
+ '_eval_pow_by_recursion_dotprodsimp',
+ '_eval_row_del',
+ '_eval_row_insert',
+ '_eval_row_join',
+ '_eval_row_op_add_multiple_to_other_row',
+ '_eval_row_op_multiply_row_by_const',
+ '_eval_row_op_swap',
+ '_eval_scalar_mul',
+ '_eval_scalar_rmul',
+ '_eval_simplify',
+ '_eval_todok',
+ '_eval_tolist',
+ '_eval_trace',
+ '_eval_transpose',
+ '_eval_trigsimp',
+ '_eval_values',
+ '_eval_vec',
+ '_eval_vech',
+ '_eval_wilkinson',
+ '_eval_zeros',
+ '_flat_list_to_DomainMatrix',
+ '_format_str',
+ '_fromrep',
+ '_handle_creation_inputs',
+ '_handle_ndarray',
+ '_has_nonnegative_diagonals',
+ '_has_positive_diagonals',
+ '_legacy_array_dot',
+ '_mat',
+ '_matrix_pow_by_jordan_blocks',
+ '_new',
+ '_normalize_op_args',
+ '_op_priority',
+ '_rep',
+ '_repr_disabled',
+ '_repr_latex_',
+ '_repr_png_',
+ '_repr_svg_',
+ '_sage_',
+ '_setitem',
+ '_simplify',
+ '_smat_to_DomainMatrix',
+ '_sympify',
+ '_unify_element_sympy',
+ 'add',
+ 'adjoint',
+ 'adjugate',
+ 'analytic_func',
+ 'applyfunc',
+ 'as_immutable',
+ 'as_mutable',
+ 'as_real_imag',
+ 'atoms',
+ 'berkowitz',
+ 'berkowitz_charpoly',
+ 'berkowitz_det',
+ 'berkowitz_eigenvals',
+ 'berkowitz_minors',
+ 'bidiagonal_decomposition',
+ 'bidiagonalize',
+ 'charpoly',
+ 'cholesky',
+ 'cholesky_solve',
+ 'cofactor',
+ 'cofactorMatrix',
+ 'cofactor_matrix',
+ 'col',
+ 'col_del',
+ 'col_insert',
+ 'col_join',
+ 'col_op',
+ 'col_swap',
+ 'cols',
+ 'columnspace',
+ 'companion',
+ 'condition_number',
+ 'conjugate',
+ 'connected_components',
+ 'connected_components_decomposition',
+ 'copy',
+ 'copyin_list',
+ 'copyin_matrix',
+ 'cross',
+ 'det',
+ 'det_LU_decomposition',
+ 'det_bareis',
+ 'diag',
+ 'diagonal',
+ 'diagonal_solve',
+ 'diagonalize',
+ 'diff',
+ 'doit',
+ 'dot',
+ 'dual',
+ 'echelon_form',
+ 'eigenvals',
+ 'eigenvects',
+ 'elementary_col_op',
+ 'elementary_row_op',
+ 'equals',
+ 'evalf',
+ 'exp',
+ 'expand',
+ 'extract',
+ 'eye',
+ 'fill',
+ 'flat',
+ 'free_symbols',
+ 'gauss_jordan_solve',
+ 'get_diag_blocks',
+ 'has',
+ 'hstack',
+ 'integrate',
+ 'inv',
+ 'inv_mod',
+ 'inverse_ADJ',
+ 'inverse_BLOCK',
+ 'inverse_CH',
+ 'inverse_GE',
+ 'inverse_LDL',
+ 'inverse_LU',
+ 'inverse_QR',
+ 'irregular',
+ 'is_Identity',
+ 'is_Matrix',
+ 'is_MatrixExpr',
+ 'is_anti_symmetric',
+ 'is_diagonal',
+ 'is_diagonalizable',
+ 'is_echelon',
+ 'is_hermitian',
+ 'is_indefinite',
+ 'is_lower',
+ 'is_lower_hessenberg',
+ 'is_negative_definite',
+ 'is_negative_semidefinite',
+ 'is_nilpotent',
+ 'is_positive_definite',
+ 'is_positive_semidefinite',
+ 'is_square',
+ 'is_strongly_diagonally_dominant',
+ 'is_symbolic',
+ 'is_symmetric',
+ 'is_upper',
+ 'is_upper_hessenberg',
+ 'is_weakly_diagonally_dominant',
+ 'is_zero',
+ 'is_zero_matrix',
+ 'jacobian',
+ 'jordan_block',
+ 'jordan_cell',
+ 'jordan_cells',
+ 'jordan_form',
+ 'key2bounds',
+ 'key2ij',
+ 'kind',
+ 'left_eigenvects',
+ 'limit',
+ 'log',
+ 'lower_triangular',
+ 'lower_triangular_solve',
+ 'minor',
+ 'minorEntry',
+ 'minorMatrix',
+ 'minor_submatrix',
+ 'multiply',
+ 'multiply_elementwise',
+ 'n',
+ 'norm',
+ 'normalized',
+ 'nullspace',
+ 'one',
+ 'ones',
+ 'orthogonalize',
+ 'per',
+ 'permute',
+ 'permuteBkwd',
+ 'permuteFwd',
+ 'permute_cols',
+ 'permute_rows',
+ 'pinv',
+ 'pinv_solve',
+ 'pow',
+ 'print_nonzero',
+ 'project',
+ 'rank',
+ 'rank_decomposition',
+ 'refine',
+ 'replace',
+ 'reshape',
+ 'rmultiply',
+ 'rot90',
+ 'row',
+ 'row_del',
+ 'row_insert',
+ 'row_join',
+ 'row_op',
+ 'row_swap',
+ 'rows',
+ 'rowspace',
+ 'rref',
+ 'shape',
+ 'simplify',
+ 'singular_value_decomposition',
+ 'singular_values',
+ 'solve',
+ 'solve_least_squares',
+ 'strongly_connected_components',
+ 'strongly_connected_components_decomposition',
+ 'subs',
+ 'table',
+ 'todod',
+ 'todok',
+ 'tolist',
+ 'trace',
+ 'transpose',
+ 'upper_hessenberg_decomposition',
+ 'upper_triangular',
+ 'upper_triangular_solve',
+ 'values',
+ 'vec',
+ 'vech',
+ 'vstack',
+ 'wilkinson',
+ 'xreplace',
+ 'zero',
+ 'zeros',
+ 'zip_row_op']
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m</span><span class="o">.</span><span class="n">inv</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\begin{split}\displaystyle \left[\begin{matrix}- \frac{3}{22} &amp; \frac{1}{11} &amp; \frac{7}{22}\\- \frac{1}{22} &amp; \frac{4}{11} &amp; - \frac{5}{22}\\\frac{9}{22} &amp; - \frac{3}{11} &amp; \frac{1}{22}\end{matrix}\right]\end{split}\]</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m2</span><span class="o">=</span><span class="n">Matrix</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">3</span><span class="p">],[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]])</span>
+<span class="n">m</span><span class="o">+</span><span class="n">m2</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\begin{split}\displaystyle \left[\begin{matrix}1 &amp; 6 &amp; 6\\4 &amp; 3 &amp; 2\\4 &amp; 0 &amp; 2\end{matrix}\right]\end{split}\]</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m</span><span class="o">*</span><span class="n">m2</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\begin{split}\displaystyle \left[\begin{matrix}7 &amp; 4 &amp; 8\\7 &amp; 8 &amp; 10\\1 &amp; 12 &amp; 10\end{matrix}\right]\end{split}\]</div>
+</div>
+</div>
+</section>
+<section id="geometry">
+<h3>1.7 Geometry<a class="headerlink" href="#geometry" title="Permalink to this heading">#</a></h3>
+<p>The geometry module is very handy to deal with 2D or even 3D entities!</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sympy.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span> 
+<span class="kn">from</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span> 
+<span class="n">x</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span> 
+<span class="n">y</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span> 
+<span class="n">z</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mi">4</span><span class="p">)</span> 
+<span class="nb">print</span><span class="p">(</span><span class="n">Point</span><span class="o">.</span><span class="n">is_collinear</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">z</span><span class="p">))</span>
+<span class="c1">######</span>
+<span class="n">x</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span> 
+<span class="n">y</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span> 
+<span class="n">z</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span> 
+<span class="nb">print</span><span class="p">(</span><span class="n">Point</span><span class="o">.</span><span class="n">is_collinear</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">z</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>True
+False
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sympy.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span><span class="p">,</span> <span class="n">Line</span> 
+<span class="n">p1</span><span class="p">,</span> <span class="n">p2</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">),</span> <span class="n">Point</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span> 
+<span class="n">l1</span><span class="o">=</span><span class="n">Line</span><span class="p">(</span><span class="n">p1</span><span class="p">,</span><span class="n">p2</span><span class="p">)</span>
+<span class="n">l2</span><span class="o">=</span><span class="n">Line</span><span class="p">(</span><span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">),</span> <span class="n">Point</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">5</span><span class="p">))</span> 
+<span class="n">l1</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">l2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[Point2D(5/2, 5/2)]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## yet another example...</span>
+<span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">z</span><span class="o">=</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'x y z'</span><span class="p">)</span> 
+<span class="n">p</span><span class="o">=</span><span class="n">Point</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">z</span><span class="p">)</span> 
+<span class="n">p</span><span class="o">.</span><span class="n">distance</span><span class="p">(</span><span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \sqrt{x^{2} + y^{2} + z^{2}}\]</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## and one more</span>
+<span class="n">c1</span> <span class="o">=</span> <span class="n">Circle</span><span class="p">(</span><span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">c1</span><span class="o">.</span><span class="n">equation</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle x^{2} + y^{2} - 25\]</div>
+</div>
+</div>
+</section>
+<section id="solvers">
+<h3>1.8 Solvers<a class="headerlink" href="#solvers" title="Permalink to this heading">#</a></h3>
+<p>Sympy also provides a number of solvers, useful to deal with linear or non linear systems. They can provide numeric or algebraic solutions.
+By default, the solvers provide a solution assuming an expr equals 0.
+The easiest solves are <strong>solve</strong> and <strong>nsolve</strong>. Nsolve just works numerically!</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="n">x</span><span class="p">,</span><span class="n">y</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s2">"x y"</span><span class="p">)</span>
+<span class="c1">## solve the expression x**2-y**2=0, where the variable is y</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sols for y are:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">solve</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="o">-</span><span class="n">y</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span><span class="n">y</span><span class="p">))</span>
+
+<span class="c1">## now numerically</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sols for x are:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">solve</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="o">-</span><span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="n">x</span><span class="p">))</span>
+
+
+
+<span class="c1">## more complex case</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sols for x are:"</span><span class="p">)</span>
+<span class="c1">### note, the third argument is an initial value to start looking around</span>
+<span class="n">expr</span><span class="o">=</span><span class="n">log</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">-</span><span class="n">x</span><span class="o">+</span><span class="mi">6</span>
+<span class="n">res</span><span class="o">=</span><span class="n">nsolve</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"test"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">res</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sols for y are:
+[-x, x]
+sols for x are:
+[1]
+sols for x are:
+8.09071740515548
+test
+4.44089209850063e-16
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>linsolve</strong> allows to solve a set of linear equations</p>
+<p>\begin{cases}
+&amp; x-y=1 \
+&amp; x+y=2
+\end{cases}</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">res</span> <span class="o">=</span> <span class="n">linsolve</span><span class="p">([</span><span class="n">x</span><span class="o">-</span><span class="n">y</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="n">x</span><span class="o">+</span><span class="n">y</span><span class="o">-</span><span class="mi">2</span><span class="p">],(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">))</span>
+<span class="n">res</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{3}{2}\]</div>
+</div>
+</div>
+<p><strong>nonlinesolve</strong> works for other cases</p>
+<p>\begin{cases}
+&amp; a^2+a=0 \
+&amp; a-b=0
+\end{cases}</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="o">=</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'a b'</span><span class="p">)</span> 
+<span class="n">nonlinsolve</span><span class="p">([</span><span class="n">a</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">a</span><span class="p">,</span> <span class="n">a</span> <span class="o">-</span> <span class="n">b</span><span class="p">],</span> <span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \left\{\left( -1, \  -1\right), \left( 0, \  0\right)\right\}\]</div>
+</div>
+</div>
+<p>One can even solve differential equations with <strong>dsolve</strong>!!
+It’s fairly easy, let’s try to solve</p>
+<p><span class="math notranslate nohighlight">\(f(x)-f'(x)=sin(x)\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="o">=</span><span class="n">Symbol</span><span class="p">(</span><span class="s1">'x'</span><span class="p">)</span> 
+<span class="n">f</span><span class="o">=</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'f'</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="n">Function</span><span class="p">)</span> 
+<span class="n">dsolve</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">-</span><span class="n">diff</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="n">x</span><span class="p">)</span><span class="o">-</span> <span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle f{\left(x \right)} = C_{1} e^{x} + \frac{\sin{\left(x \right)}}{2} + \frac{\cos{\left(x \right)}}{2}\]</div>
+</div>
+</div>
+</section>
+<section id="plotters">
+<h3>1.9 Plotters<a class="headerlink" href="#plotters" title="Permalink to this heading">#</a></h3>
+<p>Together with matplotlib, sympy can also plot expressions!
+Let’s see some examples</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sympy.plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot</span> 
+<span class="kn">from</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span> 
+<span class="n">x</span><span class="o">=</span><span class="n">Symbol</span><span class="p">(</span><span class="s1">'x'</span><span class="p">)</span> 
+<span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">line_color</span><span class="o">=</span><span class="s1">'red'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/f7b983e9634f27620b098f74278d9ef86b95b49a1c91626d530f8003076b842f.png" src="_images/f7b983e9634f27620b098f74278d9ef86b95b49a1c91626d530f8003076b842f.png" />
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;sympy.plotting.plot.Plot at 0x12b353ed0&gt;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot</span><span class="p">(</span> <span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="n">cos</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">-</span><span class="n">pi</span><span class="p">,</span> <span class="n">pi</span><span class="p">),</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"x (m)"</span><span class="p">,</span><span class="n">ylabel</span><span class="o">=</span><span class="s2">"something"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/ca41555d02e95536f2723c334790dedd2fe87e0f4d0ff7d7cd0b3b43598ff3ba.png" src="_images/ca41555d02e95536f2723c334790dedd2fe87e0f4d0ff7d7cd0b3b43598ff3ba.png" />
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;sympy.plotting.plot.Plot at 0x10d9a5e90&gt;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sympy.plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot3d</span> 
+<span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="o">=</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'x y'</span><span class="p">)</span> 
+<span class="n">plot3d</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="o">+</span><span class="n">y</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">,</span><span class="mi">10</span><span class="p">),</span> <span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">,</span><span class="mi">10</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/499ea773f169fdb479e0f85b61e85bf05b29f236901ad7cac973b31a5dc8a6dd.png" src="_images/499ea773f169fdb479e0f85b61e85bf05b29f236901ad7cac973b31a5dc8a6dd.png" />
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;sympy.plotting.plot.Plot at 0x13f496910&gt;
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exercises">
+<h3>Exercises<a class="headerlink" href="#exercises" title="Permalink to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Create a symbol x and an expression <span class="math notranslate nohighlight">\(f = x^2 + 2x - 3\)</span>. Then, find the value of f when x = 5.</p></li>
+<li><p>Factor the polynomial <span class="math notranslate nohighlight">\(x^3 - 3x^2 + 2x - 6\)</span> and find its roots.</p></li>
+<li><p>Integrate the function <span class="math notranslate nohighlight">\(sin(x)cos(x)\)</span> with respect to x, both generally and in the interval <span class="math notranslate nohighlight">\(-\pi,\pi\)</span></p></li>
+<li><p>Solve the system of equations <span class="math notranslate nohighlight">\(2x + 3y = 5, 3x - 2y = 7\)</span> for x and y</p></li>
+<li><p>Create a 2x2 matrix A = [[1, 2], [3, 4]] and find its inverse, determinant, and eigenvalues.</p></li>
+</ol>
+</section>
+<section id="exercise">
+<h3>++ Exercise<a class="headerlink" href="#exercise" title="Permalink to this heading">#</a></h3>
+<p>I really love Audi cars, so I am seriously considering to build a small gold keychain of the Audi logo.</p>
+<a class="reference internal image-reference" href="https://media.printables.com/media/prints/639027/images/5050615_37130c9e-4c22-45c9-b13c-16489c50498b_3d2be0fe-c9c7-417d-9594-d251d58ffb59/audi-symbol.png"><img alt="drawing" src="https://media.printables.com/media/prints/639027/images/5050615_37130c9e-4c22-45c9-b13c-16489c50498b_3d2be0fe-c9c7-417d-9594-d251d58ffb59/audi-symbol.png" style="width: 250px;" /></a>
+<p>Each outer ring would have an outer radius of 3/4 cm, and an inner radius of <span class="math notranslate nohighlight">\(\sqrt{7}/4\)</span> cm, and the center of each ring would be located at -2,-1,0 and 1 cm. Then the thickness of the keychain would be 0.5 cm. Could you please use sympy to:</p>
+<ol class="arabic simple">
+<li><p>Parameterize the rings</p></li>
+<li><p>Plot them</p></li>
+<li><p>Obtain the combined volume of all the rings (you can neglect the intersections)</p></li>
+<li><p>Provide me with an estimate of the price, assuming the cost of gold to be 59 €/g and its density 19.32 g/cm<span class="math notranslate nohighlight">\(^3\)</span></p></li>
+</ol>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="concurrency_parallelism.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Advanced Computational Physics</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="numpy_scipy.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Advanced Computational Physics</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-about-python-functions-classes-and-symbolic-computing">More about Python: Functions, Classes and Symbolic computing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#symbolic-computing">Symbolic computing</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#x-cid-vidal"><em>X. Cid Vidal</em></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#usc-october-2025">USC, October 2025</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction-to-symbolic-computing">1. Introduction to symbolic computing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sympy">1.1 Sympy</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#symbols">1.2 Symbols</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simpify-evalf-and-lambdify">1.3 Simpify, evalf and Lambdify</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simplification">1.4 Simplification</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#derivative-and-integration">1.5 Derivative and integration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#matrices">1.6 Matrices</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#geometry">1.7 Geometry</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solvers">1.8 Solvers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#plotters">1.9 Plotters</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise">++ Exercise</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Xabier Cid Vidal, J. Ángel Hernando Morata
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1137 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Advanced Computational Physics &#8212; Física Computacional Avanzada - USC</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" href="_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/clipboard.min.js"></script>
+    <script src="_static/copybutton.js"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="_static/sphinx-thebe.js"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'classes_inheritance';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Advanced Computational Physics" href="concurrency_parallelism.html" />
+    <link rel="prev" title="Advanced Computational Physics" href="classes.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Física Computacional Avanzada - USC</p>
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="index.html">
+                    Advanced Computational Physics
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Preparing the course</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="setup.html">About the materials of this course</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">More about Python</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="python_intro.html">Introduction</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Functional programming</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="about_functions.html">Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about_list_expressions.html">List comprehensions, iterators and generators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about_testing.html">Decorators and testing</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Object-oriented Python</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="classes_intro.html">Introduction to classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="classes.html">Implementation of classes</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Inheritance, exceptions and testing classes</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Scientific Python</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="concurrency_parallelism.html">Subprocesses, concurrency and parallelism</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sympy.html">Symbolic computing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numpy_scipy.html">NumPy and SciPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pandas.html">Pandas</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Fourier analysis and PDEs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="Fourier.html">Fourier series and transforms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PDEs_notebook.html">Numerical Methods for PDEs</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="PDE_Fourier_more_exercises.html">More exercises on PDEs and Fourier</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Shortcuts</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="shortcut_matplotlib1.html">Matplotlib shortcut (1)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shortcut_matplotlib2.html">Matplotlib shortcut (2)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Cookbooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="cookbook_numpy.html">NumPy cookbook</a></li>
+
+
+
+
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="cookbook_pandas.html">Pandas cookbook</a></li>
+
+
+
+
+
+
+
+
+
+
+
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://mybinder.org/v2/gh/xabiercidvidal/USC-FCA/main?urlpath=tree/./classes_inheritance.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch onBinder"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img src="_static/images/logo_binder.svg">
+  </span>
+<span class="btn__text-container">Binder</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/xabiercidvidal/USC-FCA/blob/main/./classes_inheritance.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch onColab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img src="_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+<a href="https://github.com/xabiercidvidal/USC-FCA" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/classes_inheritance.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Advanced Computational Physics</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-about-python-functions-classes-and-symbolic-computing">More about Python: Functions, Classes and Symbolic computing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#object-oriented-python-inheritance-exceptions-and-testing-classes">Object oriented python: Inheritance, exceptions and testing classes</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#x-cid-vidal-j-a-hernando-morata-in-collaboration-with-g-martinez-lema-m-kekic"><em>X. Cid Vidal, J.A. Hernando Morata</em>, in collaboration with <em>G. Martínez-Lema</em>, <em>M. Kekic</em>.</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#usc-october-2026">USC, October 2026</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inheritance">1. Inheritance</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#concept-of-inheritance">1.1 Concept of inheritance</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interface-and-base-class">1.2 Interface and base class</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an-example-shapes">1.3 An example: shapes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#extending-the-builtin-classes">1.4 Extending the builtin classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-note-about-interfaces-in-python">1.5 A note about interfaces in Python</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-classes">2. Data classes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exceptions">3. Exceptions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exceptions-are-classes">3.1 Exceptions are classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#raising-exceptions">3.2 Raising exceptions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-classes">4. Testing classes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="advanced-computational-physics">
+<h1>Advanced Computational Physics<a class="headerlink" href="#advanced-computational-physics" title="Permalink to this heading">#</a></h1>
+<section id="more-about-python-functions-classes-and-symbolic-computing">
+<h2>More about Python: Functions, Classes and Symbolic computing<a class="headerlink" href="#more-about-python-functions-classes-and-symbolic-computing" title="Permalink to this heading">#</a></h2>
+<section id="object-oriented-python-inheritance-exceptions-and-testing-classes">
+<h3>Object oriented python: Inheritance, exceptions and testing classes<a class="headerlink" href="#object-oriented-python-inheritance-exceptions-and-testing-classes" title="Permalink to this heading">#</a></h3>
+<section id="x-cid-vidal-j-a-hernando-morata-in-collaboration-with-g-martinez-lema-m-kekic">
+<h4><em>X. Cid Vidal, J.A. Hernando Morata</em>, in collaboration with <em>G. Martínez-Lema</em>, <em>M. Kekic</em>.<a class="headerlink" href="#x-cid-vidal-j-a-hernando-morata-in-collaboration-with-g-martinez-lema-m-kekic" title="Permalink to this heading">#</a></h4>
+</section>
+<section id="usc-october-2026">
+<h4>USC, October 2026<a class="headerlink" href="#usc-october-2026" title="Permalink to this heading">#</a></h4>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">' Last revision '</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">asctime</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> Last revision  Sat Oct  3 21:53:23 2026
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="inheritance">
+<h2>1. Inheritance<a class="headerlink" href="#inheritance" title="Permalink to this heading">#</a></h2>
+<section id="concept-of-inheritance">
+<h3>1.1 Concept of inheritance<a class="headerlink" href="#concept-of-inheritance" title="Permalink to this heading">#</a></h3>
+<p>The next figure shows a tree of vehicles. All of them are vehicles, but the boat, of course, has no wheels. A bike or a car are wheeled vehicles. But a car has a motor and bikes don’t.</p>
+<a class="reference internal image-reference" href="_images/classes_inheritance.jpeg"><img alt="_images/classes_inheritance.jpeg" src="_images/classes_inheritance.jpeg" style="width: 500px; height: 400px;" /></a>
+<p><strong>Inheritance</strong> in <strong>Object Oriented</strong> (OO) languages allows you to set a tree of dependences between classes.</p>
+<p>The attributes and methods of the mother class are inherited by the daughter classes, which are called <strong>derived classes</strong>. A derived class can add new methods, or modify (<em>override</em>) the methods of its mother. For example, a vehicle class can have a method <em>run()</em>, and each derived class can override it to define its maximum speed, or the medium on which it runs.</p>
+<p>Consider the matrix class. A square matrix, with the same number of rows and columns, is a specific case of a general matrix: it derives from the matrix class.</p>
+<p>Inheritance allows you to write code at different levels. There is a basic code that runs on all kinds of vehicles, a more specific code that runs only on bicycles, and other that runs only on cars. If you have a code that runs on vehicles, and you create a new vehicle class, for example a train, the code will also run for trains! This makes the code reusable.</p>
+<p>Inheritance is fundamental in some languages, for example C++. It is less central in Python, thanks to duck typing (see section 1.5), but we use it all the time without noticing: for example, all the exceptions are a tree of derived classes (section 3).</p>
+</section>
+<section id="interface-and-base-class">
+<h3>1.2 Interface and base class<a class="headerlink" href="#interface-and-base-class" title="Permalink to this heading">#</a></h3>
+<p>There are two kinds of primordial mother classes: <strong>interfaces</strong> and <strong>base classes</strong>. The difference between both is their use.</p>
+<p>We define an <em>interface</em> when we want to enforce that the derived classes have a given set of methods. The methods of an interface are <em>abstract</em>: they do nothing, the derived classes must implement them.</p>
+<p>We are used to interfaces in the real world. Electricity plugs have well defined <em>hardware</em> interfaces. In Continental Europe plugs have two cylindrical pins; unfortunately the U.K. plugs are different, the pins are flat! Europe and the U.K. do not share the same interface, and we need an adapter when we travel to the U.K.!</p>
+<a class="reference internal image-reference" href="https://images.squarespace-cdn.com/content/v1/5243143fe4b07ea3b53954f0/1389124577039-94NM388FC4QWD5Z6ZEMZ/bgui_largekit.jpg"><img alt="drawing" src="https://images.squarespace-cdn.com/content/v1/5243143fe4b07ea3b53954f0/1389124577039-94NM388FC4QWD5Z6ZEMZ/bgui_largekit.jpg" style="width: 450px;" /></a>
+<p>A <em>base class</em> is a class expected to have some derived classes, whose methods are implemented: they provide a basic behaviour. The derived classes can change that behaviour, if they need to.</p>
+<p>In Python, the module <em>abc</em> (abstract base classes) allows us to mix both: a class deriving from <em>ABC</em> can have <em>abstract methods</em>, marked with the decorator <em>&#64;abstractmethod</em>, and also normal methods.</p>
+</section>
+<section id="an-example-shapes">
+<h3>1.3 An example: shapes<a class="headerlink" href="#an-example-shapes" title="Permalink to this heading">#</a></h3>
+<p>The following <em>Shape</em> class defines the methods we expect in any shape: <em>perimeter()</em> and <em>area()</em>. They are abstract.</p>
+<p>It also has a normal method, <em>describe()</em>, that uses them: it works for any shape, even if it does not know how to compute its area!</p>
+<p>There are two derived classes, <em>Disk</em> and <em>Rectangle</em>, that implement these methods, and a third one, <em>Square</em>, that derives from <em>Rectangle</em>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Shape</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" base class for 2D shapes</span>
+<span class="sd">    """</span>
+
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">perimeter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" returns the perimeter of the shape</span>
+<span class="sd">        """</span>
+
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" returns the area of the shape</span>
+<span class="sd">        """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" returns a string with the name, the area and the perimeter</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s1">: area = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">area</span><span class="p">()</span><span class="si">:</span><span class="s1">.4g</span><span class="si">}</span><span class="s1">, perimeter = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">perimeter</span><span class="p">()</span><span class="si">:</span><span class="s1">.4g</span><span class="si">}</span><span class="s1">'</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Disk</span><span class="p">(</span><span class="n">Shape</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Disk Shape class</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">radius</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">radius</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'the radius must be positive, not </span><span class="si">{</span><span class="n">radius</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">radius</span> <span class="o">=</span> <span class="n">radius</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">perimeter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="mf">2.</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">radius</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="o">**</span><span class="mi">2</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Rectangle</span><span class="p">(</span><span class="n">Shape</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Rectangle Shape class</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">width</span>  <span class="o">=</span> <span class="n">width</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">height</span> <span class="o">=</span> <span class="n">height</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">perimeter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="mf">2.</span> <span class="o">*</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Square</span><span class="p">(</span><span class="n">Rectangle</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Square Shape class</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">size</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The syntax to define a derived class is to put the name of the mother class between parentheses: <em>class DerivedClass(MotherClass):</em>.</p>
+<p><em>Disk</em> and <em>Rectangle</em> derive from <em>Shape</em>. They have constructors and implement the abstract methods. <em>Disk</em> also checks that its radius is positive (section 3).</p>
+<p><em>Square</em> derives from <em>Rectangle</em>. Its constructor calls the constructor of <em>Rectangle</em>, via <em>super()</em>, which gives access to the methods of the mother class. <em>Square</em> reuses the methods <em>perimeter()</em> and <em>area()</em> of <em>Rectangle</em>: they do not need to be implemented again! And all of them inherit <em>describe()</em> from <em>Shape</em>.</p>
+<p>In the next cell, we construct a disk, a rectangle and a square, and compute their total area. The loop does not need to know which kind of shape each object is (this is called <em>polymorphism</em>):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">shapes</span> <span class="o">=</span> <span class="p">[</span><span class="n">Disk</span><span class="p">(</span><span class="mf">1.</span><span class="p">),</span> <span class="n">Rectangle</span><span class="p">(</span><span class="mf">2.</span><span class="p">,</span> <span class="mf">3.</span><span class="p">),</span> <span class="n">Square</span><span class="p">(</span><span class="mf">2.</span><span class="p">)]</span>
+
+<span class="k">for</span> <span class="n">shape</span> <span class="ow">in</span> <span class="n">shapes</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">shape</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Total area'</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">shape</span><span class="o">.</span><span class="n">area</span><span class="p">()</span> <span class="k">for</span> <span class="n">shape</span> <span class="ow">in</span> <span class="n">shapes</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Disk: area = 3.142, perimeter = 6.283
+Rectangle: area = 6, perimeter = 10
+Square: area = 4, perimeter = 8
+Total area 13.141592653589793
+</pre></div>
+</div>
+</div>
+</div>
+<p>A square is a rectangle, and also a shape. The attribute <em>__mro__</em> (method resolution order) shows where Python looks for a method, from the class to its ancestors:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">square</span> <span class="o">=</span> <span class="n">Square</span><span class="p">(</span><span class="mf">2.</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">square</span><span class="p">,</span> <span class="n">Rectangle</span><span class="p">),</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">square</span><span class="p">,</span> <span class="n">Shape</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">Square</span><span class="o">.</span><span class="vm">__mro__</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>True True
+(&lt;class '__main__.Square'&gt;, &lt;class '__main__.Rectangle'&gt;, &lt;class '__main__.Shape'&gt;, &lt;class 'abc.ABC'&gt;, &lt;class 'object'&gt;)
+</pre></div>
+</div>
+</div>
+</div>
+<p>A class with abstract methods that are not implemented cannot be instantiated. This is how the interface is enforced:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Triangle</span><span class="p">(</span><span class="n">Shape</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sides</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">perimeter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sides</span><span class="p">)</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">Triangle</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'TypeError:'</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>TypeError: Can't instantiate abstract class Triangle without an implementation for abstract method 'area'
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="extending-the-builtin-classes">
+<h3>1.4 Extending the builtin classes<a class="headerlink" href="#extending-the-builtin-classes" title="Permalink to this heading">#</a></h3>
+<p>We can also derive from the builtin classes, to extend them. In this example, we inherit from <em>list</em> and add some extra functionality:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Mylist</span><span class="p">(</span><span class="nb">list</span><span class="p">):</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">order</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">reverse</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="n">Mylist</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'my list  '</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="s1">', is of type '</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+
+<span class="n">xc</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">order</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'my order '</span><span class="p">,</span> <span class="n">xc</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>my list   [1, 2, 3, 4] , is of type  &lt;class '__main__.Mylist'&gt;
+my order  [4, 3, 2, 1]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="a-note-about-interfaces-in-python">
+<h3>1.5 A note about interfaces in Python<a class="headerlink" href="#a-note-about-interfaces-in-python" title="Permalink to this heading">#</a></h3>
+<p>Consider the case where <em>Disk</em> and <em>Rectangle</em> did not inherit from <em>Shape</em>, but still implemented the methods <em>perimeter()</em> and <em>area()</em>. Does the loop over the shapes still work?</p>
+<p>Yes! For <em>shape.area()</em> to work, the only requirement is that <em>shape</em> has an <em>area()</em> method (duck typing). It does not need to derive from <em>Shape</em>.</p>
+<p>In Python, interfaces and abstract classes are a tool to organize the code, to remind us and other developers which methods must be implemented, and to share common methods like <em>describe()</em>.</p>
+</section>
+</section>
+<section id="data-classes">
+<h2>2. Data classes<a class="headerlink" href="#data-classes" title="Permalink to this heading">#</a></h2>
+<p>Many classes are mostly containers of data, with a constructor that just sets the attributes. The decorator <em>&#64;dataclass</em> writes the <em>__init__</em>, <em>__repr__</em> and <em>__eq__</em> methods for us, from the class attributes and their type hints:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Particle</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">""" a particle with a name, a mass (in MeV) and a charge</span>
+<span class="sd">    """</span>
+    <span class="n">name</span>   <span class="p">:</span> <span class="nb">str</span>
+    <span class="n">mass</span>   <span class="p">:</span> <span class="nb">float</span>
+    <span class="n">charge</span> <span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_charged</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">charge</span> <span class="o">!=</span> <span class="mi">0</span>
+
+<span class="n">electron</span> <span class="o">=</span> <span class="n">Particle</span><span class="p">(</span><span class="s1">'electron'</span><span class="p">,</span> <span class="mf">0.511</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">electron</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">electron</span> <span class="o">==</span> <span class="n">Particle</span><span class="p">(</span><span class="s1">'electron'</span><span class="p">,</span> <span class="mf">0.511</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">electron</span><span class="o">.</span><span class="n">is_charged</span><span class="p">())</span>
+<span class="n">Particle</span><span class="p">(</span><span class="s1">'neutron'</span><span class="p">,</span> <span class="mf">939.57</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Particle(name='electron', mass=0.511, charge=-1)
+True True
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Particle(name='neutron', mass=939.57, charge=0)
+</pre></div>
+</div>
+</div>
+</div>
+<p>Remember that type hints are not enforced at runtime: <em>Particle(‘electron’, ‘light’)</em> does not raise any error.</p>
+<p><em>&#64;dataclass(frozen=True)</em> makes the objects immutable, like <em>complex</em>: their attributes cannot be changed after construction.</p>
+</section>
+<section id="exceptions">
+<h2>3. Exceptions<a class="headerlink" href="#exceptions" title="Permalink to this heading">#</a></h2>
+<section id="exceptions-are-classes">
+<h3>3.1 Exceptions are classes<a class="headerlink" href="#exceptions-are-classes" title="Permalink to this heading">#</a></h3>
+<p>The exceptions are a tree of derived classes (see the <a class="reference external" href="https://docs.python.org/3/library/exceptions.html#exception-hierarchy">exception hierarchy</a> in the documentation). For example, <em>ZeroDivisionError</em> derives from <em>ArithmeticError</em>, which derives from <em>Exception</em>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="ne">ZeroDivisionError</span><span class="o">.</span><span class="vm">__mro__</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(&lt;class 'ZeroDivisionError'&gt;, &lt;class 'ArithmeticError'&gt;, &lt;class 'Exception'&gt;, &lt;class 'BaseException'&gt;, &lt;class 'object'&gt;)
+</pre></div>
+</div>
+</div>
+</div>
+<p>When catching exceptions, you can decide to catch the derived class or the mother class. Let’s see it with the following example:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">x</span><span class="o">/</span><span class="n">y</span>
+<span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">' Division by zero! '</span><span class="p">)</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">x</span><span class="o">/</span><span class="n">y</span>
+<span class="k">except</span> <span class="ne">ArithmeticError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">' Arithmetic Error! '</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> Division by zero! 
+ Arithmetic Error! 
+</pre></div>
+</div>
+</div>
+</div>
+<p>The complete syntax is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="o">...</span>                  <span class="c1"># code that can fail</span>
+<span class="k">except</span> <span class="n">SomeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="o">...</span>                  <span class="c1"># executed if SomeError (or a derived class) is raised</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="o">...</span>                  <span class="c1"># executed if there was no exception</span>
+<span class="k">finally</span><span class="p">:</span>
+    <span class="o">...</span>                  <span class="c1"># always executed (e.g., to close a file)</span>
+</pre></div>
+</div>
+<p>Catch only the exceptions you expect. A bare <em>except:</em> also catches the errors in your own code, and hides them.</p>
+</section>
+<section id="raising-exceptions">
+<h3>3.2 Raising exceptions<a class="headerlink" href="#raising-exceptions" title="Permalink to this heading">#</a></h3>
+<p><em>raise</em> signals an error. Choose the builtin exception that describes the problem: <em>ValueError</em> for a wrong value (a negative radius), <em>TypeError</em> for a wrong type, <em>IndexError</em>, <em>KeyError</em>… and give a useful message:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="n">Disk</span><span class="p">(</span><span class="o">-</span><span class="mf">1.</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'ValueError:'</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ValueError: the radius must be positive, not -1.0
+</pre></div>
+</div>
+</div>
+</div>
+<p>You can implement your own exception class, derived for example from <em>ZeroDivisionError</em>. Whoever catches <em>ZeroDivisionError</em> (or <em>ArithmeticError</em>) will also catch it:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ToleranceDivisionError</span><span class="p">(</span><span class="ne">ZeroDivisionError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" division by a number too close to zero</span>
+<span class="sd">    """</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">divide</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">tol</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ToleranceDivisionError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'|</span><span class="si">{</span><span class="n">y</span><span class="si">}</span><span class="s1">| is smaller than </span><span class="si">{</span><span class="n">tol</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">x</span> <span class="o">/</span> <span class="n">y</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">divide</span><span class="p">(</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">1e-15</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ZeroDivisionError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="s1">':'</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ToleranceDivisionError : |1e-15| is smaller than 1e-06
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="testing-classes">
+<h2>4. Testing classes<a class="headerlink" href="#testing-classes" title="Permalink to this heading">#</a></h2>
+<p>Let’s put the shapes in a module, and write tests for them with pytest (see the notebook about testing):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> shapes.py
+<span class="sd">""" 2D shapes """</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Shape</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" base class for 2D shapes</span>
+<span class="sd">    """</span>
+
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">perimeter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" returns the perimeter of the shape</span>
+<span class="sd">        """</span>
+
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" returns the area of the shape</span>
+<span class="sd">        """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" returns a string with the name, the area and the perimeter</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s1">: area = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">area</span><span class="p">()</span><span class="si">:</span><span class="s1">.4g</span><span class="si">}</span><span class="s1">, perimeter = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">perimeter</span><span class="p">()</span><span class="si">:</span><span class="s1">.4g</span><span class="si">}</span><span class="s1">'</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Disk</span><span class="p">(</span><span class="n">Shape</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Disk Shape class</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">radius</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">radius</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'the radius must be positive, not </span><span class="si">{</span><span class="n">radius</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">radius</span> <span class="o">=</span> <span class="n">radius</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">perimeter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="mf">2.</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">radius</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">radius</span><span class="o">**</span><span class="mi">2</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Rectangle</span><span class="p">(</span><span class="n">Shape</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Rectangle Shape class</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">width</span>  <span class="o">=</span> <span class="n">width</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">height</span> <span class="o">=</span> <span class="n">height</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">perimeter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="mf">2.</span> <span class="o">*</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Square</span><span class="p">(</span><span class="n">Rectangle</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Square Shape class</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">size</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Writing shapes.py
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> test_shapes.py
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Disk</span><span class="p">,</span> <span class="n">Rectangle</span><span class="p">,</span> <span class="n">Square</span>
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s1">'shape, area, perimeter'</span><span class="p">,</span> <span class="p">[(</span><span class="n">Disk</span><span class="p">(</span><span class="mf">1.</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">),</span>
+                                                    <span class="p">(</span><span class="n">Rectangle</span><span class="p">(</span><span class="mf">2.</span><span class="p">,</span> <span class="mf">3.</span><span class="p">),</span> <span class="mf">6.</span><span class="p">,</span> <span class="mf">10.</span><span class="p">),</span>
+                                                    <span class="p">(</span><span class="n">Square</span><span class="p">(</span><span class="mf">2.</span><span class="p">),</span> <span class="mf">4.</span><span class="p">,</span> <span class="mf">8.</span><span class="p">)])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_known_values</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">area</span><span class="p">,</span> <span class="n">perimeter</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="n">shape</span><span class="o">.</span><span class="n">area</span><span class="p">()</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="n">area</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">shape</span><span class="o">.</span><span class="n">perimeter</span><span class="p">()</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="n">perimeter</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_area_scaling</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">Disk</span><span class="p">(</span><span class="mf">3.</span><span class="p">)</span><span class="o">.</span><span class="n">area</span><span class="p">()</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mi">9</span> <span class="o">*</span> <span class="n">Disk</span><span class="p">(</span><span class="mf">1.</span><span class="p">)</span><span class="o">.</span><span class="n">area</span><span class="p">())</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_square_is_rectangle</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">Square</span><span class="p">(</span><span class="mf">3.</span><span class="p">)</span><span class="o">.</span><span class="n">area</span><span class="p">()</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="n">Rectangle</span><span class="p">(</span><span class="mf">3.</span><span class="p">,</span> <span class="mf">3.</span><span class="p">)</span><span class="o">.</span><span class="n">area</span><span class="p">())</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_negative_radius</span><span class="p">():</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+        <span class="n">Disk</span><span class="p">(</span><span class="o">-</span><span class="mf">1.</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Writing test_shapes.py
+</pre></div>
+</div>
+</div>
+</div>
+<p><em>pytest.raises</em> is used with <em>with</em>: the test passes only if the code inside the block raises a <em>ValueError</em>.</p>
+<p><em>&#64;pytest.mark.parametrize</em> runs the same test for objects of different classes: it works thanks to polymorphism.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="o">!{</span>sys.executable<span class="o">}</span><span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>test_shapes.py
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Green">......                                                                   [100%]</span>
+<span class=" -Color -Color-Bold -Color-Bold-Green">6 passed</span><span class=" -Color -Color-Green"> in 0.02s</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Permalink to this heading">#</a></h2>
+<ul class="simple">
+<li><p>A derived class, <em>class Derived(Mother):</em>, inherits the attributes and methods of its mother class. It can add new methods, or override them. <em>super()</em> gives access to the methods of the mother class.</p></li>
+<li><p>Abstract base classes (<em>abc.ABC</em>, <em>&#64;abstractmethod</em>) define interfaces: the derived classes must implement the abstract methods.</p></li>
+<li><p><em>&#64;dataclass</em> writes the constructor, <em>__repr__</em> and <em>__eq__</em> of classes that mainly hold data.</p></li>
+<li><p>Exceptions are classes. Catching a mother class also catches its derived classes. Raise the builtin exception that describes the error, or derive your own.</p></li>
+<li><p><em>pytest.raises</em> checks that the code raises an exception.</p></li>
+</ul>
+<section id="exercises">
+<h3>Exercises<a class="headerlink" href="#exercises" title="Permalink to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Testing the <em>Vector</em> class of the previous notebook.</p>
+<ul class="simple">
+<li><p>Write it into a module <em><a class="reference external" href="http://myvector.py">myvector.py</a></em> (with <em>%%writefile</em>), and make it raise a <em>ValueError</em> when two vectors of different dimension are added or subtracted.</p></li>
+<li><p>Write a file <em>test_myvector.py</em> with tests for some algebraic properties: <span class="math notranslate nohighlight">\(u + v = v + u\)</span>, <span class="math notranslate nohighlight">\(v - v = 0\)</span>, <span class="math notranslate nohighlight">\(2v = v + v\)</span>, <span class="math notranslate nohighlight">\(|v|^2 = v \cdot v\)</span>, and the scalar product of two orthogonal vectors is zero. Use <em>pytest.raises</em> to test the <em>ValueError</em>, and <em>&#64;pytest.mark.parametrize</em> to run the tests for several vectors. Run them with pytest.</p></li>
+</ul>
+</li>
+<li><p>Potentials. Write an abstract base class <em>Potential1D</em>, with an abstract method <em>V(x)</em> (the potential energy), and a normal method <em>force(x, h=1e-5)</em> that computes <span class="math notranslate nohighlight">\(F = -dV/dx\)</span> with a central difference (notebook about functions).</p>
+<ul class="simple">
+<li><p>Derive the classes <em>Harmonic(k)</em>, with <span class="math notranslate nohighlight">\(V = k x^2 / 2\)</span>, and <em>Gravity(m, g=9.81)</em>, with <span class="math notranslate nohighlight">\(V = m g x\)</span>. Their constructors must raise a <em>ValueError</em> if <span class="math notranslate nohighlight">\(k \le 0\)</span> or <span class="math notranslate nohighlight">\(m \le 0\)</span>.</p></li>
+<li><p>Check the forces against the analytical results, <span class="math notranslate nohighlight">\(F = -kx\)</span> and <span class="math notranslate nohighlight">\(F = -mg\)</span>, at a few points. Notice that you wrote <em>force()</em> only once!</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="classes.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Advanced Computational Physics</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="concurrency_parallelism.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Advanced Computational Physics</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-about-python-functions-classes-and-symbolic-computing">More about Python: Functions, Classes and Symbolic computing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#object-oriented-python-inheritance-exceptions-and-testing-classes">Object oriented python: Inheritance, exceptions and testing classes</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#x-cid-vidal-j-a-hernando-morata-in-collaboration-with-g-martinez-lema-m-kekic"><em>X. Cid Vidal, J.A. Hernando Morata</em>, in collaboration with <em>G. Martínez-Lema</em>, <em>M. Kekic</em>.</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#usc-october-2026">USC, October 2026</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inheritance">1. Inheritance</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#concept-of-inheritance">1.1 Concept of inheritance</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interface-and-base-class">1.2 Interface and base class</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an-example-shapes">1.3 An example: shapes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#extending-the-builtin-classes">1.4 Extending the builtin classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-note-about-interfaces-in-python">1.5 A note about interfaces in Python</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-classes">2. Data classes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exceptions">3. Exceptions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exceptions-are-classes">3.1 Exceptions are classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#raising-exceptions">3.2 Raising exceptions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-classes">4. Testing classes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Xabier Cid Vidal, J. Ángel Hernando Morata
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

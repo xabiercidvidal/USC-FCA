@@ -1,0 +1,1137 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Advanced Computational Physics &#8212; Física Computacional Avanzada - USC</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" href="_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/clipboard.min.js"></script>
+    <script src="_static/copybutton.js"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="_static/sphinx-thebe.js"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'about_testing';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Advanced Computational Physics" href="classes_intro.html" />
+    <link rel="prev" title="Advanced Computational Physics" href="about_list_expressions.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Física Computacional Avanzada - USC</p>
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="index.html">
+                    Advanced Computational Physics
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Preparing the course</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="setup.html">About the materials of this course</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">More about Python</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="python_intro.html">Introduction</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Functional programming</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="about_functions.html">Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about_list_expressions.html">List comprehensions, iterators and generators</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Decorators and testing</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Object-oriented Python</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="classes_intro.html">Introduction to classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="classes.html">Implementation of classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="classes_inheritance.html">Inheritance, exceptions and testing classes</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Scientific Python</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="concurrency_parallelism.html">Subprocesses, concurrency and parallelism</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sympy.html">Symbolic computing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numpy_scipy.html">NumPy and SciPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pandas.html">Pandas</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Fourier analysis and PDEs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="Fourier.html">Fourier series and transforms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PDEs_notebook.html">Numerical Methods for PDEs</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="PDE_Fourier_more_exercises.html">More exercises on PDEs and Fourier</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Shortcuts</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="shortcut_matplotlib1.html">Matplotlib shortcut (1)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shortcut_matplotlib2.html">Matplotlib shortcut (2)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Cookbooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="cookbook_numpy.html">NumPy cookbook</a></li>
+
+
+
+
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="cookbook_pandas.html">Pandas cookbook</a></li>
+
+
+
+
+
+
+
+
+
+
+
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://mybinder.org/v2/gh/xabiercidvidal/USC-FCA/main?urlpath=tree/./about_testing.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch onBinder"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img src="_static/images/logo_binder.svg">
+  </span>
+<span class="btn__text-container">Binder</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/xabiercidvidal/USC-FCA/blob/main/./about_testing.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch onColab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img src="_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+<a href="https://github.com/xabiercidvidal/USC-FCA" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/about_testing.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Advanced Computational Physics</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-about-python-functions-classes-and-symbolic-computing">More about Python: Functions, Classes and Symbolic computing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#functional-programming-decorators-and-a-primer-on-testing">Functional programming: Decorators and a primer on testing</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#x-cid-vidal-j-a-hernando-morata-in-collaboration-with-g-martinez-lema-m-kekic"><em>X. Cid Vidal, J.A. Hernando Morata</em>, in collaboration with <em>G. Martínez-Lema</em>, <em>M. Kekic</em>.</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#usc-october-2026">USC, October 2026</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#decorators">1. Decorators</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-a-decorator">1.1 What is a decorator?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-general-decorator-args-and-kwargs">1.2 A general decorator: <em>*args</em> and <em>**kwargs</em></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#decorators-in-the-standard-library">1.3 Decorators in the standard library</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#testing">2. Testing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-a-function">2.1 Testing a function</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-importance-of-testing">2.2 The importance of testing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-numerical-code">2.3 Testing numerical code</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pytest">2.4 Pytest</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="advanced-computational-physics">
+<h1>Advanced Computational Physics<a class="headerlink" href="#advanced-computational-physics" title="Permalink to this heading">#</a></h1>
+<section id="more-about-python-functions-classes-and-symbolic-computing">
+<h2>More about Python: Functions, Classes and Symbolic computing<a class="headerlink" href="#more-about-python-functions-classes-and-symbolic-computing" title="Permalink to this heading">#</a></h2>
+<section id="functional-programming-decorators-and-a-primer-on-testing">
+<h3>Functional programming: Decorators and a primer on testing<a class="headerlink" href="#functional-programming-decorators-and-a-primer-on-testing" title="Permalink to this heading">#</a></h3>
+<section id="x-cid-vidal-j-a-hernando-morata-in-collaboration-with-g-martinez-lema-m-kekic">
+<h4><em>X. Cid Vidal, J.A. Hernando Morata</em>, in collaboration with <em>G. Martínez-Lema</em>, <em>M. Kekic</em>.<a class="headerlink" href="#x-cid-vidal-j-a-hernando-morata-in-collaboration-with-g-martinez-lema-m-kekic" title="Permalink to this heading">#</a></h4>
+</section>
+<section id="usc-october-2026">
+<h4>USC, October 2026<a class="headerlink" href="#usc-october-2026" title="Permalink to this heading">#</a></h4>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span> 
+<span class="nb">print</span><span class="p">(</span><span class="s1">' Last revision '</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">asctime</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> Last revision  Sat Oct  3 22:12:59 2026
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># general imports</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>This notebook has two parts:</p>
+<ol class="arabic simple">
+<li><p><strong>Decorators</strong>: functions that modify other functions. We already know the ingredients from the notebook about functions: functions passed as arguments, functions returned by functions, and closures.</p></li>
+<li><p><strong>Testing</strong>: how to check that a function does what it is expected to do, and the <em>pytest</em> module.</p></li>
+</ol>
+</section>
+</section>
+</section>
+<section id="decorators">
+<h2>1. Decorators<a class="headerlink" href="#decorators" title="Permalink to this heading">#</a></h2>
+<section id="what-is-a-decorator">
+<h3>1.1 What is a decorator?<a class="headerlink" href="#what-is-a-decorator" title="Permalink to this heading">#</a></h3>
+<p>A decorator is a function that takes a function and returns a new one, usually a closure that adds some behaviour to the original function.</p>
+<p>Python has a special syntax for it:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@decorator</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">function</span><span class="p">():</span>
+    <span class="o">...</span>
+</pre></div>
+</div>
+<p>is exactly the same as</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">function</span><span class="p">():</span>
+    <span class="o">...</span>
+<span class="n">function</span> <span class="o">=</span> <span class="n">decorator</span><span class="p">(</span><span class="n">function</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">add_initial_symbol</span><span class="p">(</span><span class="n">function</span><span class="p">):</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">decorate</span><span class="p">():</span> <span class="k">return</span> <span class="s1">'&gt; '</span> <span class="o">+</span>  <span class="n">function</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">decorate</span>
+
+<span class="nd">@add_initial_symbol</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">hello</span><span class="p">():</span>
+
+    <span class="k">return</span> <span class="s1">'hello'</span>
+
+<span class="n">hello</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'&gt; hello'
+</pre></div>
+</div>
+</div>
+</div>
+<p>First we define the decorator <em>add_initial_symbol</em>, which returns a new function, <em>decorate</em>. The line <em>&#64;add_initial_symbol</em> on top of the definition of <em>hello</em> replaces <em>hello</em> by that new function.</p>
+<p>The name <em>hello</em> now refers to <em>decorate</em>, which calls the original <em>hello</em> and adds a symbol to its result.</p>
+</section>
+<section id="a-general-decorator-args-and-kwargs">
+<h3>1.2 A general decorator: <em>*args</em> and <em>**kwargs</em><a class="headerlink" href="#a-general-decorator-args-and-kwargs" title="Permalink to this heading">#</a></h3>
+<p><em>add_initial_symbol</em> only works for functions without arguments. To decorate any function, the inner function (usually called <em>wrapper</em>) accepts <em>*args, **kwargs</em> and passes them on to the original function.</p>
+<p>A useful example: a decorator that measures the execution time of a function.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">timer</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+    <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s1"> took </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1"> s'</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">result</span>
+    <span class="k">return</span> <span class="n">wrapper</span>
+
+<span class="nd">@timer</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">harmonic</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" sum of 1/k for k = 1, ..., n """</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+
+<span class="n">harmonic</span><span class="p">(</span><span class="mi">1_000_000</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>harmonic took 0.0860 s
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>14.392726722865724
+</pre></div>
+</div>
+</div>
+</div>
+<p>Notice two things:</p>
+<ul class="simple">
+<li><p>The wrapper must <em>return</em> the result of the original function. Otherwise the decorated function always returns <em>None</em>.</p></li>
+<li><p><em>functools.wraps</em> (itself a decorator!) copies the name, the docstring, etc. of the original function into the wrapper. Without it, <em>harmonic.__name__</em> would be <em>‘wrapper’</em> and <em>help(harmonic)</em> would not show the docstring. Always use it when writing decorators.</p></li>
+</ul>
+</section>
+<section id="decorators-in-the-standard-library">
+<h3>1.3 Decorators in the standard library<a class="headerlink" href="#decorators-in-the-standard-library" title="Permalink to this heading">#</a></h3>
+<p>In the notebook about functions we wrote a cache by hand (a closure) to speed up the recursive Fibonacci. <em>functools.lru_cache</em> does the same as a decorator:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">fib_rec</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" n-th Fibonacci number, naive recursion """</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">n</span>
+    <span class="k">return</span> <span class="n">fib_rec</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">fib_rec</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="nd">@functools</span><span class="o">.</span><span class="n">lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">fib_cached</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" n-th Fibonacci number, recursion with a cache """</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">n</span>
+    <span class="k">return</span> <span class="n">fib_cached</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">fib_cached</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">(</span><span class="n">fib_rec</span><span class="p">,</span> <span class="n">fib_cached</span><span class="p">):</span>
+    <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">f</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s1">(28) = </span><span class="si">{</span><span class="n">f</span><span class="p">(</span><span class="mi">28</span><span class="p">)</span><span class="si">}</span><span class="s1">   took </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s1">.6f</span><span class="si">}</span><span class="s1"> s'</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">fib_cached</span><span class="o">.</span><span class="n">cache_info</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>fib_rec(28) = 317811   took 0.062899 s
+fib_cached(28) = 317811   took 0.000023 s
+CacheInfo(hits=26, misses=29, maxsize=None, currsize=29)
+</pre></div>
+</div>
+</div>
+</div>
+<p><em>functools.cache</em> is a shorter name for <em>lru_cache(maxsize=None)</em>.</p>
+<p>Decorators can be stacked. They are applied from bottom to top:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@timer</span>
+<span class="nd">@functools</span><span class="o">.</span><span class="n">cache</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="o">...</span>
+</pre></div>
+</div>
+<p>is the same as <em>f = timer(functools.cache(f))</em>.</p>
+<p>Some decorators take arguments, like <em>&#64;functools.lru_cache(maxsize=None)</em>. Python first calls <em>lru_cache(maxsize=None)</em>, which returns the decorator, and then applies it: <em>f = lru_cache(maxsize=None)(f)</em>. <em>&#64;pytest.mark.parametrize(…)</em>, at the end of this notebook, works the same way.</p>
+<p>We will meet more decorators soon: <em>&#64;property</em>, <em>&#64;classmethod</em>, <em>&#64;staticmethod</em> and <em>&#64;dataclass</em> in the notebooks about classes.</p>
+</section>
+</section>
+<section id="testing">
+<h2>2. Testing<a class="headerlink" href="#testing" title="Permalink to this heading">#</a></h2>
+<section id="testing-a-function">
+<h3>2.1 Testing a function<a class="headerlink" href="#testing-a-function" title="Permalink to this heading">#</a></h3>
+<p>It is a good practice to write a set of tests to check that a function does what it is expected to do.</p>
+<p>A test is just a function, usually named <em>test_function</em>, that uses <em>assert</em>: <em>assert condition</em> does nothing if <em>condition</em> is <em>True</em>, and raises an <em>AssertionError</em> otherwise.</p>
+<p>This is the first version of <em>fib</em> from the notebook about functions:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">fib</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" returns a list with the first n numbers of the Fibonacci series</span>
+<span class="sd">    """</span>
+    <span class="n">ns</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+        <span class="n">ns</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ns</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">ns</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+
+    <span class="k">return</span> <span class="n">ns</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_fib</span><span class="p">(</span><span class="n">ns</span><span class="p">):</span>
+             
+    <span class="k">assert</span> <span class="n">ns</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="k">assert</span> <span class="n">ns</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span>
+
+    <span class="n">n</span>   <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">ns</span><span class="p">)</span>
+    <span class="n">oks</span> <span class="o">=</span> <span class="p">[</span><span class="n">ns</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="n">ns</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">ns</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="p">)]</span>
+    <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">oks</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="kc">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">n</span>      <span class="o">=</span> <span class="mi">20</span>
+<span class="n">values</span> <span class="o">=</span> <span class="n">fib</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">test_fib</span><span class="p">(</span><span class="n">values</span><span class="p">))</span>
+<span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">test_fib</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">AssertionError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'AssertionError: not a Fibonacci series'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181]
+True
+[0, 1, 5, 8]
+AssertionError: not a Fibonacci series
+</pre></div>
+</div>
+</div>
+</div>
+<p><em>try: … except AssertionError:</em> catches the error, so that the notebook does not stop. We will see more about exceptions in the notebooks about classes.</p>
+<p><em>fib(20)</em> passes the test, but <em>fib</em> still has a bug! <em>test_fib</em> never checks the number of elements, and never tries the edge cases <span class="math notranslate nohighlight">\(n = 0, 1\)</span>. A good test also checks the edge cases:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_fib_length</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">fib</span><span class="p">(</span><span class="n">n</span><span class="p">))</span> <span class="o">==</span> <span class="n">n</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'fib(</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s1">) has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">fib</span><span class="p">(</span><span class="n">n</span><span class="p">))</span><span class="si">}</span><span class="s1"> elements'</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">test_fib_length</span><span class="p">()</span>
+<span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'test failed:'</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>test failed: fib(0) has 2 elements
+</pre></div>
+</div>
+</div>
+</div>
+<p>The message after the comma in <em>assert</em> is shown when the test fails. (In the notebook about functions, <em>fib</em> was fixed by returning <em>ns[:n]</em>.)</p>
+</section>
+<section id="the-importance-of-testing">
+<h3>2.2 The importance of testing<a class="headerlink" href="#the-importance-of-testing" title="Permalink to this heading">#</a></h3>
+<p>In fact, a function can be <em>defined</em> by its tests. It is a good practice to write the tests of a function before implementing it!</p>
+<p>For example, what is the two-argument function that must pass the following tests?</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_addition</span><span class="p">(</span><span class="n">function</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">null</span> <span class="o">=</span> <span class="mi">0</span><span class="p">):</span>
+
+    <span class="k">assert</span> <span class="n">function</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">==</span> <span class="n">function</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
+
+    <span class="k">assert</span> <span class="n">function</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">function</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span> <span class="o">==</span> <span class="n">function</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">function</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">a</span><span class="p">))</span>
+
+    <span class="k">assert</span> <span class="n">function</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">null</span><span class="p">)</span> <span class="o">==</span>  <span class="n">a</span>
+
+    <span class="k">return</span> <span class="kc">True</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## j denotes the imaginary unit in python</span>
+<span class="n">add</span>   <span class="o">=</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="p">:</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
+<span class="n">mul</span>   <span class="o">=</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="p">:</span> <span class="n">a</span> <span class="o">*</span> <span class="n">b</span>
+<span class="n">a</span><span class="p">,</span> <span class="n">b</span>  <span class="o">=</span> <span class="mi">1</span><span class="o">+</span><span class="mi">0</span><span class="n">j</span><span class="p">,</span> <span class="mi">0</span><span class="o">+</span><span class="mi">1</span><span class="n">j</span>
+
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">function</span> <span class="ow">in</span> <span class="p">[(</span><span class="s1">'add'</span><span class="p">,</span> <span class="n">add</span><span class="p">),</span> <span class="p">(</span><span class="s1">'mul'</span><span class="p">,</span> <span class="n">mul</span><span class="p">)]:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">test_addition</span><span class="p">(</span><span class="n">function</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s1">'test passed'</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">AssertionError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s1">'test not passed'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>add test passed
+mul test not passed
+</pre></div>
+</div>
+</div>
+</div>
+<p>The multiplication is commutative and associative, but its neutral element is 1, not 0. Try <em>test_addition(mul, a, b, null=1)</em>.</p>
+</section>
+<section id="testing-numerical-code">
+<h3>2.3 Testing numerical code<a class="headerlink" href="#testing-numerical-code" title="Permalink to this heading">#</a></h3>
+<p>Never compare floating-point numbers with <em>==</em>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.2</span> <span class="o">==</span> <span class="mf">0.3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>False
+0.30000000000000004
+</pre></div>
+</div>
+</div>
+</div>
+<p>Use a tolerance instead. <em>math.isclose(a, b, rel_tol=1e-9, abs_tol=0)</em> checks that <span class="math notranslate nohighlight">\(|a - b| \le \max(\mathrm{rel\_tol} \cdot \max(|a|, |b|), \mathrm{abs\_tol})\)</span>. For arrays, use <em>np.isclose</em> and <em>np.allclose</em>.</p>
+<p>The default tolerance is relative: to compare with 0 you need <em>abs_tol</em>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">),</span> <span class="mi">0</span><span class="p">))</span>                 <span class="c1"># relative tolerance and 0: False!</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="n">abs_tol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">))</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>True
+False
+True
+True
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Test properties, not just values.</strong> In numerical code we rarely know the exact result for a general input. But we usually know properties that the result must satisfy: exact results for special cases, symmetries, limits, scaling laws, conservation laws… Test those.</p>
+<p>Also, choose the tolerance according to the precision of the method: an approximate method will never agree to 15 digits.</p>
+<p>Let’s test the midpoint integration from the notebook about functions (its error goes like <span class="math notranslate nohighlight">\(h^2\)</span>):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">integrate</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">100_000</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" midpoint rule integral of f between a and b """</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span>
+    <span class="k">return</span> <span class="n">h</span> <span class="o">*</span> <span class="nb">sum</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_integrate</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">math</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">integrate</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">),</span> <span class="mi">2</span><span class="p">,</span> <span class="n">rel_tol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">)</span>   <span class="c1"># known value</span>
+    <span class="k">assert</span> <span class="n">math</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">integrate</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="n">abs_tol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">)</span>       <span class="c1"># odd function</span>
+    <span class="k">assert</span> <span class="n">math</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">integrate</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="mi">9</span><span class="p">,</span> <span class="n">rel_tol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">)</span>   <span class="c1"># polynomial</span>
+
+<span class="n">test_integrate</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'test_integrate passed'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>test_integrate passed
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="pytest">
+<h3>2.4 Pytest<a class="headerlink" href="#pytest" title="Permalink to this heading">#</a></h3>
+<p>Writing <em>try: … except</em> around every test and running them one by one is tedious. A testing framework finds the test functions, runs them, catches the failures and reports them.</p>
+<p>There are several modules to implement tests in Python. The most common one is <a class="reference external" href="https://docs.pytest.org/"><em>pytest</em></a> (see the documentation to explore its many capabilities). Its conventions:</p>
+<ul class="simple">
+<li><p>The tests live in files named <em>test_*.py</em>.</p></li>
+<li><p>The test functions are named <em>test_*</em>.</p></li>
+<li><p>They use plain <em>assert</em>. When an assertion fails, pytest shows the values involved.</p></li>
+</ul>
+<p>Running <em>pytest</em> in a terminal finds and runs all the tests in the directory. (It is not part of the standard library: install it with <em>conda install pytest</em>.)</p>
+<p>Usually the functions live in a module, and the tests in a separate file. From a notebook, the magic <em>%%writefile</em> writes the content of a cell into a file:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> mymath.py
+<span class="sd">""" a small module with numerical functions """</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">integrate</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">100_000</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" midpoint rule integral of f between a and b """</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span>
+    <span class="k">return</span> <span class="n">h</span> <span class="o">*</span> <span class="nb">sum</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fib</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" returns a list with the first n numbers of the Fibonacci series """</span>
+    <span class="n">ns</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+        <span class="n">ns</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ns</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">ns</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">ns</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Overwriting mymath.py
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> test_mymath.py
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mymath</span><span class="w"> </span><span class="kn">import</span> <span class="n">integrate</span><span class="p">,</span> <span class="n">fib</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_integrate_sin</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">integrate</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s1">'n'</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_fib_length</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">fib</span><span class="p">(</span><span class="n">n</span><span class="p">))</span> <span class="o">==</span> <span class="n">n</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Overwriting test_mymath.py
+</pre></div>
+</div>
+</div>
+</div>
+<p><em>pytest.approx(expected)</em> compares with a relative tolerance of <span class="math notranslate nohighlight">\(10^{-6}\)</span> by default.</p>
+<p><em>&#64;pytest.mark.parametrize</em> is a decorator with arguments: the test runs once for each value of <em>n</em>.</p>
+<p>Now we run pytest. The <em>!</em> sends the line to the shell, and <em>sys.executable</em> makes sure that we use the same Python as the notebook:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="o">!{</span>sys.executable<span class="o">}</span><span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>test_mymath.py
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><span class=" -Color -Color-Green">.</span><span class=" -Color -Color-Red">FF</span><span class=" -Color -Color-Green">..</span><span class=" -Color -Color-Red">                                                                    [100%]</span>
+=================================== FAILURES ===================================
+<span class=" -Color -Color-Bold -Color-Bold-Red">______________________________ test_fib_length[0] ______________________________</span>
+
+n = 0
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    <span class=" -Color -Color-White">@pytest</span>.mark.parametrize(<span class=" -Color -Color-Yellow">'n'</span>, [0, 1, 2, 10])
+    def test_fib_length(n):
+&gt;       assert len(fib(n)) == n
+<span class=" -Color -Color-Bold -Color-Bold-Red">E       assert 2 == 0</span>
+<span class=" -Color -Color-Bold -Color-Bold-Red">E        +  where 2 = len([0, 1])</span>
+<span class=" -Color -Color-Bold -Color-Bold-Red">E        +    where [0, 1] = fib(0)</span>
+
+<span class=" -Color -Color-Bold -Color-Bold-Red">test_mymath.py</span>:10: AssertionError
+<span class=" -Color -Color-Bold -Color-Bold-Red">______________________________ test_fib_length[1] ______________________________</span>
+
+n = 1
+
+    <span class=" -Color -Color-White">@pytest</span>.mark.parametrize(<span class=" -Color -Color-Yellow">'n'</span>, [0, 1, 2, 10])
+    def test_fib_length(n):
+&gt;       assert len(fib(n)) == n
+<span class=" -Color -Color-Bold -Color-Bold-Red">E       assert 2 == 1</span>
+<span class=" -Color -Color-Bold -Color-Bold-Red">E        +  where 2 = len([0, 1])</span>
+<span class=" -Color -Color-Bold -Color-Bold-Red">E        +    where [0, 1] = fib(1)</span>
+
+<span class=" -Color -Color-Bold -Color-Bold-Red">test_mymath.py</span>:10: AssertionError
+<span class=" -Color -Color-Bold -Color-Bold-Cyan">=========================== short test summary info ============================</span>
+<span class=" -Color -Color-Red">FAILED</span> test_mymath.py::<span class=" -Color -Color-Bold">test_fib_length[0]</span> - assert 2 == 0
+<span class=" -Color -Color-Red">FAILED</span> test_mymath.py::<span class=" -Color -Color-Bold">test_fib_length[1]</span> - assert 2 == 1
+<span class=" -Color -Color-Bold -Color-Bold-Red">2 failed</span>, <span class=" -Color -Color-Green">3 passed</span><span class=" -Color -Color-Red"> in 0.08s</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>pytest tells us which cases fail, and why: <em>len(fib(0))</em> is 2, not 0. Fix <em>fib</em> in <em><a class="reference external" href="http://mymath.py">mymath.py</a></em> (return <em>ns[:n]</em>) and run pytest again.</p>
+<p>Other things worth knowing (see the documentation):</p>
+<ul class="simple">
+<li><p><em>pytest.raises</em> checks that a function raises an exception. We will use it in the notebooks about classes.</p></li>
+<li><p><em>pytest -k name</em> runs only the tests whose name contains <em>name</em>; <em>pytest -x</em> stops at the first failure.</p></li>
+<li><p>The standard library also has testing modules: <em>doctest</em> and <em>unittest</em>.</p></li>
+</ul>
+</section>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Permalink to this heading">#</a></h2>
+<ul class="simple">
+<li><p>A decorator is a function that takes a function and returns a new one. <em>&#64;decorator</em> on top of <em>def f</em> is the same as <em>f = decorator(f)</em>.</p></li>
+<li><p>A general decorator uses a wrapper with <em>*args, **kwargs</em>, returns the result of the original function, and uses <em>functools.wraps</em>.</p></li>
+<li><p>Decorators with arguments need one more level of functions. Stacked decorators are applied from bottom to top.</p></li>
+<li><p><em>functools.lru_cache</em> and <em>functools.cache</em> memoize a function.</p></li>
+<li><p>A test uses <em>assert</em>. Test the edge cases, and in numerical code test properties, always comparing floats with a tolerance (<em>math.isclose</em>, <em>np.allclose</em>, <em>pytest.approx</em>).</p></li>
+<li><p>pytest finds and runs the <em>test_*</em> functions in the <em>test_*.py</em> files. <em>&#64;pytest.mark.parametrize</em> runs a test for several inputs.</p></li>
+</ul>
+<section id="exercises">
+<h3>Exercises<a class="headerlink" href="#exercises" title="Permalink to this heading">#</a></h3>
+<ol class="arabic">
+<li><p>Write a decorator <em>count_calls</em> that counts how many times a function is called, storing the number in an attribute of the wrapper (<em>wrapper.calls</em>). Use <em>functools.wraps</em>.</p>
+<ul class="simple">
+<li><p>Apply it to the naive recursive Fibonacci <em>fib_rec</em>, and print the number of calls for <span class="math notranslate nohighlight">\(n = 10, 20, 25\)</span> (reset <em>fib_rec.calls = 0</em> in between).</p></li>
+<li><p>Add <em>&#64;functools.lru_cache</em> below <em>&#64;count_calls</em>. How many calls are there now? What happens if you swap the order of the two decorators?</p></li>
+</ul>
+</li>
+<li><p>Testing the Poisson distribution, <span class="math notranslate nohighlight">\(p(n | \mu) = \mu^n e^{-\mu} / n!\)</span>.</p>
+<ul>
+<li><p>Write a file <em><a class="reference external" href="http://poisson.py">poisson.py</a></em> with a function <em>poisson(n, mu)</em>, and a file <em>test_poisson.py</em> with tests that check, for <span class="math notranslate nohighlight">\(\mu = 5\)</span>:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\sum_{n=0}^{50} p(n|\mu) \simeq 1\)</span>,</p></li>
+<li><p>the mean, <span class="math notranslate nohighlight">\(\sum_{n=0}^{50} n \, p(n|\mu) \simeq \mu\)</span>,</p></li>
+<li><p><span class="math notranslate nohighlight">\(p(0|\mu) = e^{-\mu}\)</span>.</p></li>
+</ul>
+<p>Use <em>pytest.approx</em> or <em>math.isclose</em>, never <em>==</em>.</p>
+</li>
+<li><p>Use <em>&#64;pytest.mark.parametrize</em> to run the tests for several values of <span class="math notranslate nohighlight">\(\mu\)</span>, and run them with pytest.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="about_list_expressions.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Advanced Computational Physics</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="classes_intro.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Advanced Computational Physics</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-about-python-functions-classes-and-symbolic-computing">More about Python: Functions, Classes and Symbolic computing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#functional-programming-decorators-and-a-primer-on-testing">Functional programming: Decorators and a primer on testing</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#x-cid-vidal-j-a-hernando-morata-in-collaboration-with-g-martinez-lema-m-kekic"><em>X. Cid Vidal, J.A. Hernando Morata</em>, in collaboration with <em>G. Martínez-Lema</em>, <em>M. Kekic</em>.</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#usc-october-2026">USC, October 2026</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#decorators">1. Decorators</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-a-decorator">1.1 What is a decorator?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-general-decorator-args-and-kwargs">1.2 A general decorator: <em>*args</em> and <em>**kwargs</em></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#decorators-in-the-standard-library">1.3 Decorators in the standard library</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#testing">2. Testing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-a-function">2.1 Testing a function</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-importance-of-testing">2.2 The importance of testing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-numerical-code">2.3 Testing numerical code</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pytest">2.4 Pytest</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Xabier Cid Vidal, J. Ángel Hernando Morata
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

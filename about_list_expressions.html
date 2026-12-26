@@ -1,0 +1,1600 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Advanced Computational Physics &#8212; Física Computacional Avanzada - USC</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" href="_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/clipboard.min.js"></script>
+    <script src="_static/copybutton.js"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="_static/sphinx-thebe.js"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'about_list_expressions';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Advanced Computational Physics" href="about_testing.html" />
+    <link rel="prev" title="Advanced Computational Physics" href="about_functions.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Física Computacional Avanzada - USC</p>
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="index.html">
+                    Advanced Computational Physics
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Preparing the course</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="setup.html">About the materials of this course</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">More about Python</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="python_intro.html">Introduction</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Functional programming</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="about_functions.html">Functions</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">List comprehensions, iterators and generators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about_testing.html">Decorators and testing</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Object-oriented Python</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="classes_intro.html">Introduction to classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="classes.html">Implementation of classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="classes_inheritance.html">Inheritance, exceptions and testing classes</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Scientific Python</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="concurrency_parallelism.html">Subprocesses, concurrency and parallelism</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sympy.html">Symbolic computing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numpy_scipy.html">NumPy and SciPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pandas.html">Pandas</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Fourier analysis and PDEs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="Fourier.html">Fourier series and transforms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PDEs_notebook.html">Numerical Methods for PDEs</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="PDE_Fourier_more_exercises.html">More exercises on PDEs and Fourier</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Shortcuts</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="shortcut_matplotlib1.html">Matplotlib shortcut (1)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shortcut_matplotlib2.html">Matplotlib shortcut (2)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Cookbooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="cookbook_numpy.html">NumPy cookbook</a></li>
+
+
+
+
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="cookbook_pandas.html">Pandas cookbook</a></li>
+
+
+
+
+
+
+
+
+
+
+
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://mybinder.org/v2/gh/xabiercidvidal/USC-FCA/main?urlpath=tree/./about_list_expressions.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch onBinder"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img src="_static/images/logo_binder.svg">
+  </span>
+<span class="btn__text-container">Binder</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/xabiercidvidal/USC-FCA/blob/main/./about_list_expressions.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch onColab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img src="_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+<a href="https://github.com/xabiercidvidal/USC-FCA" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/about_list_expressions.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Advanced Computational Physics</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-about-python-functions-classes-and-symbolic-computing">More about Python: Functions, Classes and Symbolic computing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#functional-programming-list-comprehensions-iterators-and-generators">Functional programming: List comprehensions, iterators and generators</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#x-cid-vidal-j-a-hernando-morata-in-collaboration-with-g-martinez-lema-m-kekic"><em>X. Cid Vidal, J.A. Hernando Morata</em>, in collaboration with <em>G. Martínez-Lema</em>, <em>M. Kekic</em>.</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#usc-october-2026">USC, October 2026</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction-to-functional-programming">1. Introduction to functional programming</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#some-useful-utilities">2. Some useful utilities</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zip">2.1 <em>zip</em></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#enumerate">2.2 <em>enumerate</em></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iterating-over-dictionaries">2.3 Iterating over dictionaries</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#list-comprehensions">3. List comprehensions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#comprehensions-map-and-filter">3.1 Comprehensions, <em>map</em> and <em>filter</em></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dictionary-and-set-comprehensions-generator-expressions">3.2 Dictionary and set comprehensions, generator expressions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sorting-a-list">3.3 Sorting a list</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reductions">3.4 Reductions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-itertools-module">4. The <em>itertools</em> module</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iterators">5. Iterators</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lists-from-iterators">5.1 Lists from iterators</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iterators-are-consumed">5.2 Iterators are consumed</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generators">6. Generators</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#advanced-optional-sending-values-to-a-generator">6.1 Advanced (optional): sending values to a generator</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bibliography">Bibliography</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="advanced-computational-physics">
+<h1>Advanced Computational Physics<a class="headerlink" href="#advanced-computational-physics" title="Permalink to this heading">#</a></h1>
+<section id="more-about-python-functions-classes-and-symbolic-computing">
+<h2>More about Python: Functions, Classes and Symbolic computing<a class="headerlink" href="#more-about-python-functions-classes-and-symbolic-computing" title="Permalink to this heading">#</a></h2>
+<section id="functional-programming-list-comprehensions-iterators-and-generators">
+<h3>Functional programming: List comprehensions, iterators and generators<a class="headerlink" href="#functional-programming-list-comprehensions-iterators-and-generators" title="Permalink to this heading">#</a></h3>
+<section id="x-cid-vidal-j-a-hernando-morata-in-collaboration-with-g-martinez-lema-m-kekic">
+<h4><em>X. Cid Vidal, J.A. Hernando Morata</em>, in collaboration with <em>G. Martínez-Lema</em>, <em>M. Kekic</em>.<a class="headerlink" href="#x-cid-vidal-j-a-hernando-morata-in-collaboration-with-g-martinez-lema-m-kekic" title="Permalink to this heading">#</a></h4>
+</section>
+<section id="usc-october-2026">
+<h4>USC, October 2026<a class="headerlink" href="#usc-october-2026" title="Permalink to this heading">#</a></h4>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">' Last revision '</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">asctime</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> Last revision  Mon Sep 28 12:55:44 2026
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="introduction-to-functional-programming">
+<h2>1. Introduction to functional programming<a class="headerlink" href="#introduction-to-functional-programming" title="Permalink to this heading">#</a></h2>
+<p><strong>Functional Programming</strong>, FP, is a programming paradigm that defines a program as a flow of functions evaluated (in general) in a series. See <a class="reference external" href="https://docs.python.org/3/howto/functional.html">Functional Programming HOWTO</a></p>
+<ul class="simple">
+<li><p>Each function takes an input and produces an output, it has no side effects: it always produces the same output for the same input (a <em>pure</em> function).</p></li>
+<li><p>Data has no evolving state. It does not change along the program. Data just flows between functions.</p></li>
+<li><p>FP code is modular, reusable, and safe.</p></li>
+<li><p>Functions are small pieces of code, they can be re-arranged to create a new program and they are easy to check.</p></li>
+<li><p>Functions must be tested. Create tests for each function. In fact, the tests <em>define</em> the function (see the notebook about testing).</p></li>
+</ul>
+<p>In FP the code is:</p>
+<p><strong>High-level</strong>: You focus on describing the desired outcome rather than detailing the exact steps to achieve it. These concise statements are powerful and effective.</p>
+<p><strong>Transparent</strong>: The behavior of a pure function is determined solely by its inputs and outputs, without involving intermediary states. This eliminates side effects, making debugging simpler.</p>
+<p><strong>Parallelizable</strong>: Functions without side effects are easier to run in parallel, allowing for more efficient execution.</p>
+<a class="reference internal image-reference" href="https://realpython.com/cdn-cgi/image/width=1920,format=auto/https://files.realpython.com/media/TUT19---Functional-Programming_Watermarked.7c5a8382c298.jpg"><img alt="https://realpython.com/cdn-cgi/image/width=1920,format=auto/https://files.realpython.com/media/TUT19---Functional-Programming_Watermarked.7c5a8382c298.jpg" src="https://realpython.com/cdn-cgi/image/width=1920,format=auto/https://files.realpython.com/media/TUT19---Functional-Programming_Watermarked.7c5a8382c298.jpg" style="width: 600px;" /></a>
+<p>Python nicely supports functional programming, mostly via <strong>comprehensions</strong>, <strong>iterators</strong>, <strong>generators</strong>, a large functionality for <strong>functions</strong>, and the standard modules <strong>functools</strong> and <strong>itertools</strong>.</p>
+</section>
+<section id="some-useful-utilities">
+<h2>2. Some useful utilities<a class="headerlink" href="#some-useful-utilities" title="Permalink to this heading">#</a></h2>
+<section id="zip">
+<h3>2.1 <em>zip</em><a class="headerlink" href="#zip" title="Permalink to this heading">#</a></h3>
+<p>The <em>zip()</em> builtin function pairs the items of several iterables: it produces tuples with the first items of each, then the second ones, etc.</p>
+<p>This is an example of how to use <em>zip()</em>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xs</span>  <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">ys</span>  <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">xys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">ys</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ys</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">xys</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">xi</span><span class="p">,</span> <span class="n">yi</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">ys</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">' xi, yi '</span><span class="p">,</span> <span class="n">xi</span><span class="p">,</span> <span class="n">yi</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[0, 1, 2]
+[3, 4, 5]
+[(0, 3), (1, 4), (2, 5)]
+ xi, yi  0 3
+ xi, yi  1 4
+ xi, yi  2 5
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Careful</strong>: if the iterables have different lengths, <em>zip()</em> silently stops at the shortest one. Since Python 3.10 you can ask it to check the lengths with <code class="docutils literal notranslate"><span class="pre">strict=True</span></code>.</p>
+<p>The expression <code class="docutils literal notranslate"><span class="pre">zip(*pairs)</span></code> does the inverse operation: it “unzips” a list of pairs (it is a transposition).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="s1">'a'</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">])))</span>          <span class="c1"># the 3 is lost without warning!</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="s1">'a'</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'ValueError:'</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+
+<span class="n">points</span> <span class="o">=</span> <span class="p">[(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">),</span> <span class="p">(</span><span class="mf">2.</span><span class="p">,</span> <span class="mf">3.</span><span class="p">),</span> <span class="p">(</span><span class="mf">4.</span><span class="p">,</span> <span class="mf">5.</span><span class="p">)]</span>
+<span class="n">xs</span><span class="p">,</span> <span class="n">ys</span> <span class="o">=</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">points</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'xs ='</span><span class="p">,</span> <span class="n">xs</span><span class="p">,</span> <span class="s1">' ys ='</span><span class="p">,</span> <span class="n">ys</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[(1, 'a'), (2, 'b')]
+ValueError: zip() argument 2 is shorter than argument 1
+xs = (0.0, 2.0, 4.0)  ys = (1.0, 3.0, 5.0)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="enumerate">
+<h3>2.2 <em>enumerate</em><a class="headerlink" href="#enumerate" title="Permalink to this heading">#</a></h3>
+<p>Another important iterator is generated by the <em>enumerate()</em> builtin function. <em>enumerate()</em> takes an iterable and returns an iterator of pairs: the index position of the item and the item itself.</p>
+<p>This is particularly useful when inside a loop one needs access to both the index position of the item in the list and the item.</p>
+<p>Let’s see the example:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xs</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'a'</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">,</span> <span class="s1">'c'</span><span class="p">,</span> <span class="s1">'d'</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">xi</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">xs</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'item ['</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="s1">'] = '</span><span class="p">,</span> <span class="n">xi</span><span class="p">)</span>
+
+<span class="c1"># the counter can start at any value</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">xi</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'item number'</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="s1">':'</span><span class="p">,</span> <span class="n">xi</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>item [ 0 ] =  a
+item [ 1 ] =  b
+item [ 2 ] =  c
+item [ 3 ] =  d
+item number 1 : a
+item number 2 : b
+item number 3 : c
+item number 4 : d
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="iterating-over-dictionaries">
+<h3>2.3 Iterating over dictionaries<a class="headerlink" href="#iterating-over-dictionaries" title="Permalink to this heading">#</a></h3>
+<p>Iterating over a dictionary gives its keys; <em>.values()</em> gives the values and <em>.items()</em> the (key, value) pairs:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">masses</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'electron'</span><span class="p">:</span> <span class="mf">0.511</span><span class="p">,</span> <span class="s1">'muon'</span><span class="p">:</span> <span class="mf">105.66</span><span class="p">,</span> <span class="s1">'tau'</span><span class="p">:</span> <span class="mf">1776.9</span><span class="p">}</span>   <span class="c1"># MeV</span>
+
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">mass</span> <span class="ow">in</span> <span class="n">masses</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s1">10s</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">mass</span><span class="si">:</span><span class="s1">8.2f</span><span class="si">}</span><span class="s1"> MeV'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>electron       0.51 MeV
+muon         105.66 MeV
+tau         1776.90 MeV
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="list-comprehensions">
+<h2>3. List comprehensions<a class="headerlink" href="#list-comprehensions" title="Permalink to this heading">#</a></h2>
+<p>List comprehensions build a list by applying an expression to the items of an iterable, optionally keeping only the items that fulfil a condition (a <em>predicate</em>).</p>
+<p>List comprehensions are key ingredients of Functional Programming in Python.</p>
+<p>The syntax:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">[expression(item)</span> <span class="pre">for</span> <span class="pre">item</span> <span class="pre">in</span> <span class="pre">iterable]</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">[expression(item)</span> <span class="pre">for</span> <span class="pre">item</span> <span class="pre">in</span> <span class="pre">iterable</span> <span class="pre">if</span> <span class="pre">condition(item)]</span></code></p></li>
+</ul>
+<section id="comprehensions-map-and-filter">
+<h3>3.1 Comprehensions, <em>map</em> and <em>filter</em><a class="headerlink" href="#comprehensions-map-and-filter" title="Permalink to this heading">#</a></h3>
+<p>List comprehensions are an elegant (and usually more readable) version of the <em>map</em> and <em>filter</em> builtin functions.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'list '</span><span class="p">,</span> <span class="n">xs</span><span class="p">)</span>
+
+<span class="c1"># compute the square of the items on the list</span>
+<span class="n">x2as</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">xi</span><span class="p">:</span> <span class="n">xi</span> <span class="o">*</span> <span class="n">xi</span><span class="p">,</span> <span class="n">xs</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'x2 '</span><span class="p">,</span> <span class="n">x2as</span><span class="p">)</span>
+
+<span class="c1"># the same!</span>
+<span class="n">x2bs</span> <span class="o">=</span> <span class="p">[</span><span class="n">xi</span> <span class="o">*</span> <span class="n">xi</span> <span class="k">for</span> <span class="n">xi</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'x2 '</span><span class="p">,</span> <span class="n">x2bs</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>list  [0, 1, 2, 3, 4, 5]
+x2  [0, 1, 4, 9, 16, 25]
+x2  [0, 1, 4, 9, 16, 25]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s1">'initial list '</span><span class="p">,</span> <span class="n">xs</span><span class="p">)</span>
+
+<span class="c1"># filter the even numbers on the list</span>
+<span class="n">xevens</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">filter</span><span class="p">(</span><span class="k">lambda</span> <span class="n">xi</span><span class="p">:</span> <span class="n">xi</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="n">xs</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'evens '</span><span class="p">,</span> <span class="n">xevens</span><span class="p">)</span>
+
+<span class="c1"># the same!</span>
+<span class="n">xevens</span> <span class="o">=</span> <span class="p">[</span><span class="n">xi</span> <span class="k">for</span> <span class="n">xi</span> <span class="ow">in</span> <span class="n">xs</span> <span class="k">if</span> <span class="n">xi</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'evens '</span><span class="p">,</span> <span class="n">xevens</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>initial list  [0, 1, 2, 3, 4, 5]
+evens  [0, 2, 4]
+evens  [0, 2, 4]
+</pre></div>
+</div>
+</div>
+</div>
+<p>List comprehensions can loop over several iterables. The general syntax is:</p>
+<p><code class="docutils literal notranslate"><span class="pre">[expression(item1,</span> <span class="pre">item2,</span> <span class="pre">...)</span> <span class="pre">for</span> <span class="pre">item1</span> <span class="pre">in</span> <span class="pre">iterable1</span> <span class="pre">for</span> <span class="pre">item2</span> <span class="pre">in</span> <span class="pre">iterable2</span> <span class="pre">...</span> <span class="pre">]</span></code></p>
+<p>They can be combined with conditions:</p>
+<p><code class="docutils literal notranslate"><span class="pre">[expression(item1,</span> <span class="pre">item2,</span> <span class="pre">...)</span> <span class="pre">for</span> <span class="pre">item1</span> <span class="pre">in</span> <span class="pre">iterable1</span> <span class="pre">if</span> <span class="pre">condition(item1)</span> <span class="pre">for</span> <span class="pre">item2</span> <span class="pre">in</span> <span class="pre">iterable2</span> <span class="pre">if</span> <span class="pre">condition(item2)</span> <span class="pre">...]</span></code></p>
+<p>The <code class="docutils literal notranslate"><span class="pre">for</span></code> clauses are read in the same order as nested <em>for</em> loops: the first one is the outer loop.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="n">ys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'xs '</span><span class="p">,</span> <span class="n">xs</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'ys '</span><span class="p">,</span> <span class="n">ys</span><span class="p">)</span>
+
+<span class="n">xys</span> <span class="o">=</span> <span class="p">[(</span><span class="n">xi</span><span class="p">,</span> <span class="n">yi</span><span class="p">)</span> <span class="k">for</span> <span class="n">xi</span> <span class="ow">in</span> <span class="n">xs</span> <span class="k">for</span> <span class="n">yi</span> <span class="ow">in</span> <span class="n">ys</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'xys '</span><span class="p">,</span> <span class="n">xys</span><span class="p">)</span>
+
+<span class="n">xyevens</span> <span class="o">=</span> <span class="p">[(</span><span class="n">xi</span><span class="p">,</span> <span class="n">yi</span><span class="p">)</span> <span class="k">for</span> <span class="n">xi</span> <span class="ow">in</span> <span class="n">xs</span> <span class="k">if</span> <span class="n">xi</span><span class="o">%</span><span class="k">2</span> == 0 for yi in ys if yi % 2 != 0]
+<span class="nb">print</span><span class="p">(</span><span class="s1">'xy-even '</span><span class="p">,</span> <span class="n">xyevens</span><span class="p">)</span>
+
+<span class="n">xyevens</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">xi</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">:</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">xi</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">yi</span> <span class="ow">in</span> <span class="n">ys</span><span class="p">:</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">yi</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">):</span>
+                <span class="n">xyevens</span><span class="o">.</span><span class="n">append</span><span class="p">(</span> <span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">yi</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'the same :'</span><span class="p">,</span> <span class="n">xyevens</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>xs  [0, 1, 2]
+ys  [3, 4, 5]
+xys  [(0, 3), (0, 4), (0, 5), (1, 3), (1, 4), (1, 5), (2, 3), (2, 4), (2, 5)]
+xy-even  [(0, 3), (0, 5), (2, 3), (2, 5)]
+the same : [(0, 3), (0, 5), (2, 3), (2, 5)]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Do not confuse a comprehension with two <em>for</em> clauses (a flat list) with a comprehension <em>inside</em> another one (a list of lists, e.g. a matrix):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">flat</span>   <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="o">*</span> <span class="n">j</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span>
+<span class="n">matrix</span> <span class="o">=</span> <span class="p">[[</span><span class="n">i</span> <span class="o">*</span> <span class="n">j</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">flat</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">matrix</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[0, 0, 0, 0, 1, 2, 0, 2, 4]
+[[0, 0, 0], [0, 1, 2], [0, 2, 4]]
+</pre></div>
+</div>
+</div>
+</div>
+<p>A comprehension can also loop over several iterables <em>at the same time</em>, using the <em>zip()</em> builtin function.</p>
+<p>The general expression is:</p>
+<p><code class="docutils literal notranslate"><span class="pre">[expression(item1,</span> <span class="pre">item2)</span> <span class="pre">for</span> <span class="pre">item1,</span> <span class="pre">item2</span> <span class="pre">in</span> <span class="pre">zip(iterable1,</span> <span class="pre">iterable2)</span> <span class="pre">if</span> <span class="pre">condition(item1,</span> <span class="pre">item2)]</span></code></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="n">ys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'xs '</span><span class="p">,</span> <span class="n">xs</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'ys '</span><span class="p">,</span> <span class="n">ys</span><span class="p">)</span>
+
+<span class="n">xys</span> <span class="o">=</span> <span class="p">[</span><span class="n">yi</span> <span class="o">-</span> <span class="n">xi</span> <span class="k">for</span> <span class="n">xi</span><span class="p">,</span> <span class="n">yi</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">ys</span><span class="p">)</span> <span class="k">if</span> <span class="n">xi</span><span class="o">%</span><span class="k">2</span> == 0]
+<span class="nb">print</span><span class="p">(</span><span class="s1">'xys '</span><span class="p">,</span> <span class="n">xys</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>xs  [0, 1, 2]
+ys  [3, 4, 5]
+xys  [3, 3]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Another possibility is to use <em>map()</em>, which accepts several iterables, with a <em>lambda</em> function.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="n">ys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'xs ='</span><span class="p">,</span> <span class="n">xs</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'ys ='</span><span class="p">,</span> <span class="n">ys</span><span class="p">)</span>
+
+<span class="n">xys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">xi</span><span class="p">,</span> <span class="n">yi</span><span class="p">:</span> <span class="n">yi</span> <span class="o">+</span> <span class="n">xi</span><span class="p">,</span> <span class="n">xs</span><span class="p">,</span> <span class="n">ys</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'xys ='</span><span class="p">,</span> <span class="n">xys</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>xs = [0, 1, 2]
+ys = [3, 4, 5]
+xys = [3, 5, 7]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Some advice on style:</p>
+<ul class="simple">
+<li><p>Use a comprehension to <em>build a collection</em>, not for its side effects (<code class="docutils literal notranslate"><span class="pre">[print(x)</span> <span class="pre">for</span> <span class="pre">x</span> <span class="pre">in</span> <span class="pre">xs]</span></code> builds a useless list of <em>None</em>: use a <em>for</em> loop).</p></li>
+<li><p>If a comprehension needs more than two <em>for</em> clauses or complicated conditions, a normal loop (or a helper function) is more readable.</p></li>
+<li><p>For numerical work on large arrays of numbers, numpy vectorised operations are much faster than any comprehension (see the numpy notebook).</p></li>
+</ul>
+</section>
+<section id="dictionary-and-set-comprehensions-generator-expressions">
+<h3>3.2 Dictionary and set comprehensions, generator expressions<a class="headerlink" href="#dictionary-and-set-comprehensions-generator-expressions" title="Permalink to this heading">#</a></h3>
+<p>The same syntax works with curly braces, to build dictionaries and sets:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">elements</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'H'</span><span class="p">,</span> <span class="s1">'He'</span><span class="p">,</span> <span class="s1">'Li'</span><span class="p">,</span> <span class="s1">'Be'</span><span class="p">]</span>
+<span class="n">Z</span>        <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
+
+<span class="n">atomic_number</span> <span class="o">=</span> <span class="p">{</span><span class="n">el</span><span class="p">:</span> <span class="n">z</span> <span class="k">for</span> <span class="n">el</span><span class="p">,</span> <span class="n">z</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">elements</span><span class="p">,</span> <span class="n">Z</span><span class="p">)}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">atomic_number</span><span class="p">)</span>
+
+<span class="n">charges</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'different charges:'</span><span class="p">,</span> <span class="p">{</span><span class="n">q</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">charges</span><span class="p">})</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'H': 1, 'He': 2, 'Li': 3, 'Be': 4}
+different charges: {0, 1, 2, -1}
+</pre></div>
+</div>
+</div>
+</div>
+<p>With parentheses, instead, we obtain a <strong>generator expression</strong>: the values are <em>not</em> stored, they are produced one by one when they are needed (see sections 5 and 6). When the generator expression is the only argument of a function, the extra parentheses can be dropped:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="n">n</span>        <span class="o">=</span> <span class="mi">1_000_000</span>
+<span class="n">as_list</span>  <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="o">*</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
+<span class="n">as_gen</span>   <span class="o">=</span> <span class="p">(</span><span class="n">i</span> <span class="o">*</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'size of the list      :'</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">getsizeof</span><span class="p">(</span><span class="n">as_list</span><span class="p">),</span> <span class="s1">'bytes'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'size of the generator :'</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">getsizeof</span><span class="p">(</span><span class="n">as_gen</span><span class="p">),</span> <span class="s1">'bytes'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'sum of squares        :'</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">i</span> <span class="o">*</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>size of the list      : 8448728 bytes
+size of the generator : 208 bytes
+sum of squares        : 333332833333500000
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="sorting-a-list">
+<h3>3.3 Sorting a list<a class="headerlink" href="#sorting-a-list" title="Permalink to this heading">#</a></h3>
+<p>The <em>sorted()</em> builtin function returns a new, sorted list.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xs</span> <span class="o">=</span> <span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'original '</span><span class="p">,</span> <span class="n">xs</span><span class="p">)</span>
+
+<span class="n">oxs</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span>
+<span class="nb">print</span> <span class="p">(</span><span class="s1">'ordered '</span><span class="p">,</span> <span class="n">oxs</span><span class="p">)</span>
+<span class="nb">print</span> <span class="p">(</span><span class="s1">'first list '</span><span class="p">,</span> <span class="n">xs</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>original  [8, 10, 9, 5, 3, 1]
+ordered  [1, 3, 5, 8, 9, 10]
+first list  [8, 10, 9, 5, 3, 1]
+</pre></div>
+</div>
+</div>
+</div>
+<p><em>sorted()</em> accepts two optional arguments. We can reverse the ordering by setting <em>reverse=True</em>.</p>
+<p>The argument <em>key</em> is a function that is applied to each item to get the value that will be used to order the items.</p>
+<p>Let’s see some examples:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'original list'</span><span class="p">,</span> <span class="n">xs</span><span class="p">)</span>
+
+<span class="c1"># reverse ordering</span>
+<span class="n">ixs</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">reverse</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'inverse ordering '</span><span class="p">,</span> <span class="n">ixs</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>original list [0, 1, 2, 3, 4]
+inverse ordering  [4, 3, 2, 1, 0]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># using a function to get the value in which the ordering will be performed</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">dis2</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">x0</span> <span class="o">=</span> <span class="mf">2.</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" return the absolute distance of x with respect x0</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="o">-</span><span class="n">x0</span><span class="p">)</span>
+
+<span class="n">x2s</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">key</span> <span class="o">=</span> <span class="n">dis2</span><span class="p">)</span>
+<span class="nb">print</span> <span class="p">(</span><span class="s1">'initial list '</span><span class="p">,</span> <span class="n">xs</span><span class="p">)</span>
+<span class="nb">print</span> <span class="p">(</span><span class="s1">'ordered respect to 2'</span><span class="p">,</span> <span class="n">x2s</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>initial list  [0, 1, 2, 3, 4]
+ordered respect to 2 [2, 1, 3, 0, 4]
+</pre></div>
+</div>
+</div>
+</div>
+<p>The key function is very often a <em>lambda</em>. If the key returns a tuple, the items are sorted by the first element, then by the second one, etc. Sorting in Python is <em>stable</em>: items with equal keys keep their original order.</p>
+<p><em>min()</em> and <em>max()</em> also accept a <em>key</em> argument.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># (name, mass [MeV], momentum [GeV])</span>
+<span class="n">particles</span> <span class="o">=</span> <span class="p">[(</span><span class="s1">'pi+'</span><span class="p">,</span> <span class="mf">139.6</span><span class="p">,</span> <span class="mf">2.3</span><span class="p">),</span> <span class="p">(</span><span class="s1">'K-'</span><span class="p">,</span> <span class="mf">493.7</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">),</span> <span class="p">(</span><span class="s1">'p'</span><span class="p">,</span> <span class="mf">938.3</span><span class="p">,</span> <span class="mf">5.4</span><span class="p">),</span> <span class="p">(</span><span class="s1">'pi-'</span><span class="p">,</span> <span class="mf">139.6</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">)]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'by momentum     :'</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">particles</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="n">p</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'by mass, then p :'</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">particles</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">p</span><span class="p">[</span><span class="mi">2</span><span class="p">])))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'heaviest        :'</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">particles</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>by momentum     : [('p', 938.3, 5.4), ('pi+', 139.6, 2.3), ('K-', 493.7, 1.1), ('pi-', 139.6, 0.8)]
+by mass, then p : [('pi-', 139.6, 0.8), ('pi+', 139.6, 2.3), ('K-', 493.7, 1.1), ('p', 938.3, 5.4)]
+heaviest        : ('p', 938.3, 5.4)
+</pre></div>
+</div>
+</div>
+</div>
+<p>NB One can also sort a list <em>in place</em>, without creating a new one, with the <em>.sort()</em> method. Note that it returns <em>None</em>, so <code class="docutils literal notranslate"><span class="pre">xs</span> <span class="pre">=</span> <span class="pre">xs.sort()</span></code> is a bug!</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"before"</span><span class="p">,</span> <span class="n">ixs</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">ixs</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"after "</span><span class="p">,</span> <span class="n">ixs</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sort() returned"</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>before [4, 3, 2, 1, 0]
+after  [0, 1, 2, 3, 4]
+sort() returned None
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="reductions">
+<h3>3.4 Reductions<a class="headerlink" href="#reductions" title="Permalink to this heading">#</a></h3>
+<p>Some builtin functions reduce an iterable to a single value: the sum of all items, <em>sum()</em>, the maximum, <em>max()</em>, or the minimum, <em>min()</em>.</p>
+<p>In addition, for booleans, <em>any()</em> returns <em>True</em> if at least one item is <em>True</em>, and <em>all()</em> returns <em>True</em> if all items are <em>True</em>. Both stop as soon as the answer is known (<em>short-circuit</em>), which is very efficient combined with a generator expression.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xs</span>  <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<span class="n">xsi</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">reverse</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'xsi = '</span><span class="p">,</span> <span class="n">xsi</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'sum(xsi) = '</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">xsi</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'max(xsi) = '</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">xsi</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'min(xsi) = '</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">xsi</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>xsi =  [9, 8, 7, 6, 5, 4, 3, 2, 1]
+sum(xsi) =  45
+max(xsi) =  9
+min(xsi) =  1
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">bs</span> <span class="o">=</span> <span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">]</span>
+<span class="nb">print</span> <span class="p">(</span><span class="s1">'bs = '</span><span class="p">,</span> <span class="n">bs</span><span class="p">)</span>
+<span class="nb">print</span> <span class="p">(</span><span class="s1">'any(bs) = '</span><span class="p">,</span> <span class="nb">any</span><span class="p">(</span><span class="n">bs</span><span class="p">))</span>
+<span class="nb">print</span> <span class="p">(</span><span class="s1">'all(bs) = '</span><span class="p">,</span> <span class="nb">all</span><span class="p">(</span><span class="n">bs</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'any item larger than 5? '</span><span class="p">,</span> <span class="nb">any</span><span class="p">(</span><span class="n">x</span> <span class="o">&gt;</span> <span class="mi">5</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'all items positive?     '</span><span class="p">,</span> <span class="nb">all</span><span class="p">(</span><span class="n">x</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>bs =  [True, True, False]
+any(bs) =  True
+all(bs) =  False
+any item larger than 5?  True
+all items positive?      True
+</pre></div>
+</div>
+</div>
+</div>
+<p>The general tool is <em>functools.reduce(f, iterable)</em>, which applies a function of two arguments cumulatively: <span class="math notranslate nohighlight">\(f(f(f(x_0, x_1), x_2), x_3)\dots\)</span> For the product there is also <em>math.prod()</em>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">operator</span><span class="w">  </span><span class="kn">import</span> <span class="n">mul</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">reduce</span>
+
+<span class="n">xs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'xs = '</span><span class="p">,</span> <span class="n">xs</span><span class="p">)</span>
+
+<span class="c1">## multiply</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">reduce</span><span class="p">(</span><span class="n">mul</span><span class="p">,</span> <span class="n">xs</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'product of all items in list ='</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="s1">' math.prod:'</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">xs</span><span class="p">))</span>
+
+<span class="c1">## sum</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"check="</span><span class="p">,</span><span class="n">reduce</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">:</span> <span class="n">x</span><span class="o">+</span><span class="n">y</span><span class="p">,</span><span class="n">xs</span><span class="p">)</span><span class="o">-</span><span class="nb">sum</span><span class="p">(</span><span class="n">xs</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>xs =  [1, 2, 3, 4]
+product of all items in list = 24  math.prod: 24
+check= 0
+</pre></div>
+</div>
+</div>
+</div>
+<p>Remember the function <em>create_polynomial</em>; we can re-write it now with a generator expression:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">create_polynomial</span><span class="p">(</span><span class="n">cas</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">float</span><span class="p">]:</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">pol</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">ai</span> <span class="o">*</span> <span class="n">x</span><span class="o">**</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">ai</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">cas</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="n">pol</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cas</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.</span><span class="p">,</span> <span class="o">+</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">)</span>
+<span class="n">pol</span> <span class="o">=</span> <span class="n">create_polynomial</span><span class="p">(</span><span class="n">cas</span><span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pol</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>7.0
+</pre></div>
+</div>
+</div>
+</div>
+<p>We can use list comprehensions to write more elegant code:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">nfactorial</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" returns n! = n*(n-1)*...*1</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">n</span> <span class="o">&lt;=</span> <span class="mi">1</span> <span class="p">):</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">n</span> <span class="o">*</span> <span class="n">nfactorial</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="n">ns</span> <span class="o">=</span> <span class="p">[</span><span class="n">nfactorial</span><span class="p">(</span><span class="n">ni</span><span class="p">)</span> <span class="k">for</span> <span class="n">ni</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ns</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[1, 1, 2, 6, 24, 120, 720, 5040, 40320, 362880]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="the-itertools-module">
+<h2>4. The <em>itertools</em> module<a class="headerlink" href="#the-itertools-module" title="Permalink to this heading">#</a></h2>
+<p>The <a class="reference external" href="https://docs.python.org/3/library/itertools.html">itertools</a> standard module provides efficient building blocks to combine iterables. Some of the most useful ones in physics:</p>
+<ul class="simple">
+<li><p><em>product</em>: cartesian product, replaces nested loops (grids of parameters).</p></li>
+<li><p><em>combinations</em>: all unique pairs (or triplets…) of items, e.g. pairs of particles for a two-body interaction.</p></li>
+<li><p><em>permutations</em>: all the orderings.</p></li>
+<li><p><em>accumulate</em>: running sums (or running products, maxima…).</p></li>
+<li><p><em>chain</em>: concatenates iterables.</p></li>
+<li><p><em>count</em>, <em>islice</em>: infinite counters, and taking a slice of any iterator (see section 6).</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">itertools</span>
+
+<span class="c1"># product: all the points of a grid, no nested loops</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'grid         :'</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">itertools</span><span class="o">.</span><span class="n">product</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">])))</span>
+
+<span class="c1"># combinations: unique pairs, i &lt; j</span>
+<span class="n">charges</span> <span class="o">=</span> <span class="p">[(</span><span class="s1">'q1'</span><span class="p">,</span> <span class="mf">1.</span><span class="p">),</span> <span class="p">(</span><span class="s1">'q2'</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.</span><span class="p">),</span> <span class="p">(</span><span class="s1">'q3'</span><span class="p">,</span> <span class="mf">2.</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'pairs        :'</span><span class="p">,</span> <span class="p">[(</span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">itertools</span><span class="o">.</span><span class="n">combinations</span><span class="p">(</span><span class="n">charges</span><span class="p">,</span> <span class="mi">2</span><span class="p">)])</span>
+
+<span class="c1"># permutations</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'permutations :'</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">itertools</span><span class="o">.</span><span class="n">permutations</span><span class="p">(</span><span class="s1">'abc'</span><span class="p">)))</span>
+
+<span class="c1"># accumulate: running sum, e.g. the positions of a walker given its steps</span>
+<span class="n">steps</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'positions    :'</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">itertools</span><span class="o">.</span><span class="n">accumulate</span><span class="p">(</span><span class="n">steps</span><span class="p">)))</span>
+
+<span class="c1"># chain</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'chain        :'</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">itertools</span><span class="o">.</span><span class="n">chain</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s1">'ab'</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>grid         : [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2)]
+pairs        : [('q1', 'q2'), ('q1', 'q3'), ('q2', 'q3')]
+permutations : [('a', 'b', 'c'), ('a', 'c', 'b'), ('b', 'a', 'c'), ('b', 'c', 'a'), ('c', 'a', 'b'), ('c', 'b', 'a')]
+positions    : [1, 0, -1, 0, 1, 2]
+chain        : [1, 2, 3, 4, 'a', 'b']
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="iterators">
+<h2>5. Iterators<a class="headerlink" href="#iterators" title="Permalink to this heading">#</a></h2>
+<p>In many cases you want to run a function over a set of items, a stream. Iterators are objects that represent that stream.</p>
+<p>An iterator returns the next object in the stream when the <em>next()</em> builtin function is applied to it. When the end of the stream is reached, the iterator raises a <em>StopIteration</em> exception.</p>
+<p>An object is <em>iterable</em> if it can provide an iterator.</p>
+<p>Lists, tuples, dictionaries and strings are iterables. The way to get the iterator is via the <em>iter()</em> builtin function.</p>
+<p>When dealing with <em>for</em> statements, we are in fact dealing with iterators. Here is a ‘low level’ code that shows how the list iterator works. When you are using the <em>for</em> statement, Python does all this work for you!</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span>   <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="n">itx</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'iter(x) is of type '</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">itx</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'list is '</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+
+<span class="n">go</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="k">while</span> <span class="n">go</span><span class="p">:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">xi</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">itx</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'item '</span><span class="p">,</span> <span class="n">xi</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">StopIteration</span><span class="p">:</span>
+        <span class="n">go</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'end of iteration reached!'</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">xi</span> <span class="ow">in</span> <span class="n">x</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'item '</span><span class="p">,</span> <span class="n">xi</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>iter(x) is of type  &lt;class 'list_iterator'&gt;
+list is  [0, 1, 2]
+item  0
+item  1
+item  2
+end of iteration reached!
+item  0
+item  1
+item  2
+</pre></div>
+</div>
+</div>
+</div>
+<p>Something similar happens with strings:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="s1">'Hello!'</span>
+<span class="n">itx</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'string is '</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+
+<span class="n">go</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="k">while</span> <span class="n">go</span><span class="p">:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">xi</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">itx</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'letter '</span><span class="p">,</span> <span class="n">xi</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">StopIteration</span><span class="p">:</span>
+        <span class="n">go</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'end of iteration reached!'</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">xi</span> <span class="ow">in</span> <span class="n">x</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'letter '</span><span class="p">,</span> <span class="n">xi</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>string is  Hello!
+letter  H
+letter  e
+letter  l
+letter  l
+letter  o
+letter  !
+end of iteration reached!
+letter  H
+letter  e
+letter  l
+letter  l
+letter  o
+letter  !
+</pre></div>
+</div>
+</div>
+</div>
+<section id="lists-from-iterators">
+<h3>5.1 Lists from iterators<a class="headerlink" href="#lists-from-iterators" title="Permalink to this heading">#</a></h3>
+<p>We can recover a list (or tuple) from an iterator. <em>list(iterator)</em> will produce the list with the remaining items of the iterator.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ns</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'original range '</span><span class="p">,</span> <span class="n">ns</span><span class="p">)</span>
+
+<span class="c1"># getting the iterator</span>
+<span class="n">it</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">ns</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'first item in the iterator '</span><span class="p">,</span> <span class="nb">next</span><span class="p">(</span><span class="n">it</span><span class="p">)</span> <span class="p">)</span>
+
+<span class="c1"># getting the list of the rest of the iterator</span>
+<span class="n">xns</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">it</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'a list with the other items '</span><span class="p">,</span> <span class="n">xns</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>original range  range(0, 4)
+first item in the iterator  0
+a list with the other items  [1, 2, 3]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="iterators-are-consumed">
+<h3>5.2 Iterators are consumed<a class="headerlink" href="#iterators-are-consumed" title="Permalink to this heading">#</a></h3>
+<p>An iterator can be traversed <strong>only once</strong>. <em>map</em>, <em>filter</em>, <em>zip</em>, <em>enumerate</em>, generator expressions and generators all return iterators: the second time you loop over them they are empty. A <em>range</em>, instead, is a lazy <em>sequence</em> (it computes its items on demand, but it can be traversed many times, like a list).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">squares</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">*</span> <span class="n">x</span><span class="p">,</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'first time :'</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">squares</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'second time:'</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">squares</span><span class="p">))</span>     <span class="c1"># empty!</span>
+
+<span class="n">r</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'a range can be reused:'</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">r</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">r</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>first time :
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> [0, 1, 4, 9]
+second time: []
+a range can be reused: [0, 1, 2, 3] [0, 1, 2, 3]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="generators">
+<h2>6. Generators<a class="headerlink" href="#generators" title="Permalink to this heading">#</a></h2>
+<p>Generators are special functions that return an iterator. Instead of <em>return</em>, they use <em>yield</em>: each time <em>next()</em> is applied, the function runs until the next <em>yield</em>, returns that value, and is <em>paused</em> there, keeping all its local variables. When the function ends (or reaches a <em>return</em>), a <em>StopIteration</em> exception is raised.</p>
+<p>This is an example of a generator of even numbers:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">generator_even</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" yields the even numbers in [0,..., n-1]</span>
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">ni</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+        <span class="k">yield</span> <span class="n">ni</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># create the generator of even numbers from 0 to 10</span>
+<span class="n">it</span> <span class="o">=</span> <span class="n">generator_even</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'type '</span><span class="p">,</span> <span class="n">it</span><span class="p">)</span>
+
+<span class="c1"># get the first item in the iterator</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'item! = '</span><span class="p">,</span> <span class="nb">next</span><span class="p">(</span><span class="n">it</span><span class="p">))</span>
+
+<span class="c1"># loop in the rest of item in the iterator</span>
+<span class="k">for</span> <span class="n">itv</span> <span class="ow">in</span> <span class="n">it</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'item ='</span><span class="p">,</span> <span class="n">itv</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>type  &lt;generator object generator_even at 0x7fd52262fbc0&gt;
+item! =  0
+item = 2
+item = 4
+item = 6
+item = 8
+</pre></div>
+</div>
+</div>
+</div>
+<p>Note that the numbers are produced one by one: they are never stored in a list. This makes generators ideal for <strong>infinite streams</strong>, e.g. the successive states of a simulation. We can take a finite number of items with <em>itertools.islice</em>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">random_walk</span><span class="p">(</span><span class="n">x0</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="mf">0.5</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" infinite 1D random walk: yields the successive positions of the walker</span>
+<span class="sd">    """</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">x0</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="k">yield</span> <span class="n">x</span>
+        <span class="n">x</span> <span class="o">+=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">p</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span>
+
+<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">itertools</span><span class="o">.</span><span class="n">islice</span><span class="p">(</span><span class="n">random_walk</span><span class="p">(),</span> <span class="mi">15</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[0, 1, 0, -1, 0, 1, 2, 1, 0, 1, 2, 1, 2, 1, 2]
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Generator pipelines.</strong> Generators (and generator expressions) can be chained. Each stage processes one item at a time, so we can analyse files much larger than the memory. Here we simulate a data file with <em>io.StringIO</em>; with a real file, just replace it by <code class="docutils literal notranslate"><span class="pre">open('data.txt')</span></code>, which is also an iterator over lines:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">io</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">StringIO</span><span class="p">(</span><span class="s2">"""# t   E</span>
+<span class="s2">0.0  1.2</span>
+<span class="s2">0.1 -0.5</span>
+<span class="s2">0.2  3.4</span>
+<span class="s2"># detector off</span>
+<span class="s2">0.3  2.2</span>
+<span class="s2">"""</span><span class="p">)</span>
+
+<span class="n">lines</span>    <span class="o">=</span> <span class="p">(</span><span class="n">line</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">data</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'#'</span><span class="p">))</span>     <span class="c1"># skip comments</span>
+<span class="n">values</span>   <span class="o">=</span> <span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()))</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">)</span>     <span class="c1"># parse</span>
+<span class="n">positive</span> <span class="o">=</span> <span class="p">(</span><span class="n">v</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span> <span class="k">if</span> <span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>                         <span class="c1"># select</span>
+
+<span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">E</span> <span class="ow">in</span> <span class="n">positive</span><span class="p">:</span>        <span class="c1"># nothing is read until here!</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'t = </span><span class="si">{</span><span class="n">t</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1">  E = </span><span class="si">{</span><span class="n">E</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>t = 0.0  E = 1.2
+t = 0.2  E = 3.4
+t = 0.3  E = 2.2
+</pre></div>
+</div>
+</div>
+</div>
+<section id="advanced-optional-sending-values-to-a-generator">
+<h3>6.1 Advanced (optional): sending values to a generator<a class="headerlink" href="#advanced-optional-sending-values-to-a-generator" title="Permalink to this heading">#</a></h3>
+<p>A generator can also <em>receive</em> values: <code class="docutils literal notranslate"><span class="pre">value</span> <span class="pre">=</span> <span class="pre">yield</span> <span class="pre">x</span></code> pauses the generator, and <code class="docutils literal notranslate"><span class="pre">it.send(v)</span></code> resumes it, making the <em>yield</em> expression evaluate to <em>v</em> (with a plain <em>next()</em> it evaluates to <em>None</em>). <em>close()</em> ends the generator. This mechanism (coroutines) is the basis of <em>asyncio</em> (see the concurrency notebook).</p>
+<p>In this example, <em>send(v)</em> makes the generator jump to the multiple of <em>step</em> just below <em>v</em>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">stepper</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" yields 0, step, 2*step, ... below n.</span>
+<span class="sd">    send(v) jumps to the multiple of step just below v</span>
+<span class="sd">    """</span>
+    <span class="n">ni</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="n">ni</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">:</span>
+        <span class="n">val</span> <span class="o">=</span> <span class="k">yield</span> <span class="n">ni</span>
+        <span class="k">if</span> <span class="n">val</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">val</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">:</span>
+            <span class="n">ni</span> <span class="o">=</span> <span class="n">step</span> <span class="o">*</span> <span class="p">(</span><span class="n">val</span> <span class="o">//</span> <span class="n">step</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">ni</span> <span class="o">=</span> <span class="n">ni</span> <span class="o">+</span> <span class="n">step</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s1">'all values '</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">stepper</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span>
+
+<span class="n">it</span> <span class="o">=</span> <span class="n">stepper</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'first item is '</span><span class="p">,</span> <span class="nb">next</span><span class="p">(</span><span class="n">it</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'jump to 7, item now is '</span><span class="p">,</span> <span class="n">it</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="mi">7</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'next item is '</span><span class="p">,</span> <span class="nb">next</span><span class="p">(</span><span class="n">it</span><span class="p">))</span>
+
+<span class="c1"># close the iteration</span>
+<span class="n">it</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>all values  (0, 3, 6, 9)
+first item is  0
+jump to 7, item now is  6
+next item is  9
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Permalink to this heading">#</a></h2>
+<p>We have seen that Python provides powerful tools for Functional Programming:</p>
+<ol class="arabic simple">
+<li><p><em>zip</em> and <em>enumerate</em> combine iterables; beware that <em>zip</em> stops at the shortest one.</p></li>
+<li><p>List comprehensions <code class="docutils literal notranslate"><span class="pre">[expression</span> <span class="pre">for</span> <span class="pre">item</span> <span class="pre">in</span> <span class="pre">iterable</span> <span class="pre">if</span> <span class="pre">condition]</span></code> replace <em>map</em> and <em>filter</em>; the same syntax builds dictionaries, sets and generator expressions.</p></li>
+<li><p><em>sorted</em>, <em>min</em> and <em>max</em> accept a <em>key</em> function; <em>.sort()</em> sorts in place and returns <em>None</em>.</p></li>
+<li><p><em>sum</em>, <em>any</em>, <em>all</em>, <em>math.prod</em> and <em>functools.reduce</em> reduce an iterable to a single value.</p></li>
+<li><p><em>itertools</em> provides products, combinations, running sums, slices of iterators…</p></li>
+<li><p>Lists, tuples, dictionaries and strings are iterable objects; iterators are traversed only once.</p></li>
+<li><p>Generators (<em>yield</em>) produce values lazily: they allow infinite streams and memory-efficient pipelines.</p></li>
+</ol>
+<section id="exercises">
+<h3>Exercises<a class="headerlink" href="#exercises" title="Permalink to this heading">#</a></h3>
+<p>Use the <em>random</em> module, comprehensions, generators and <em>itertools</em>, <strong>not numpy</strong> (except to check your results).</p>
+<ol class="arabic">
+<li><p>Implement a function that takes two tuples, with names and phone numbers, and returns a tuple of (name, phone number) pairs, using <em>zip</em>. Now return a dictionary, using a dictionary comprehension.</p></li>
+<li><p>Generate <span class="math notranslate nohighlight">\(n\)</span> 2D points <span class="math notranslate nohighlight">\((x, y)\)</span> randomly according to a 2D normal distribution (a gaussian with zero mean and sigma one, <code class="docutils literal notranslate"><span class="pre">random.gauss</span></code>).</p>
+<p>a) compute the distance of the points with respect to the origin.</p>
+<p>b) order the points by distance to the origin.</p>
+<p>c) select those points at a distance greater than 1 from the origin and which are in the first quadrant.</p>
+</li>
+<li><p>Random walks. Using the <code class="docutils literal notranslate"><span class="pre">random_walk</span></code> generator of section 6 and <code class="docutils literal notranslate"><span class="pre">itertools.islice</span></code>, simulate <span class="math notranslate nohighlight">\(M = 1000\)</span> walks of <span class="math notranslate nohighlight">\(N = 100\)</span> steps, and compute <span class="math notranslate nohighlight">\(\langle x_N^2 \rangle\)</span>. Compare with the expected value, <span class="math notranslate nohighlight">\(N\)</span>.</p></li>
+</ol>
+</section>
+<section id="bibliography">
+<h3>Bibliography<a class="headerlink" href="#bibliography" title="Permalink to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>“Structure and Interpretation of Computer Programs”, H. Abelson, G. J. Sussman and J. Sussman. McGraw-Hill (1996), (<a class="reference external" href="https://mitpress.mit.edu/sicp/full-text/book/book-Z-H-4.html">https://mitpress.mit.edu/sicp/full-text/book/book-Z-H-4.html</a>)</p></li>
+<li><p>Python Functional Programming HOWTO (<a class="reference external" href="https://docs.python.org/3/howto/functional.html">https://docs.python.org/3/howto/functional.html</a>)</p></li>
+<li><p>The <em>itertools</em> module (<a class="reference external" href="https://docs.python.org/3/library/itertools.html">https://docs.python.org/3/library/itertools.html</a>)</p></li>
+</ol>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="about_functions.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Advanced Computational Physics</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="about_testing.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Advanced Computational Physics</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-about-python-functions-classes-and-symbolic-computing">More about Python: Functions, Classes and Symbolic computing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#functional-programming-list-comprehensions-iterators-and-generators">Functional programming: List comprehensions, iterators and generators</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#x-cid-vidal-j-a-hernando-morata-in-collaboration-with-g-martinez-lema-m-kekic"><em>X. Cid Vidal, J.A. Hernando Morata</em>, in collaboration with <em>G. Martínez-Lema</em>, <em>M. Kekic</em>.</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#usc-october-2026">USC, October 2026</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction-to-functional-programming">1. Introduction to functional programming</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#some-useful-utilities">2. Some useful utilities</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zip">2.1 <em>zip</em></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#enumerate">2.2 <em>enumerate</em></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iterating-over-dictionaries">2.3 Iterating over dictionaries</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#list-comprehensions">3. List comprehensions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#comprehensions-map-and-filter">3.1 Comprehensions, <em>map</em> and <em>filter</em></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dictionary-and-set-comprehensions-generator-expressions">3.2 Dictionary and set comprehensions, generator expressions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sorting-a-list">3.3 Sorting a list</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reductions">3.4 Reductions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-itertools-module">4. The <em>itertools</em> module</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iterators">5. Iterators</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lists-from-iterators">5.1 Lists from iterators</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iterators-are-consumed">5.2 Iterators are consumed</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generators">6. Generators</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#advanced-optional-sending-values-to-a-generator">6.1 Advanced (optional): sending values to a generator</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bibliography">Bibliography</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Xabier Cid Vidal, J. Ángel Hernando Morata
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1528 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Advanced Computational Physics &#8212; Física Computacional Avanzada - USC</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" href="_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/clipboard.min.js"></script>
+    <script src="_static/copybutton.js"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="_static/sphinx-thebe.js"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'about_functions';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Advanced Computational Physics" href="about_list_expressions.html" />
+    <link rel="prev" title="Advanced Computational Physics" href="python_intro.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Física Computacional Avanzada - USC</p>
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="index.html">
+                    Advanced Computational Physics
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Preparing the course</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="setup.html">About the materials of this course</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">More about Python</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="python_intro.html">Introduction</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Functional programming</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about_list_expressions.html">List comprehensions, iterators and generators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about_testing.html">Decorators and testing</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Object-oriented Python</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="classes_intro.html">Introduction to classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="classes.html">Implementation of classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="classes_inheritance.html">Inheritance, exceptions and testing classes</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Scientific Python</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="concurrency_parallelism.html">Subprocesses, concurrency and parallelism</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sympy.html">Symbolic computing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numpy_scipy.html">NumPy and SciPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pandas.html">Pandas</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Fourier analysis and PDEs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="Fourier.html">Fourier series and transforms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PDEs_notebook.html">Numerical Methods for PDEs</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="PDE_Fourier_more_exercises.html">More exercises on PDEs and Fourier</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Shortcuts</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="shortcut_matplotlib1.html">Matplotlib shortcut (1)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shortcut_matplotlib2.html">Matplotlib shortcut (2)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Cookbooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="cookbook_numpy.html">NumPy cookbook</a></li>
+
+
+
+
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="cookbook_pandas.html">Pandas cookbook</a></li>
+
+
+
+
+
+
+
+
+
+
+
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://mybinder.org/v2/gh/xabiercidvidal/USC-FCA/main?urlpath=tree/./about_functions.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch onBinder"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img src="_static/images/logo_binder.svg">
+  </span>
+<span class="btn__text-container">Binder</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/xabiercidvidal/USC-FCA/blob/main/./about_functions.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch onColab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img src="_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+<a href="https://github.com/xabiercidvidal/USC-FCA" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/about_functions.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Advanced Computational Physics</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-about-python-functions-classes-and-symbolic-computing">More about Python: Functions, Classes and Symbolic computing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#functional-programming-functions">Functional programming: Functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#x-cid-vidal-j-a-hernando-morata-in-collaboration-with-g-martinez-lema-m-kekic"><em>X. Cid Vidal, J.A. Hernando Morata</em>, in collaboration with <em>G. Martínez-Lema</em>, <em>M. Kekic</em>.</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#usc-october-2026">USC, October 2026</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-functions">1. About functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recursion">1.1 Recursion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#functions-inside-functions">1.2 Functions inside functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#functions-are-objects-functions-as-variables-and-as-arguments">1.3 Functions are objects: functions as variables and as arguments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-function-can-return-a-function-closures">1.4 A function can return a function: closures</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scope-local-enclosing-global">1.5 Scope: local, enclosing, global</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#arguments-are-passed-by-reference">1.6 Arguments are passed by reference</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lambda-expressions">2. Lambda expressions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-arguments">3. About arguments</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#default-arguments">3.1 Default arguments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#arguments-from-a-list-or-tuple">3.2 Arguments from a list or tuple</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#arguments-from-a-dictionary">3.3 Arguments from a dictionary</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#variable-number-of-arguments-args-and-kwargs">3.4 Variable number of arguments: *args and **kwargs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fixing-arguments-functools-partial">3.5 Fixing arguments: functools.partial</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#type-hints">3.6 Type hints</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="advanced-computational-physics">
+<h1>Advanced Computational Physics<a class="headerlink" href="#advanced-computational-physics" title="Permalink to this heading">#</a></h1>
+<section id="more-about-python-functions-classes-and-symbolic-computing">
+<h2>More about Python: Functions, Classes and Symbolic computing<a class="headerlink" href="#more-about-python-functions-classes-and-symbolic-computing" title="Permalink to this heading">#</a></h2>
+<section id="functional-programming-functions">
+<h3>Functional programming: Functions<a class="headerlink" href="#functional-programming-functions" title="Permalink to this heading">#</a></h3>
+<section id="x-cid-vidal-j-a-hernando-morata-in-collaboration-with-g-martinez-lema-m-kekic">
+<h4><em>X. Cid Vidal, J.A. Hernando Morata</em>, in collaboration with <em>G. Martínez-Lema</em>, <em>M. Kekic</em>.<a class="headerlink" href="#x-cid-vidal-j-a-hernando-morata-in-collaboration-with-g-martinez-lema-m-kekic" title="Permalink to this heading">#</a></h4>
+</section>
+<section id="usc-october-2026">
+<h4>USC, October 2026<a class="headerlink" href="#usc-october-2026" title="Permalink to this heading">#</a></h4>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">' Last revision '</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">asctime</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> Last revision  Mon Sep 28 12:55:39 2026
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># general imports</span>
+<span class="o">%</span><span class="k">matplotlib</span> inline
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="c1"># possible styles: ggplot (simplicity), bmh (scientific data),</span>
+<span class="n">matplotlib</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s1">'ggplot'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="about-functions">
+<h2>1. About functions<a class="headerlink" href="#about-functions" title="Permalink to this heading">#</a></h2>
+<p>In this notebook we revisit some notions about <em>functions</em>.</p>
+<p>A function in Python is an encapsulated piece of code that can take several arguments, performs some computations and returns a result.</p>
+<p>The next cell shows the definition of a function, named <em>fib</em>, that returns a list with the first <em>n</em> Fibonacci numbers.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">fib</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" returns a list with the first n numbers of the Fibonacci series</span>
+<span class="sd">    """</span>
+    <span class="n">ns</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+        <span class="n">ns</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ns</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">ns</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+
+    <span class="k">return</span> <span class="n">ns</span><span class="p">[:</span><span class="n">n</span><span class="p">]</span>   <span class="c1"># the slice makes fib(0) and fib(1) correct too</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">n</span>      <span class="o">=</span> <span class="mi">10</span>
+<span class="n">values</span> <span class="o">=</span> <span class="n">fib</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fib</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">fib</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">fib</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+[] [0] [0, 1]
+</pre></div>
+</div>
+</div>
+</div>
+<p>A function has a name, <em>fib</em>, it is an object of type <em>function</em>, it can take arguments (here <em>n</em>) and it returns something (or <em>None</em>). In this case, <em>fib</em> returns a list with the first <em>n</em> Fibonacci numbers.</p>
+<p>The expressions of the function are its body; they follow the definition of the function and they are indented.</p>
+<p>The variables defined in the body are local and are deleted when the function ends. In this sense, a function defines its own scope (more on this in section 1.5).</p>
+<p>In general, functions should not change the values of their arguments inside the body (see section 1.6 to understand why this can happen).</p>
+<p>Some functions do not take arguments, or return nothing. But they are expected to do something, i.e. produce some <em>side effects</em>, such as printing or writing to an output, making plots, etc.</p>
+<section id="recursion">
+<h3>1.1 Recursion<a class="headerlink" href="#recursion" title="Permalink to this heading">#</a></h3>
+<p>Python supports recursion: a function can call itself. Here is the example of the function <em>nfactorial</em>, that computes the factorial of <em>n</em>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">nfactorial</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" returns n! = n*(n-1)*...*1</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">n</span> <span class="o">&lt;=</span> <span class="mi">1</span> <span class="p">):</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">n</span> <span class="o">*</span> <span class="n">nfactorial</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m</span> <span class="o">=</span> <span class="mi">4</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">' '</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="o">+</span> <span class="s1">'! = '</span><span class="p">,</span> <span class="n">nfactorial</span><span class="p">(</span><span class="n">m</span><span class="p">))</span>
+<span class="n">help</span><span class="p">(</span><span class="n">nfactorial</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 4! =  24
+Help on function nfactorial in module __main__:
+
+nfactorial(n)
+    returns n! = n*(n-1)*...*1
+</pre></div>
+</div>
+</div>
+</div>
+<p>Recursion in Python has two practical limitations:</p>
+<ol class="arabic simple">
+<li><p><strong>Depth</strong>: every call adds a frame to the stack, and Python stops at a (configurable) maximum depth. Unlike some functional languages, Python does <em>not</em> optimise tail calls.</p></li>
+<li><p><strong>Cost</strong>: a naive recursive implementation can repeat the same work many times. The recursive Fibonacci below calls itself <span class="math notranslate nohighlight">\(\sim\phi^n\)</span> times (<span class="math notranslate nohighlight">\(\phi \simeq 1.618\)</span>). We will fix this in section 1.5 with a cache.</p></li>
+</ol>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'maximum recursion depth:'</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">getrecursionlimit</span><span class="p">())</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">nfactorial</span><span class="p">(</span><span class="mi">5000</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">RecursionError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'RecursionError:'</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>maximum recursion depth: 1000
+RecursionError: maximum recursion depth exceeded
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">fib_rec</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" n-th Fibonacci number, naive recursion """</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">n</span>
+    <span class="k">return</span> <span class="n">fib_rec</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">fib_rec</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">28</span><span class="p">):</span>
+    <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="n">fn</span> <span class="o">=</span> <span class="n">fib_rec</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'fib_rec(</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s1">) = </span><span class="si">{</span><span class="n">fn</span><span class="si">:</span><span class="s1">8d</span><span class="si">}</span><span class="s1">   took </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> s'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>fib_rec(20) =     6765   took 0.001 s
+fib_rec(25) =    75025   took 0.010 s
+fib_rec(28) =   317811   took 0.040 s
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="functions-inside-functions">
+<h3>1.2 Functions inside functions<a class="headerlink" href="#functions-inside-functions" title="Permalink to this heading">#</a></h3>
+<p>A function can be defined inside another function. The inner function is then local, and can only be used in the scope of the outer function.</p>
+<p>In the following example, the <em>distance()</em> function is only defined and valid inside <em>element_at_closest_distance_to</em>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">element_at_closest_distance_to</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">xs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" return the element of the *xs* list that is closest to *x0*</span>
+<span class="sd">    """</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">distance</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">xi</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x0</span> <span class="o">-</span> <span class="n">xi</span><span class="p">)</span>
+
+    <span class="n">d</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">xi</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">:</span>
+        <span class="n">di</span> <span class="o">=</span> <span class="n">distance</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">xi</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">di</span> <span class="o">&lt;</span> <span class="n">d</span><span class="p">):</span>
+            <span class="n">d</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="n">di</span><span class="p">,</span> <span class="n">xi</span>
+
+    <span class="k">return</span> <span class="n">x</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x0</span><span class="p">,</span> <span class="n">xs</span> <span class="o">=</span> <span class="mi">6</span><span class="n">j</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="n">j</span><span class="p">,</span> <span class="mf">20.</span><span class="p">]</span>
+
+<span class="n">xi</span> <span class="o">=</span> <span class="n">element_at_closest_distance_to</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">xs</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">' closest point to x0 '</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="s1">' is :'</span><span class="p">,</span> <span class="n">xi</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> closest point to x0  6j  is : 1j
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="functions-are-objects-functions-as-variables-and-as-arguments">
+<h3>1.3 Functions are objects: functions as variables and as arguments<a class="headerlink" href="#functions-are-objects-functions-as-variables-and-as-arguments" title="Permalink to this heading">#</a></h3>
+<p>Functions are <em>first-class objects</em>: they can be assigned to a variable, stored in a list or passed to another function.</p>
+<p>In the following example <em>nf</em> is a variable, whose value is the function <em>nfactorial</em>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ns</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">ni</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">):</span>
+    <span class="n">ns</span><span class="o">.</span><span class="n">append</span><span class="p">(</span> <span class="n">nfactorial</span><span class="p">(</span><span class="n">ni</span><span class="p">)</span> <span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'factorials '</span><span class="p">,</span> <span class="n">ns</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>factorials  [1, 1, 2, 6, 24, 120]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">nf</span> <span class="o">=</span> <span class="n">nfactorial</span>
+<span class="n">ns</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">ni</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">):</span>
+    <span class="n">ns</span><span class="o">.</span><span class="n">append</span><span class="p">(</span> <span class="n">nf</span><span class="p">(</span><span class="n">ni</span><span class="p">)</span> <span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ns</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[1, 1, 2, 6, 24, 120]
+</pre></div>
+</div>
+</div>
+</div>
+<p>A function that takes (or returns) other functions is called a <strong>higher-order function</strong>. They are extremely common in numerical physics: integrators, root finders, minimisers or ODE solvers all take <em>the function to work on</em> as an argument.</p>
+<p>Here is a minimal integrator using the midpoint rule, <span class="math notranslate nohighlight">\(\int_a^b f(x)\,dx \simeq h \sum_i f(a + (i + 1/2)\, h)\)</span>, with <span class="math notranslate nohighlight">\(h = (b-a)/n\)</span>. It works for <em>any</em> function of one variable.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">integrate</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">1000</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" integral of f in [a, b] using the midpoint rule with n intervals</span>
+<span class="sd">    """</span>
+    <span class="n">h</span>     <span class="o">=</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="mf">0.</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="n">total</span> <span class="o">+=</span> <span class="n">f</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">h</span> <span class="o">*</span> <span class="n">total</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'int_0^pi sin(x) dx = '</span><span class="p">,</span> <span class="n">integrate</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'int_0^1  e^x dx   = '</span><span class="p">,</span> <span class="n">integrate</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">),</span> <span class="s1">' (exact:'</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">e</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">')'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>int_0^pi sin(x) dx =  2.0000008224672676
+int_0^1  e^x dx   =  1.7182817568639708  (exact: 1.718281828459045 )
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="a-function-can-return-a-function-closures">
+<h3>1.4 A function can return a function: closures<a class="headerlink" href="#a-function-can-return-a-function-closures" title="Permalink to this heading">#</a></h3>
+<p>A function can also create and return another function.</p>
+<p>In the following example, we pass to a function, <em>create_polynomial</em>, a list of coefficients, <span class="math notranslate nohighlight">\([a_0, a_1, \dots, a_n]\)</span>, and it returns the actual polynomial function, <span class="math notranslate nohighlight">\(p(x)\)</span>. When called with a scalar <span class="math notranslate nohighlight">\(x\)</span>, it computes <span class="math notranslate nohighlight">\(p(x) = a_0 + a_1 \, x + a_2 \, x^2 + ... + a_n x^n = \sum_{i=0}^n a_i \, x^i\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">create_polynomial</span><span class="p">(</span><span class="n">coefficients</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" returns a function that is a polynomial with the coefficients</span>
+<span class="sd">    given in the list coefficients</span>
+<span class="sd">    """</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">pol</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="mf">0.</span>
+        <span class="k">for</span> <span class="n">i</span>  <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">coefficients</span><span class="p">)):</span>
+            <span class="n">y</span> <span class="o">=</span> <span class="n">y</span> <span class="o">+</span> <span class="n">coefficients</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="n">i</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">y</span>
+
+    <span class="k">return</span> <span class="n">pol</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># pol is the polynomial p(x) = 1 - x + 2 x**2</span>
+<span class="n">coefficients</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">2.</span><span class="p">)</span>
+<span class="n">x0</span>           <span class="o">=</span> <span class="mf">2.</span>
+<span class="n">pol</span>          <span class="o">=</span> <span class="n">create_polynomial</span><span class="p">(</span><span class="n">coefficients</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">' pol is a : '</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">pol</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">' is pol callable '</span><span class="p">,</span> <span class="nb">callable</span><span class="p">(</span><span class="n">pol</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">' pol(x0) with x0 '</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="s1">' = '</span>  <span class="p">,</span> <span class="n">pol</span><span class="p">(</span><span class="n">x0</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> pol is a :  &lt;class 'function'&gt;
+ is pol callable  True
+ pol(x0) with x0  2.0  =  7.0
+</pre></div>
+</div>
+</div>
+</div>
+<p>Note that <em>pol</em> still “remembers” the value of <em>coefficients</em> after <em>create_polynomial</em> has finished. A function that carries with it variables from the scope where it was created is called a <strong>closure</strong>. The remembered values are stored in the function object itself:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">pol</span><span class="o">.</span><span class="vm">__closure__</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">cell_contents</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(1.0, -1.0, 2.0)
+</pre></div>
+</div>
+</div>
+</div>
+<p>Also note that nothing in <em>pol</em> requires <span class="math notranslate nohighlight">\(x\)</span> to be a number: it only needs <code class="docutils literal notranslate"><span class="pre">*</span></code>, <code class="docutils literal notranslate"><span class="pre">+</span></code> and <code class="docutils literal notranslate"><span class="pre">**</span></code> to work. So it works directly on a numpy array (this is called <em>duck typing</em>: “if it walks like a duck…”):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mf">5.</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">pol</span><span class="p">(</span><span class="n">xs</span><span class="p">));</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'x'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'y'</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/af01c675aa8fe8611b6700f48bfedb756f1f40823277304a71ca82ba344df043.png" src="_images/af01c675aa8fe8611b6700f48bfedb756f1f40823277304a71ca82ba344df043.png" />
+</div>
+</div>
+</section>
+<section id="scope-local-enclosing-global">
+<h3>1.5 Scope: local, enclosing, global<a class="headerlink" href="#scope-local-enclosing-global" title="Permalink to this heading">#</a></h3>
+<p>When Python finds a name inside a function, it looks for it in this order (the <strong>LEGB</strong> rule):</p>
+<ol class="arabic simple">
+<li><p><strong>L</strong>ocal: names defined in the function.</p></li>
+<li><p><strong>E</strong>nclosing: names in the functions that contain it (this is what makes closures work).</p></li>
+<li><p><strong>G</strong>lobal: names defined at the top level of the module (or notebook).</p></li>
+<li><p><strong>B</strong>uilt-in: <em>print</em>, <em>len</em>, <em>sum</em>…</p></li>
+</ol>
+<p><em>Assigning</em> to a name inside a function creates a local variable, unless you declare it <em>global</em> (almost always a bad idea) or <em>nonlocal</em> (to modify a variable of the enclosing function).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="mi">10</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">():</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="mi">5</span>          <span class="c1"># a new local x, the global one is untouched</span>
+    <span class="k">return</span> <span class="n">x</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="p">(),</span> <span class="n">x</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">make_counter</span><span class="p">():</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">counter</span><span class="p">():</span>
+        <span class="k">nonlocal</span> <span class="n">count</span>      <span class="c1"># without this line: UnboundLocalError</span>
+        <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">return</span> <span class="n">count</span>
+    <span class="k">return</span> <span class="n">counter</span>
+
+<span class="n">c1</span><span class="p">,</span> <span class="n">c2</span> <span class="o">=</span> <span class="n">make_counter</span><span class="p">(),</span> <span class="n">make_counter</span><span class="p">()</span>
+<span class="n">c1</span><span class="p">();</span> <span class="n">c1</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'c1 called'</span><span class="p">,</span> <span class="n">c1</span><span class="p">(),</span> <span class="s1">'times; c2 called'</span><span class="p">,</span> <span class="n">c2</span><span class="p">(),</span> <span class="s1">'times'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>5 10
+c1 called 3 times; c2 called 1 times
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Application: memoization.</strong> A closure can keep a private cache of results already computed. This turns the exponential recursive Fibonacci of section 1.1 into a linear one:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">make_fib</span><span class="p">():</span>
+    <span class="n">cache</span> <span class="o">=</span> <span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fib_mem</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">cache</span><span class="p">:</span>
+            <span class="n">cache</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="n">fib_mem</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">fib_mem</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">2</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">cache</span><span class="p">[</span><span class="n">n</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">fib_mem</span>
+
+<span class="n">fib_mem</span> <span class="o">=</span> <span class="n">make_fib</span><span class="p">()</span>
+<span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'fib_mem(28) ='</span><span class="p">,</span> <span class="n">fib_mem</span><span class="p">(</span><span class="mi">28</span><span class="p">),</span> <span class="sa">f</span><span class="s1">'  took </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s1">.6f</span><span class="si">}</span><span class="s1"> s'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'fib_mem(200) ='</span><span class="p">,</span> <span class="n">fib_mem</span><span class="p">(</span><span class="mi">200</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>fib_mem(28) = 317811   took 0.000042 s
+fib_mem(200) = 280571172992510140037611932413038677189525
+</pre></div>
+</div>
+</div>
+</div>
+<p>The standard library already provides this: <em>functools.lru_cache</em> (and <em>functools.cache</em>). They are used as <em>decorators</em>, a syntax we will introduce in the notebook about testing.</p>
+<p><strong>A classic trap: late binding.</strong> A closure remembers the <em>variable</em>, not its value at creation time. Here all three functions see the last value of <em>i</em>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">multipliers</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+    <span class="n">multipliers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">i</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span>      <span class="c1"># lambda: see section 2</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'late binding :'</span><span class="p">,</span> <span class="p">[</span><span class="n">m</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">multipliers</span><span class="p">])</span>
+
+<span class="c1"># fix: freeze the current value of i as a default argument</span>
+<span class="n">multipliers</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+    <span class="n">multipliers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">i</span><span class="o">=</span><span class="n">i</span><span class="p">:</span> <span class="n">i</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'fixed        :'</span><span class="p">,</span> <span class="p">[</span><span class="n">m</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">multipliers</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>late binding : [20, 20, 20]
+fixed        : [0, 10, 20]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="arguments-are-passed-by-reference">
+<h3>1.6 Arguments are passed by reference<a class="headerlink" href="#arguments-are-passed-by-reference" title="Permalink to this heading">#</a></h3>
+<p>Python passes to the function a <em>reference</em> to the object, not a copy. If the object is <strong>mutable</strong> (a list, a dictionary, a numpy array…) and the function modifies it in place, the change is seen outside. Re-assigning the name inside the function, instead, only changes the local name.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">append_zero</span><span class="p">(</span><span class="n">xs</span><span class="p">):</span>
+    <span class="n">xs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>          <span class="c1"># modifies the object: visible outside</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">rebind</span><span class="p">(</span><span class="n">xs</span><span class="p">):</span>
+    <span class="n">xs</span> <span class="o">=</span> <span class="p">[</span><span class="mi">99</span><span class="p">]</span>             <span class="c1"># new local object: invisible outside</span>
+
+<span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+<span class="n">append_zero</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'after append_zero :'</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
+<span class="n">rebind</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'after rebind      :'</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">normalize_in_place</span><span class="p">(</span><span class="n">v</span><span class="p">):</span>
+    <span class="n">v</span> <span class="o">/=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>     <span class="c1"># in-place operation on a numpy array!</span>
+
+<span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">3.</span><span class="p">,</span> <span class="mf">4.</span><span class="p">])</span>
+<span class="n">normalize_in_place</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'v is now          :'</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>after append_zero : [1, 2, 0]
+after rebind      : [1, 2, 0]
+v is now          : [0.6 0.8]
+</pre></div>
+</div>
+</div>
+</div>
+<p>If you do not want to modify the caller’s data, work on a copy (<code class="docutils literal notranslate"><span class="pre">xs</span> <span class="pre">=</span> <span class="pre">list(xs)</span></code>, <code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">=</span> <span class="pre">v.copy()</span></code>), or better, return a new object.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="lambda-expressions">
+<h2>2. Lambda expressions<a class="headerlink" href="#lambda-expressions" title="Permalink to this heading">#</a></h2>
+<p><strong>lambda</strong> allows you to define a small function in a single expression, on the fly, without giving it a name!</p>
+<p>In the following example <em>sq</em> is a function defined using <em>lambda</em> that computes the square of its argument. (Assigning a lambda to a name is fine for a demo, but the style guide, PEP 8, recommends using <em>def</em> in that case.)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sq</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span> <span class="p">:</span> <span class="n">x</span> <span class="o">*</span> <span class="n">x</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">' sq(3) = '</span><span class="p">,</span> <span class="n">sq</span><span class="p">(</span><span class="mf">3.</span><span class="p">))</span>
+
+<span class="n">xs</span>  <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="n">xs2</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">xi</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">:</span>
+    <span class="n">xs2</span><span class="o">.</span><span class="n">append</span><span class="p">(</span> <span class="n">sq</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span> <span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">' xs     = '</span><span class="p">,</span> <span class="n">xs</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">' sq(xs) = '</span><span class="p">,</span> <span class="n">xs2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> sq(3) =  9.0
+ xs     =  [0, 1, 2, 3]
+ sq(xs) =  [0, 1, 4, 9]
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>lambda</strong> functions are a common ingredient in <strong>functional programming</strong>.</p>
+<p>They usually appear as arguments of other functions, like the <em>map()</em> and <em>filter()</em> builtin functions.</p>
+<p>In the following example, <em>map()</em> applies a function defined on the fly using lambda to compute the square of the elements of the list <em>xs</em>, and produces another list with the squared values!</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xs</span>  <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="n">xs2</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span> <span class="p">:</span> <span class="n">x</span> <span class="o">*</span> <span class="n">x</span><span class="p">,</span> <span class="n">xs</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">' xs  =  '</span><span class="p">,</span> <span class="n">xs</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">' xs2 = '</span> <span class="p">,</span> <span class="n">xs2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> xs  =   [0, 1, 2, 3]
+ xs2 =  [0, 1, 4, 9]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Here is another example: the <strong>lambda</strong> defines a boolean function (a <em>predicate</em>) that returns <em>True</em> if the argument is even and <em>False</em> if it is odd. Applied with <em>map()</em>, we get a list of booleans:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ns</span>      <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+<span class="n">is_even</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="n">n</span><span class="o">%</span><span class="k">2</span> == 0
+<span class="n">even1</span>   <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">is_even</span>              <span class="p">,</span> <span class="n">ns</span><span class="p">))</span>
+<span class="n">even2</span>   <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">ni</span><span class="p">:</span> <span class="n">ni</span><span class="o">%</span><span class="k">2</span> == 0 , ns))
+<span class="nb">print</span><span class="p">(</span><span class="s1">' ns    '</span><span class="p">,</span> <span class="n">ns</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">' even1 '</span><span class="p">,</span> <span class="n">even1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">' even2 '</span><span class="p">,</span> <span class="n">even2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> ns     [0, 1, 2, 3, 4, 5]
+ even1  [True, False, True, False, True, False]
+ even2  [True, False, True, False, True, False]
+</pre></div>
+</div>
+</div>
+</div>
+<p>With the <em>filter()</em> builtin function, instead, the predicate is used to <em>select</em> the even numbers of the list:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ns2</span>   <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">map</span>   <span class="p">(</span><span class="k">lambda</span> <span class="n">ni</span><span class="p">:</span> <span class="n">ni</span> <span class="o">*</span> <span class="n">ni</span><span class="p">,</span> <span class="n">ns</span><span class="p">))</span>
+<span class="n">evs1</span>  <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">filter</span><span class="p">(</span><span class="k">lambda</span> <span class="n">ni</span><span class="p">:</span> <span class="n">ni</span><span class="o">%</span><span class="k">2</span> == 0, ns))
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">' ns   '</span><span class="p">,</span> <span class="n">ns</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">' ns2  '</span><span class="p">,</span> <span class="n">ns2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">' evs1 '</span><span class="p">,</span> <span class="n">evs1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> ns    [0, 1, 2, 3, 4, 5]
+ ns2   [0, 1, 4, 9, 16, 25]
+ evs1  [0, 2, 4]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Many builtin functions accept a <em>key</em> function, where lambda is very handy. For instance, the function of section 1.2 can be written in one line:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x0</span><span class="p">,</span> <span class="n">xs</span> <span class="o">=</span> <span class="mi">6</span><span class="n">j</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="n">j</span><span class="p">,</span> <span class="mf">20.</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">xi</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x0</span> <span class="o">-</span> <span class="n">xi</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1j
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="about-arguments">
+<h2>3. About arguments<a class="headerlink" href="#about-arguments" title="Permalink to this heading">#</a></h2>
+<section id="default-arguments">
+<h3>3.1 Default arguments<a class="headerlink" href="#default-arguments" title="Permalink to this heading">#</a></h3>
+<p>It is common that some arguments of a function take default values. We assign the default value, <em>argument = value</em>, in the definition of the function. If the user does not pass that argument, the function will use the default value!</p>
+<p>In the following example, the gravitational acceleration <em>g</em> is set by default to its value on Earth.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">pendulum_period</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">g</span><span class="o">=</span><span class="mf">9.81</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" small-oscillation period [s] of a pendulum of length L [m] """</span>
+    <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">L</span> <span class="o">/</span> <span class="n">g</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Earth: '</span><span class="p">,</span> <span class="n">pendulum_period</span><span class="p">(</span><span class="mf">1.</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Moon : '</span><span class="p">,</span> <span class="n">pendulum_period</span><span class="p">(</span><span class="mf">1.</span><span class="p">,</span> <span class="n">g</span><span class="o">=</span><span class="mf">1.62</span><span class="p">))</span>   <span class="c1"># passing the argument by name</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Earth:  2.0060666807106475
+Moon :  4.93653659795374
+</pre></div>
+</div>
+</div>
+</div>
+<p>Note: arguments with default values must go after those without them!</p>
+<p><strong>A classic trap: mutable default values.</strong> The default value is created <em>once</em>, when the function is defined, not every time the function is called. If it is mutable, it is shared between calls:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">add_measurement</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="p">[]):</span>
+    <span class="n">data</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">data</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">add_measurement</span><span class="p">(</span><span class="mf">1.</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">add_measurement</span><span class="p">(</span><span class="mf">2.</span><span class="p">))</span>     <span class="c1"># surprise!</span>
+
+<span class="c1"># the standard fix: use None as default and create the object inside</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_measurement</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">data</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">data</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">data</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">add_measurement</span><span class="p">(</span><span class="mf">1.</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">add_measurement</span><span class="p">(</span><span class="mf">2.</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[1.0]
+[1.0, 2.0]
+[1.0]
+[2.0]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="arguments-from-a-list-or-tuple">
+<h3>3.2 Arguments from a list or tuple<a class="headerlink" href="#arguments-from-a-list-or-tuple" title="Permalink to this heading">#</a></h3>
+<p>You can pass several arguments to a function using a list or a tuple. In order to unpack it, just use the * operator in front!</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">prod</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">a</span> <span class="o">*</span> <span class="n">b</span>
+
+<span class="c1">## note the * notation!</span>
+<span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">prod</span><span class="p">(</span><span class="o">*</span><span class="n">x</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>-3
+</pre></div>
+</div>
+</div>
+</div>
+<p>A function can also return several objects. They are returned as a <em>tuple</em>, that can be used either as a tuple or unpacked into individual variables.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">total_and_delta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span> <span class="o">-</span> <span class="n">b</span>
+
+<span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="mf">1.</span>
+<span class="n">cc</span> <span class="o">=</span> <span class="n">total_and_delta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">cc</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cc</span><span class="p">)</span>
+<span class="n">total</span><span class="p">,</span> <span class="n">delta</span> <span class="o">=</span> <span class="n">total_and_delta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'total '</span><span class="p">,</span> <span class="n">total</span><span class="p">,</span> <span class="s1">', delta'</span><span class="p">,</span> <span class="n">delta</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;class 'tuple'&gt;
+(5.0, 3.0)
+total  5.0 , delta 3.0
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cc</span>  <span class="o">=</span> <span class="n">total_and_delta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'total '</span><span class="p">,</span> <span class="n">cc</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s1">', delta'</span><span class="p">,</span> <span class="n">cc</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>total  5.0 , delta 3.0
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="arguments-from-a-dictionary">
+<h3>3.3 Arguments from a dictionary<a class="headerlink" href="#arguments-from-a-dictionary" title="Permalink to this heading">#</a></h3>
+<p>You can also pass the arguments to a function using a dictionary. In that case the keys of the dictionary should be strings identical to the names of the arguments of the function. You need to use the double ** operator in front of the dictionary!</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">print_client_phone</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">phone</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">' client '</span><span class="p">,</span> <span class="n">client</span><span class="p">,</span> <span class="s1">' phone '</span><span class="p">,</span> <span class="n">phone</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">print_client_phone</span><span class="p">(</span><span class="s1">'Perico'</span><span class="p">,</span> <span class="mi">66123153</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> client  Perico  phone  66123153
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'client'</span> <span class="p">:</span> <span class="s1">'Perico'</span><span class="p">,</span> <span class="s1">'phone'</span> <span class="p">:</span> <span class="mi">22123123</span><span class="p">}</span>
+<span class="c1"># note ** notation</span>
+<span class="n">print_client_phone</span><span class="p">(</span><span class="o">**</span><span class="n">data</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> client  Perico  phone  22123123
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="variable-number-of-arguments-args-and-kwargs">
+<h3>3.4 Variable number of arguments: *args and **kwargs<a class="headerlink" href="#variable-number-of-arguments-args-and-kwargs" title="Permalink to this heading">#</a></h3>
+<p>The same * and ** operators can be used in the <em>definition</em> of a function. Then the function accepts any number of positional arguments, collected in a tuple (conventionally called <em>args</em>), and/or any number of keyword arguments, collected in a dictionary (<em>kwargs</em>).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">show_arguments</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">' args   ='</span><span class="p">,</span> <span class="n">args</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">' kwargs ='</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span>
+
+<span class="n">show_arguments</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mf">2.</span><span class="p">,</span> <span class="s1">'three'</span><span class="p">,</span> <span class="n">mass</span><span class="o">=</span><span class="mf">0.511</span><span class="p">,</span> <span class="n">charge</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> args   = (1, 2.0, 'three')
+ kwargs = {'mass': 0.511, 'charge': -1}
+</pre></div>
+</div>
+</div>
+</div>
+<p>This is very useful to write generic code that <em>passes the parameters through</em> to another function, without knowing them in advance:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">xs</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" evaluates f(x, *args, **kwargs) for each x in xs """</span>
+    <span class="n">ys</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">:</span>
+        <span class="n">ys</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">ys</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">harmonic</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mf">1.</span><span class="p">,</span> <span class="n">x0</span><span class="o">=</span><span class="mf">0.</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" harmonic potential """</span>
+    <span class="k">return</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">k</span> <span class="o">*</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">x0</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">evaluate</span><span class="p">(</span><span class="n">harmonic</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">2.</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">evaluate</span><span class="p">(</span><span class="n">harmonic</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">2.</span><span class="p">],</span> <span class="mf">4.</span><span class="p">))</span>            <span class="c1"># k = 4</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">evaluate</span><span class="p">(</span><span class="n">harmonic</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">2.</span><span class="p">],</span> <span class="n">k</span><span class="o">=</span><span class="mf">4.</span><span class="p">,</span> <span class="n">x0</span><span class="o">=</span><span class="mf">1.</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[0.0, 0.5, 2.0]
+[0.0, 2.0, 8.0]
+[2.0, 0.0, 2.0]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Arguments placed after a bare <code class="docutils literal notranslate"><span class="pre">*</span></code> in the definition are <strong>keyword-only</strong>: they must be passed by name. This avoids mistakes with functions that have many parameters of the same type. (Similarly, arguments before a <code class="docutils literal notranslate"><span class="pre">/</span></code> are <em>positional-only</em>.)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">gaussian</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">mu</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">1.</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span> <span class="o">*</span> <span class="p">((</span><span class="n">x</span> <span class="o">-</span> <span class="n">mu</span><span class="p">)</span> <span class="o">/</span> <span class="n">sigma</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">sigma</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">gaussian</span><span class="p">(</span><span class="mf">1.</span><span class="p">,</span> <span class="n">mu</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">2.</span><span class="p">))</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">gaussian</span><span class="p">(</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">2.</span><span class="p">)</span>          <span class="c1"># is 2. the mean or the sigma? Python refuses to guess</span>
+<span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'TypeError:'</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0.17603266338214976
+TypeError: gaussian() takes 1 positional argument but 3 were given
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="fixing-arguments-functools-partial">
+<h3>3.5 Fixing arguments: functools.partial<a class="headerlink" href="#fixing-arguments-functools-partial" title="Permalink to this heading">#</a></h3>
+<p>Frequently a tool (like our <em>integrate</em> of section 1.3, or the scipy integrators and minimisers) wants a function of a single variable, <span class="math notranslate nohighlight">\(f(x)\)</span>, but our function has parameters, <span class="math notranslate nohighlight">\(V(x; k, x_0)\)</span>. <em>functools.partial</em> creates a new function with some of the arguments already fixed:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">partial</span>
+
+<span class="n">V</span> <span class="o">=</span> <span class="n">partial</span><span class="p">(</span><span class="n">harmonic</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mf">4.</span><span class="p">,</span> <span class="n">x0</span><span class="o">=</span><span class="mf">1.</span><span class="p">)</span>     <span class="c1"># V(x) = harmonic(x, k=4., x0=1.)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">V</span><span class="p">(</span><span class="mf">2.</span><span class="p">),</span> <span class="n">harmonic</span><span class="p">(</span><span class="mf">2.</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mf">4.</span><span class="p">,</span> <span class="n">x0</span><span class="o">=</span><span class="mf">1.</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'int_0^2 V(x) dx ='</span><span class="p">,</span> <span class="n">integrate</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">2.</span><span class="p">),</span> <span class="s1">' (exact: 4/3)'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2.0 2.0
+int_0^2 V(x) dx = 1.3333320000000004  (exact: 4/3)
+</pre></div>
+</div>
+</div>
+</div>
+<p>The same could be done with a closure or a lambda, <code class="docutils literal notranslate"><span class="pre">lambda</span> <span class="pre">x:</span> <span class="pre">harmonic(x,</span> <span class="pre">k=4.,</span> <span class="pre">x0=1.)</span></code>, but <em>partial</em> is more explicit (and, unlike lambdas, partial objects can be sent to other processes, which matters for multiprocessing).</p>
+</section>
+<section id="type-hints">
+<h3>3.6 Type hints<a class="headerlink" href="#type-hints" title="Permalink to this heading">#</a></h3>
+<p>Python only requires that the arguments of a function support the operations used in its body: arguments are ‘generic’.</p>
+<p>Some programmers consider this a disadvantage. You can <em>annotate</em> the arguments and the return value with their expected types to make the code more readable (see the <em>typing</em> and <em>collections.abc</em> modules).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">create_polynomial</span><span class="p">(</span><span class="n">coefficients</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">""" returns a function that is a polynomial with the coefficients given in the tuple coefficients</span>
+<span class="sd">    """</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">pol</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="mf">0.</span>
+        <span class="k">for</span> <span class="n">i</span>  <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">coefficients</span><span class="p">)):</span>
+            <span class="n">y</span> <span class="o">=</span> <span class="n">y</span> <span class="o">+</span> <span class="n">coefficients</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="n">i</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">y</span>
+    <span class="k">return</span> <span class="n">pol</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">create_polynomial</span><span class="o">.</span><span class="vm">__annotations__</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'coefficients': tuple[float, ...], 'return': collections.abc.Callable[[float], float]}
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Important</strong>: annotations are <em>not</em> checked by Python at run time. They are documentation for humans, editors and external tools like <em>mypy</em>, which check them without running the code. Here the wrong call is accepted, and it only fails later, when the polynomial is evaluated:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cas</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">)</span>
+<span class="n">pol</span> <span class="o">=</span> <span class="n">create_polynomial</span><span class="p">(</span><span class="n">cas</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pol</span><span class="p">(</span><span class="mf">1.</span><span class="p">))</span>
+
+<span class="n">pol_bad</span> <span class="o">=</span> <span class="n">create_polynomial</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>          <span class="c1"># wrong type, but no error here...</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">pol_bad</span><span class="p">(</span><span class="mf">1.</span><span class="p">)</span>                          <span class="c1"># ... the error appears only when len(1) is evaluated</span>
+<span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'TypeError:'</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>3.0
+TypeError: object of type 'int' has no len()
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Permalink to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Functions are objects: they can be stored in variables, passed to other functions and returned by functions.</p></li>
+<li><p>Functions can be recursive, but Python limits the recursion depth and naive recursion can be very expensive.</p></li>
+<li><p>A function created inside another one is a <em>closure</em>: it remembers the variables of the enclosing scope (LEGB rule, <em>nonlocal</em>).</p></li>
+<li><p>Arguments are passed by reference: mutable arguments can be modified by the function.</p></li>
+<li><p><em>lambda</em> creates small anonymous functions, typically used with <em>map</em>, <em>filter</em> or as <em>key</em> functions.</p></li>
+<li><p>Default arguments are evaluated only once: never use a mutable default.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">*args</span></code>, <code class="docutils literal notranslate"><span class="pre">**kwargs</span></code>, keyword-only arguments and <em>functools.partial</em> give flexible interfaces.</p></li>
+<li><p>Type hints document the code, but they are not enforced at run time.</p></li>
+</ol>
+<section id="exercises">
+<h3>Exercises<a class="headerlink" href="#exercises" title="Permalink to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Define a function to compute the mean and the variance of a list of numbers, without numpy. Check the result with numpy.</p></li>
+<li><p>Define the Poisson probability function, <span class="math notranslate nohighlight">\(p(n | \mu) = \mu^n e^{-\mu} / n!\)</span>.</p>
+<ul class="simple">
+<li><p>Define a function that, given the mean value <span class="math notranslate nohighlight">\(\mu\)</span> of a Poisson distribution, returns a function <span class="math notranslate nohighlight">\(f(n)\)</span> such that <span class="math notranslate nohighlight">\(f(n) = p(n | \mu)\)</span> (a closure). Check that <span class="math notranslate nohighlight">\(\sum_{n=0}^{50} f(n) \simeq 1\)</span> for <span class="math notranslate nohighlight">\(\mu = 5\)</span>.</p></li>
+</ul>
+</li>
+<li><p>Numerical derivatives with closures. Write <code class="docutils literal notranslate"><span class="pre">derivative(f,</span> <span class="pre">h=1e-5)</span></code> that returns a <em>function</em> approximating <span class="math notranslate nohighlight">\(f'(x)\)</span> with the central difference <span class="math notranslate nohighlight">\([f(x+h) - f(x-h)]/2h\)</span>. Check that the derivative of <code class="docutils literal notranslate"><span class="pre">math.sin</span></code> is <code class="docutils literal notranslate"><span class="pre">math.cos</span></code>.</p>
+<ul class="simple">
+<li><p>Add an optional argument <code class="docutils literal notranslate"><span class="pre">method</span></code> (<code class="docutils literal notranslate"><span class="pre">'forward'</span></code> or <code class="docutils literal notranslate"><span class="pre">'central'</span></code>) and print the error at <span class="math notranslate nohighlight">\(x=1\)</span> for <span class="math notranslate nohighlight">\(h = 10^{-1}, 10^{-2}, \dots, 10^{-8}\)</span>. Which method is more accurate?</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="python_intro.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Advanced Computational Physics</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="about_list_expressions.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Advanced Computational Physics</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-about-python-functions-classes-and-symbolic-computing">More about Python: Functions, Classes and Symbolic computing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#functional-programming-functions">Functional programming: Functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#x-cid-vidal-j-a-hernando-morata-in-collaboration-with-g-martinez-lema-m-kekic"><em>X. Cid Vidal, J.A. Hernando Morata</em>, in collaboration with <em>G. Martínez-Lema</em>, <em>M. Kekic</em>.</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#usc-october-2026">USC, October 2026</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-functions">1. About functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recursion">1.1 Recursion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#functions-inside-functions">1.2 Functions inside functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#functions-are-objects-functions-as-variables-and-as-arguments">1.3 Functions are objects: functions as variables and as arguments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-function-can-return-a-function-closures">1.4 A function can return a function: closures</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scope-local-enclosing-global">1.5 Scope: local, enclosing, global</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#arguments-are-passed-by-reference">1.6 Arguments are passed by reference</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lambda-expressions">2. Lambda expressions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#about-arguments">3. About arguments</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#default-arguments">3.1 Default arguments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#arguments-from-a-list-or-tuple">3.2 Arguments from a list or tuple</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#arguments-from-a-dictionary">3.3 Arguments from a dictionary</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#variable-number-of-arguments-args-and-kwargs">3.4 Variable number of arguments: *args and **kwargs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fixing-arguments-functools-partial">3.5 Fixing arguments: functools.partial</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#type-hints">3.6 Type hints</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Xabier Cid Vidal, J. Ángel Hernando Morata
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

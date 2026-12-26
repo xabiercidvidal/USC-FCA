@@ -1,0 +1,2923 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Advanced Computational Physics &#8212; Física Computacional Avanzada - USC</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" href="_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/clipboard.min.js"></script>
+    <script src="_static/copybutton.js"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="_static/sphinx-thebe.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'pandas';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Fourier series" href="Fourier.html" />
+    <link rel="prev" title="Advanced Computational Physics" href="numpy_scipy.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Física Computacional Avanzada - USC</p>
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="index.html">
+                    Advanced Computational Physics
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Preparing the course</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="setup.html">About the materials of this course</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">More about Python</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="python_intro.html">Introduction</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Functional programming</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="about_functions.html">Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about_list_expressions.html">List comprehensions, iterators and generators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about_testing.html">Decorators and testing</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Object-oriented Python</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="classes_intro.html">Introduction to classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="classes.html">Implementation of classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="classes_inheritance.html">Inheritance, exceptions and testing classes</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Scientific Python</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="concurrency_parallelism.html">Subprocesses, concurrency and parallelism</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sympy.html">Symbolic computing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numpy_scipy.html">NumPy and SciPy</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Pandas</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Fourier analysis and PDEs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="Fourier.html">Fourier series and transforms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PDEs_notebook.html">Numerical Methods for PDEs</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="PDE_Fourier_more_exercises.html">More exercises on PDEs and Fourier</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Shortcuts</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="shortcut_matplotlib1.html">Matplotlib shortcut (1)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shortcut_matplotlib2.html">Matplotlib shortcut (2)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Cookbooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="cookbook_numpy.html">NumPy cookbook</a></li>
+
+
+
+
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="cookbook_pandas.html">Pandas cookbook</a></li>
+
+
+
+
+
+
+
+
+
+
+
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://mybinder.org/v2/gh/xabiercidvidal/USC-FCA/main?urlpath=tree/./pandas.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch onBinder"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img src="_static/images/logo_binder.svg">
+  </span>
+<span class="btn__text-container">Binder</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/xabiercidvidal/USC-FCA/blob/main/./pandas.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch onColab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img src="_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+<a href="https://github.com/xabiercidvidal/USC-FCA" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/pandas.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Advanced Computational Physics</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-about-python-functions-classes-and-symbolic-computing">More about Python: Functions, Classes and Symbolic computing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction-to-pandas">Introduction to Pandas</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#x-cid-vidal"><em>X. Cid Vidal</em></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#usc-october-2025">USC, October 2025</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Introduction to pandas</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-pandas">Why pandas?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pandas-in-physics-and-data-science">pandas in Physics and Data Science</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#further-reading-related-tools">Further reading &amp; related tools</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#series-vs-ndarray">Series vs ndarray</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#series-creation">Series creation</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dataframe-creation">DataFrame creation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#index-types-and-multiindex">Index types and MultiIndex</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dataframe-with-multiindex-columns-and-rows">DataFrame with MultiIndex (columns and rows)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#indexing-selection-slicing">Indexing, selection, slicing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-values-and-avoiding-chained-assignment-pitfalls">Setting values and avoiding chained-assignment pitfalls</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#advanced-selection-query-eval-and-callable-selection">Advanced selection: <code class="docutils literal notranslate"><span class="pre">.query()</span></code>, <code class="docutils literal notranslate"><span class="pre">.eval()</span></code>, and callable selection</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#operations-and-broadcasting">Operations and broadcasting</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#missing-data">Missing data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#grouping-and-aggregation">Grouping and aggregation</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#groupby-mechanics">GroupBy mechanics</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#named-aggregation">Named aggregation</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#apply-map-transform-agg">apply/map/transform/agg</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#merging-joining-concatenation">Merging, joining, concatenation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#concat-stacking-dataframes"><code class="docutils literal notranslate"><span class="pre">concat</span></code>: stacking DataFrames</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reshaping-melt-pivot-pivot-table-stack-unstack">Reshaping: melt, pivot, pivot_table, stack/unstack</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-and-writing-csv-json-pickle-parquet-and-a-note-on-hdf5">Reading and writing: CSV, JSON, pickle, parquet, and a note on HDF5</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#file-format-comparison-tradeoffs">File format comparison: tradeoffs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hdf5-note">HDF5 note</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#parquet-example-fast-columnar-storage">Parquet example (fast columnar storage)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-would-be-as-easy-e-g">Reading would be as easy, e.g.</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#root-files">ROOT files</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization">Visualization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-complete-pipeline-cleaning-and-validating-a-dataset">A complete pipeline: cleaning and validating a dataset</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#convert-age-to-numeric-fill-missing-data">Convert age to numeric, fill missing data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rescaling-features">Rescaling features</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#more-feature-engineering">More feature engineering</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-dataframe-pipelines">Testing DataFrame pipelines</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Visualization</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#performance-tips-and-scaling">Performance tips and scaling</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise">++ Exercise</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="advanced-computational-physics">
+<h1>Advanced Computational Physics<a class="headerlink" href="#advanced-computational-physics" title="Permalink to this heading">#</a></h1>
+<section id="more-about-python-functions-classes-and-symbolic-computing">
+<h2>More about Python: Functions, Classes and Symbolic computing<a class="headerlink" href="#more-about-python-functions-classes-and-symbolic-computing" title="Permalink to this heading">#</a></h2>
+<section id="introduction-to-pandas">
+<h3>Introduction to Pandas<a class="headerlink" href="#introduction-to-pandas" title="Permalink to this heading">#</a></h3>
+<section id="x-cid-vidal">
+<h4><em>X. Cid Vidal</em><a class="headerlink" href="#x-cid-vidal" title="Permalink to this heading">#</a></h4>
+</section>
+<section id="usc-october-2025">
+<h4>USC, October 2025<a class="headerlink" href="#usc-october-2025" title="Permalink to this heading">#</a></h4>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## Setup and imports</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">set_option</span><span class="p">(</span><span class="s1">'display.max_columns'</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">set_option</span><span class="p">(</span><span class="s1">'display.max_rows'</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'pandas'</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'numpy'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>pandas 1.2.3
+numpy 1.21.6
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="id1">
+<h3>Introduction to pandas<a class="headerlink" href="#id1" title="Permalink to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">pandas</span></code> is one of the core libraries of the Python scientific ecosystem.<br />
+It provides powerful, flexible, and efficient tools for data manipulation, exploration, and analysis — all built on top of <strong>NumPy</strong>.</p>
+<p>At its heart, pandas offers two fundamental data structures:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Series</span></code></strong> — a one-dimensional labeled array that can hold any data type (integers, floats, strings, Python objects, etc.).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">DataFrame</span></code></strong> — a two-dimensional labeled table with potentially heterogeneous columns, similar to a spreadsheet or SQL table.</p></li>
+</ul>
+<a class="reference internal image-reference" href="https://geo-python.github.io/site/_images/pandas-structures-annotated.png"><img alt="Pandas Structures Annotated" src="https://geo-python.github.io/site/_images/pandas-structures-annotated.png" style="width: 600px;" /></a>
+</section>
+</section>
+<section id="why-pandas">
+<h2>Why pandas?<a class="headerlink" href="#why-pandas" title="Permalink to this heading">#</a></h2>
+<p>In scientific computing and data analysis, we often need to:</p>
+<ul class="simple">
+<li><p>Read structured data from files (CSV, JSON, ROOT, etc.),</p></li>
+<li><p>Clean and transform it,</p></li>
+<li><p>Compute derived quantities,</p></li>
+<li><p>Merge datasets from different sources,</p></li>
+<li><p>Perform grouping, aggregation, and statistical analysis,</p></li>
+<li><p>Visualize results efficiently.</p></li>
+</ul>
+<p>pandas makes these tasks <em>concise</em>, <em>readable</em>, and <em>fast</em>, leveraging vectorized operations under the hood.</p>
+<section id="pandas-in-physics-and-data-science">
+<h3>pandas in Physics and Data Science<a class="headerlink" href="#pandas-in-physics-and-data-science" title="Permalink to this heading">#</a></h3>
+<p>In experimental and computational physics, pandas is particularly useful for:</p>
+<ul class="simple">
+<li><p>Inspecting and cleaning detector or simulation data,</p></li>
+<li><p>Managing event-based datasets (e.g. one row per collision event),</p></li>
+<li><p>Computing derived variables (transverse momentum, invariant mass, etc.),</p></li>
+<li><p>Cross-checking reconstruction vs. truth quantities,</p></li>
+<li><p>Interfacing with HDF5, ROOT, or Parquet files.</p></li>
+</ul>
+<p>Even though high-energy physics frameworks such as <strong>ROOT</strong> or <strong>awkward-array</strong> dominate in large-scale analysis, pandas remains an invaluable tool for <strong>prototyping</strong>, <strong>exploration</strong>, and <strong>data wrangling</strong>.</p>
+</section>
+</section>
+<section id="further-reading-related-tools">
+<h2>Further reading &amp; related tools<a class="headerlink" href="#further-reading-related-tools" title="Permalink to this heading">#</a></h2>
+<ul class="simple">
+<li><p>pandas docs: <a class="reference external" href="https://pandas.pydata.org">https://pandas.pydata.org</a></p></li>
+<li><p>Polars (fast DataFrame alternative)</p></li>
+<li><p>Dask for distributed processing</p></li>
+<li><p>Uproot for ROOT files</p></li>
+<li><p>PyArrow / Parquet for fast IO</p></li>
+</ul>
+</section>
+<section id="series-vs-ndarray">
+<h2>Series vs ndarray<a class="headerlink" href="#series-vs-ndarray" title="Permalink to this heading">#</a></h2>
+<p>Why pandas Series exist, index semantics, alignment behavior and metadata attached to Series.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span><span class="mi">20</span><span class="p">,</span><span class="mi">30</span><span class="p">])</span>
+<span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span><span class="mi">20</span><span class="p">,</span><span class="mi">30</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s1">'a'</span><span class="p">,</span><span class="s1">'b'</span><span class="p">,</span><span class="s1">'c'</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s1">'values'</span><span class="p">)</span>
+<span class="n">arr</span><span class="p">,</span> <span class="n">ser</span><span class="p">,</span> <span class="n">ser</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">ser</span><span class="o">.</span><span class="n">name</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(array([10, 20, 30]),
+ a    10
+ b    20
+ c    30
+ Name: values, dtype: int64,
+ Index(['a', 'b', 'c'], dtype='object'),
+ 'values')
+</pre></div>
+</div>
+</div>
+</div>
+<section id="series-creation">
+<h3>Series creation<a class="headerlink" href="#series-creation" title="Permalink to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">s1</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">])</span>
+<span class="n">s2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s1">'2025-01-01'</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>
+<span class="n">s3</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span><span class="s1">'x'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'y'</span><span class="p">:</span> <span class="mi">20</span><span class="p">})</span>
+<span class="n">display</span><span class="p">(</span><span class="n">s1</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">s2</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">s3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0    1
+1    2
+2    3
+dtype: int64
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2025-01-01    0.496714
+2025-01-02   -0.138264
+2025-01-03    0.647689
+2025-01-04    1.523030
+Freq: D, dtype: float64
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>x    10
+y    20
+dtype: int64
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="dataframe-creation">
+<h2>DataFrame creation<a class="headerlink" href="#dataframe-creation" title="Permalink to this heading">#</a></h2>
+<p>Create DataFrames from dicts, lists of dicts, ndarrays, structured arrays, and from Series (alignment).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_from_dict</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'A'</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span> <span class="s1">'B'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'x'</span><span class="p">,</span><span class="s1">'y'</span><span class="p">,</span><span class="s1">'z'</span><span class="p">]})</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[{</span><span class="s1">'A'</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="s1">'B'</span><span class="p">:</span><span class="s1">'x'</span><span class="p">},{</span><span class="s1">'A'</span><span class="p">:</span><span class="mi">2</span><span class="p">,</span><span class="s1">'B'</span><span class="p">:</span><span class="s1">'y'</span><span class="p">}]</span>
+<span class="n">df_from_rows</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+<span class="n">arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">df_from_array</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="s1">'WXYZ'</span><span class="p">))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_from_dict</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_from_array</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>A</th>
+      <th>B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>x</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>y</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>z</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>W</th>
+      <th>X</th>
+      <th>Y</th>
+      <th>Z</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>-0.234153</td>
+      <td>-0.234137</td>
+      <td>1.579213</td>
+      <td>0.767435</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>-0.469474</td>
+      <td>0.542560</td>
+      <td>-0.463418</td>
+      <td>-0.465730</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>0.241962</td>
+      <td>-1.913280</td>
+      <td>-1.724918</td>
+      <td>-0.562288</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<section id="index-types-and-multiindex">
+<h3>Index types and MultiIndex<a class="headerlink" href="#index-types-and-multiindex" title="Permalink to this heading">#</a></h3>
+<p>Demonstrate RangeIndex, DatetimeIndex, CategoricalIndex, and MultiIndex creation &amp; usage.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Index Type</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Common Use Case</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>RangeIndex</strong></p></td>
+<td><p>Sequential integer index (default)</p></td>
+<td><p>Simple tables</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>DatetimeIndex</strong></p></td>
+<td><p>Time-aware index</p></td>
+<td><p>Time series, e.g detector logs</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>CategoricalIndex</strong></p></td>
+<td><p>Discrete label index</p></td>
+<td><p>Detector types, e.g particle categories</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>MultiIndex</strong></p></td>
+<td><p>Hierarchical index</p></td>
+<td><p>Grouped data, e.g. run × detector</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ri</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">RangeIndex</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">di</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s1">'2025-01-01'</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">ci</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">CategoricalIndex</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="s1">'aabcc'</span><span class="p">))</span>
+<span class="n">mi</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">MultiIndex</span><span class="o">.</span><span class="n">from_product</span><span class="p">([[</span><span class="s1">'US'</span><span class="p">,</span><span class="s1">'EU'</span><span class="p">],</span> <span class="p">[</span><span class="mi">2019</span><span class="p">,</span><span class="mi">2020</span><span class="p">]],</span> <span class="n">names</span><span class="o">=</span><span class="p">[</span><span class="s1">'region'</span><span class="p">,</span><span class="s1">'year'</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'RangeIndex'</span><span class="p">,</span> <span class="n">ri</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'DatetimeIndex'</span><span class="p">,</span> <span class="n">di</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'CategoricalIndex'</span><span class="p">,</span> <span class="n">ci</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'MultiIndex'</span><span class="p">,</span> <span class="n">mi</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>RangeIndex RangeIndex(start=0, stop=5, step=1)
+DatetimeIndex DatetimeIndex(['2025-01-01', '2025-01-02', '2025-01-03', '2025-01-04',
+               '2025-01-05'],
+              dtype='datetime64[ns]', freq='D')
+CategoricalIndex CategoricalIndex(['a', 'a', 'b', 'c', 'c'], categories=['a', 'b', 'c'], ordered=False, dtype='category')
+MultiIndex MultiIndex([('US', 2019),
+            ('US', 2020),
+            ('EU', 2019),
+            ('EU', 2020)],
+           names=['region', 'year'])
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="dataframe-with-multiindex-columns-and-rows">
+<h3>DataFrame with MultiIndex (columns and rows)<a class="headerlink" href="#dataframe-with-multiindex-columns-and-rows" title="Permalink to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">arrays</span> <span class="o">=</span> <span class="p">[[</span><span class="s1">'sales'</span><span class="p">,</span><span class="s1">'sales'</span><span class="p">,</span><span class="s1">'costs'</span><span class="p">],</span> <span class="p">[</span><span class="s1">'Q1'</span><span class="p">,</span><span class="s1">'Q2'</span><span class="p">,</span><span class="s1">'Q1'</span><span class="p">]]</span>
+<span class="n">cols</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">MultiIndex</span><span class="o">.</span><span class="n">from_arrays</span><span class="p">(</span><span class="n">arrays</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="p">[</span><span class="s1">'metric'</span><span class="p">,</span><span class="s1">'quarter'</span><span class="p">])</span>
+<span class="n">df_mi</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span> <span class="n">columns</span><span class="o">=</span><span class="n">cols</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="s1">'ABC'</span><span class="p">))</span>
+<span class="n">df_mi</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead tr th {
+        text-align: left;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr>
+      <th>metric</th>
+      <th colspan="2" halign="left">sales</th>
+      <th>costs</th>
+    </tr>
+    <tr>
+      <th>quarter</th>
+      <th>Q1</th>
+      <th>Q2</th>
+      <th>Q1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>A</th>
+      <td>-1.012831</td>
+      <td>0.314247</td>
+      <td>-0.908024</td>
+    </tr>
+    <tr>
+      <th>B</th>
+      <td>-1.412304</td>
+      <td>1.465649</td>
+      <td>-0.225776</td>
+    </tr>
+    <tr>
+      <th>C</th>
+      <td>0.067528</td>
+      <td>-1.424748</td>
+      <td>-0.544383</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+</section>
+<section id="indexing-selection-slicing">
+<h2>Indexing, selection, slicing<a class="headerlink" href="#indexing-selection-slicing" title="Permalink to this heading">#</a></h2>
+<p>Label-based vs position based indexing: <code class="docutils literal notranslate"><span class="pre">.loc</span></code>, <code class="docutils literal notranslate"><span class="pre">.iloc</span></code>, boolean masks, <code class="docutils literal notranslate"><span class="pre">at</span></code>, <code class="docutils literal notranslate"><span class="pre">iat</span></code>, and <code class="docutils literal notranslate"><span class="pre">xs</span></code> for cross-section in MultiIndex.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'A'</span><span class="p">:</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span> <span class="s1">'B'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">*</span><span class="mi">2</span><span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="s1">'abcdef'</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">loc single row:</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s1">'c'</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">iloc slice:</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">boolean mask:</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">'A'</span><span class="p">]</span><span class="o">%</span><span class="k">2</span>==0])
+<span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">at and iat:</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="s1">'b'</span><span class="p">,</span><span class="s1">'A'</span><span class="p">],</span> <span class="n">df</span><span class="o">.</span><span class="n">iat</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   A   B
+a  0   0
+b  1   2
+c  2   4
+d  3   6
+e  4   8
+f  5  10
+
+loc single row:
+ A    2
+B    4
+Name: c, dtype: int64
+
+iloc slice:
+    A  B
+b  1  2
+c  2  4
+d  3  6
+
+boolean mask:
+    A  B
+a  0  0
+c  2  4
+e  4  8
+
+at and iat:
+ 1 4
+</pre></div>
+</div>
+</div>
+</div>
+<section id="setting-values-and-avoiding-chained-assignment-pitfalls">
+<h3>Setting values and avoiding chained-assignment pitfalls<a class="headerlink" href="#setting-values-and-avoiding-chained-assignment-pitfalls" title="Permalink to this heading">#</a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">.loc</span></code> for assignment to avoid SettingWithCopyWarning.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df2</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">df2</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s1">'a'</span><span class="p">,</span><span class="s1">'A'</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="c1"># risky chained assignment example</span>
+<span class="n">slice_view</span> <span class="o">=</span> <span class="n">df2</span><span class="p">[</span><span class="n">df2</span><span class="p">[</span><span class="s1">'A'</span><span class="p">]</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">]</span>
+<span class="c1"># slice_view['B'] = 999  # would raise a chained-assignment warning if uncommented</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>A</th>
+      <th>B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>a</th>
+      <td>100</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>b</th>
+      <td>1</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>c</th>
+      <td>2</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>d</th>
+      <td>3</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th>e</th>
+      <td>4</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <th>f</th>
+      <td>5</td>
+      <td>10</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="advanced-selection-query-eval-and-callable-selection">
+<h3>Advanced selection: <code class="docutils literal notranslate"><span class="pre">.query()</span></code>, <code class="docutils literal notranslate"><span class="pre">.eval()</span></code>, and callable selection<a class="headerlink" href="#advanced-selection-query-eval-and-callable-selection" title="Permalink to this heading">#</a></h3>
+<p>For fast and expressive filtering or computation, pandas provides two powerful methods:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">DataFrame.query()</span></code></strong> — allows you to select rows using a logical expression written as a string.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">DataFrame.eval()</span></code></strong> — lets you compute new columns or expressions efficiently, also using string-based syntax.</p></li>
+</ul>
+<p>Both methods make your code more readable and can internally optimize performance, especially on large datasets.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_big</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'x'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">1000</span><span class="p">),</span> <span class="s1">'y'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">1000</span><span class="p">)})</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">df_big</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s1">'x &gt; 0 and y &lt; 0'</span><span class="p">)</span>
+<span class="n">res</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>x</th>
+      <th>y</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>6</th>
+      <td>1.852278</td>
+      <td>-1.668584</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>0.822545</td>
+      <td>-0.483186</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>0.208864</td>
+      <td>-1.225766</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>0.171368</td>
+      <td>-0.458884</td>
+    </tr>
+    <tr>
+      <th>22</th>
+      <td>1.057122</td>
+      <td>-1.576392</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_eval</span> <span class="o">=</span> <span class="n">df_big</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s1">'r = x**2 + y**2'</span><span class="p">)</span>  <span class="c1"># Compute radial distance squared</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">DataFrame with new computed column r = x**2 + y**2:"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_eval</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+
+<span class="c1"># You can also combine eval() with query() for expressive operations</span>
+<span class="n">filtered</span> <span class="o">=</span> <span class="n">df_big</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s1">'r = x**2 + y**2'</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s1">'r &lt; 1'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Rows where r &lt; 1:"</span><span class="p">)</span>
+<span class="n">filtered</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>DataFrame with new computed column r = x**2 + y**2:
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>x</th>
+      <th>y</th>
+      <th>r</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>0.110923</td>
+      <td>0.436324</td>
+      <td>0.202682</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>-1.150994</td>
+      <td>0.038003</td>
+      <td>1.326230</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>0.375698</td>
+      <td>0.120031</td>
+      <td>0.155557</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>-0.600639</td>
+      <td>0.613518</td>
+      <td>0.737171</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>-0.291694</td>
+      <td>-1.022793</td>
+      <td>1.131190</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Rows where r &lt; 1:
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>x</th>
+      <th>y</th>
+      <th>r</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>0.110923</td>
+      <td>0.436324</td>
+      <td>0.202682</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>0.375698</td>
+      <td>0.120031</td>
+      <td>0.155557</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>-0.600639</td>
+      <td>0.613518</td>
+      <td>0.737171</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>-0.601707</td>
+      <td>-0.257377</td>
+      <td>0.428294</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>-0.013497</td>
+      <td>0.399223</td>
+      <td>0.159561</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+</section>
+<section id="operations-and-broadcasting">
+<h2>Operations and broadcasting<a class="headerlink" href="#operations-and-broadcasting" title="Permalink to this heading">#</a></h2>
+<p>Elementwise, reduction, alignment across indexes, add/align with fill_value.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">A</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s1">'a'</span><span class="p">,</span><span class="s1">'b'</span><span class="p">,</span><span class="s1">'c'</span><span class="p">])</span>
+<span class="n">B</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span><span class="mi">20</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s1">'b'</span><span class="p">,</span><span class="s1">'c'</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'A+B (alignment):</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">A</span><span class="o">+</span><span class="n">B</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">A.add(B, fill_value=0):</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">A</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+
+<span class="n">DF</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">),</span> <span class="n">columns</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="s1">'ABCD'</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">Broadcast column-wise (subtract mean):</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">DF</span> <span class="o">-</span> <span class="n">DF</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>A+B (alignment):
+ a     NaN
+b    12.0
+c    23.0
+dtype: float64
+
+A.add(B, fill_value=0):
+ a     1.0
+b    12.0
+c    23.0
+dtype: float64
+
+Broadcast column-wise (subtract mean):
+      A    B    C    D
+0 -4.0 -4.0 -4.0 -4.0
+1  0.0  0.0  0.0  0.0
+2  4.0  4.0  4.0  4.0
+</pre></div>
+</div>
+</div>
+</div>
+<section id="missing-data">
+<h3>Missing data<a class="headerlink" href="#missing-data" title="Permalink to this heading">#</a></h3>
+<p>Detecting, counting, imputing, forward/backfill, interpolation, and dropping. Consider data types (nullable integer arrays).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'A'</span><span class="p">:[</span><span class="mi">1</span><span class="p">,</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span> <span class="s1">'B'</span><span class="p">:[</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">df.isna():</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">isna</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">fillna with median:</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">median</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">interpolate:</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">interpolate</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>     A    B
+0  1.0  NaN
+1  NaN  2.0
+2  3.0  3.0
+
+df.isna():
+        A      B
+0  False   True
+1   True  False
+2  False  False
+
+fillna with median:
+      A    B
+0  1.0  2.5
+1  2.0  2.0
+2  3.0  3.0
+
+interpolate:
+      A    B
+0  1.0  NaN
+1  2.0  2.0
+2  3.0  3.0
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="grouping-and-aggregation">
+<h3>Grouping and aggregation<a class="headerlink" href="#grouping-and-aggregation" title="Permalink to this heading">#</a></h3>
+<p>Grouping is one of the most powerful and expressive features in pandas. It allows you to <strong>split</strong> data into groups, <strong>apply</strong> functions independently to each group, and then <strong>combine</strong> the results — the classic <em>split–apply–combine</em> strategy.</p>
+<section id="groupby-mechanics">
+<h4>GroupBy mechanics<a class="headerlink" href="#groupby-mechanics" title="Permalink to this heading">#</a></h4>
+<p>When you call <code class="docutils literal notranslate"><span class="pre">df.groupby('key')</span></code>, pandas creates a <code class="docutils literal notranslate"><span class="pre">GroupBy</span></code> object that knows which rows belong to each group but does <strong>not</strong> yet perform any computation. Computation happens only when you call an operation such as <code class="docutils literal notranslate"><span class="pre">.mean()</span></code>, <code class="docutils literal notranslate"><span class="pre">.sum()</span></code>, <code class="docutils literal notranslate"><span class="pre">.apply()</span></code>, or <code class="docutils literal notranslate"><span class="pre">.agg()</span></code>.</p>
+</section>
+<section id="named-aggregation">
+<h4>Named aggregation<a class="headerlink" href="#named-aggregation" title="Permalink to this heading">#</a></h4>
+<p>The <code class="docutils literal notranslate"><span class="pre">.agg()</span></code> method allows <strong>named aggregations</strong>, giving fine control over the resulting column names:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'key'</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">mean_val</span><span class="o">=</span><span class="p">(</span><span class="s1">'col'</span><span class="p">,</span> <span class="s1">'mean'</span><span class="p">),</span> <span class="n">max_val</span><span class="o">=</span><span class="p">(</span><span class="s1">'col'</span><span class="p">,</span> <span class="s1">'max'</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'key'</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="s1">'aaabbb'</span><span class="p">),</span> <span class="s1">'val'</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">],</span> <span class="s1">'w'</span><span class="p">:[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">]})</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'key'</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">count</span><span class="o">=</span><span class="p">(</span><span class="s1">'val'</span><span class="p">,</span><span class="s1">'size'</span><span class="p">),</span> <span class="nb">sum</span><span class="o">=</span><span class="p">(</span><span class="s1">'val'</span><span class="p">,</span><span class="s1">'sum'</span><span class="p">),</span> <span class="n">wmean</span><span class="o">=</span><span class="p">(</span><span class="s1">'val'</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">x</span><span class="o">.</span><span class="n">index</span><span class="p">,</span><span class="s1">'w'</span><span class="p">]))))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>key</th>
+      <th>val</th>
+      <th>w</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>a</td>
+      <td>1</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>a</td>
+      <td>2</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>a</td>
+      <td>3</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>b</td>
+      <td>4</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>b</td>
+      <td>5</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>b</td>
+      <td>6</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>count</th>
+      <th>sum</th>
+      <th>wmean</th>
+    </tr>
+    <tr>
+      <th>key</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>a</th>
+      <td>3</td>
+      <td>6</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>b</th>
+      <td>3</td>
+      <td>15</td>
+      <td>5</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+</section>
+<section id="apply-map-transform-agg">
+<h3>apply/map/transform/agg<a class="headerlink" href="#apply-map-transform-agg" title="Permalink to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">apply</span></code> is flexible but often slower than vectorized ops. Show <code class="docutils literal notranslate"><span class="pre">transform</span></code>, <code class="docutils literal notranslate"><span class="pre">map</span></code>, and <code class="docutils literal notranslate"><span class="pre">pipe</span></code> usage.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Typical Use</p></th>
+<th class="head"><p>Returns</p></th>
+<th class="head"><p>Speed</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">map</span></code></strong></p></td>
+<td><p>Element-wise mapping of a Series</p></td>
+<td><p>Series</p></td>
+<td><p>Fast</p></td>
+<td><p>Great for categorical remapping</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">apply</span></code></strong></p></td>
+<td><p>Row/column-wise custom function</p></td>
+<td><p>Series or DataFrame</p></td>
+<td><p>Slow</p></td>
+<td><p>Most flexible, least efficient</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">transform</span></code></strong></p></td>
+<td><p>Element-wise, preserves shape</p></td>
+<td><p>Series or DataFrame</p></td>
+<td><p>Medium</p></td>
+<td><p>Ideal for group-wise normalization</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">pipe</span></code></strong></p></td>
+<td><p>Functional composition</p></td>
+<td><p>Any</p></td>
+<td><p>Fast</p></td>
+<td><p>Enhances readability</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'g'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'a'</span><span class="p">,</span><span class="s1">'a'</span><span class="p">,</span><span class="s1">'b'</span><span class="p">,</span><span class="s1">'b'</span><span class="p">],</span> <span class="s1">'v'</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">]})</span>
+
+<span class="c1"># Here, we map letters to descriptive names</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">'g_long'</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">'g'</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">({</span><span class="s1">'a'</span><span class="p">:</span> <span class="s1">'alpha'</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">:</span> <span class="s1">'beta'</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After map():"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+
+<span class="c1"># Apply a lambda function to the numeric column</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">'v_squared'</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">'v'</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After apply():"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+
+<span class="c1"># Compute deviation from group mean</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">'v_norm'</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'g'</span><span class="p">)[</span><span class="s1">'v'</span><span class="p">]</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">/</span> <span class="n">x</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After transform(): each value normalized by group mean"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+
+<span class="c1"># pipe – chaining transformations in a functional style</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_centered_col</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+    <span class="n">data</span><span class="p">[</span><span class="s1">'v_centered'</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s1">'v'</span><span class="p">]</span> <span class="o">-</span> <span class="n">data</span><span class="p">[</span><span class="s1">'v'</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">data</span>
+
+<span class="n">df_piped</span> <span class="o">=</span> <span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">pipe</span><span class="p">(</span><span class="n">add_centered_col</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After pipe():"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_piped</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>After map():
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>g</th>
+      <th>v</th>
+      <th>g_long</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>a</td>
+      <td>1</td>
+      <td>alpha</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>a</td>
+      <td>2</td>
+      <td>alpha</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>b</td>
+      <td>3</td>
+      <td>beta</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>b</td>
+      <td>4</td>
+      <td>beta</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>After apply():
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>g</th>
+      <th>v</th>
+      <th>g_long</th>
+      <th>v_squared</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>a</td>
+      <td>1</td>
+      <td>alpha</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>a</td>
+      <td>2</td>
+      <td>alpha</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>b</td>
+      <td>3</td>
+      <td>beta</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>b</td>
+      <td>4</td>
+      <td>beta</td>
+      <td>16</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>After transform(): each value normalized by group mean
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>g</th>
+      <th>v</th>
+      <th>g_long</th>
+      <th>v_squared</th>
+      <th>v_norm</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>a</td>
+      <td>1</td>
+      <td>alpha</td>
+      <td>1</td>
+      <td>0.666667</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>a</td>
+      <td>2</td>
+      <td>alpha</td>
+      <td>4</td>
+      <td>1.333333</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>b</td>
+      <td>3</td>
+      <td>beta</td>
+      <td>9</td>
+      <td>0.857143</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>b</td>
+      <td>4</td>
+      <td>beta</td>
+      <td>16</td>
+      <td>1.142857</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>After pipe():
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>g</th>
+      <th>v</th>
+      <th>g_long</th>
+      <th>v_squared</th>
+      <th>v_norm</th>
+      <th>v_centered</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>a</td>
+      <td>1</td>
+      <td>alpha</td>
+      <td>1</td>
+      <td>0.666667</td>
+      <td>-1.5</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>a</td>
+      <td>2</td>
+      <td>alpha</td>
+      <td>4</td>
+      <td>1.333333</td>
+      <td>-0.5</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>b</td>
+      <td>3</td>
+      <td>beta</td>
+      <td>9</td>
+      <td>0.857143</td>
+      <td>0.5</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>b</td>
+      <td>4</td>
+      <td>beta</td>
+      <td>16</td>
+      <td>1.142857</td>
+      <td>1.5</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+</section>
+<section id="merging-joining-concatenation">
+<h2>Merging, joining, concatenation<a class="headerlink" href="#merging-joining-concatenation" title="Permalink to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">merge</span></code> with indicator, <code class="docutils literal notranslate"><span class="pre">on</span></code>, <code class="docutils literal notranslate"><span class="pre">how</span></code>, <code class="docutils literal notranslate"><span class="pre">suffixes</span></code>, and <code class="docutils literal notranslate"><span class="pre">join</span></code>/<code class="docutils literal notranslate"><span class="pre">concat</span></code> specifics. Index vs column merges.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Method</p></th>
+<th class="head text-left"><p>Typical Use</p></th>
+<th class="head text-left"><p>Join Key</p></th>
+<th class="head text-left"><p>Output Shape</p></th>
+<th class="head text-left"><p>Common Parameters</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">merge</span></code></p></td>
+<td class="text-left"><p>SQL-style joins</p></td>
+<td class="text-left"><p>Columns or indices</p></td>
+<td class="text-left"><p>Flexible</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">on</span></code>, <code class="docutils literal notranslate"><span class="pre">how</span></code>, <code class="docutils literal notranslate"><span class="pre">indicator</span></code>, <code class="docutils literal notranslate"><span class="pre">suffixes</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">join</span></code></p></td>
+<td class="text-left"><p>Index-based merge</p></td>
+<td class="text-left"><p>Index</p></td>
+<td class="text-left"><p>Usually same rows</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">how</span></code>, <code class="docutils literal notranslate"><span class="pre">lsuffix</span></code>, <code class="docutils literal notranslate"><span class="pre">rsuffix</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">concat</span></code></p></td>
+<td class="text-left"><p>Stack or append frames</p></td>
+<td class="text-left"><p>None (axis alignment)</p></td>
+<td class="text-left"><p>Depends on axis</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">axis</span></code>, <code class="docutils literal notranslate"><span class="pre">ignore_index</span></code>, <code class="docutils literal notranslate"><span class="pre">keys</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="concat-stacking-dataframes">
+<h3><code class="docutils literal notranslate"><span class="pre">concat</span></code>: stacking DataFrames<a class="headerlink" href="#concat-stacking-dataframes" title="Permalink to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">pd.concat()</span></code> concatenates DataFrames along a chosen axis:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">axis=0</span></code> stacks rows (adds more events).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">axis=1</span></code> adds columns (adds more variables).<br />
+You can preserve original indices or ignore them with <code class="docutils literal notranslate"><span class="pre">ignore_index=True</span></code>.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">left</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'id'</span><span class="p">:[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span> <span class="s1">'left_val'</span><span class="p">:[</span><span class="s1">'L1'</span><span class="p">,</span><span class="s1">'L2'</span><span class="p">,</span><span class="s1">'L3'</span><span class="p">]})</span>
+<span class="n">right</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'id'</span><span class="p">:[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">],</span> <span class="s1">'right_val'</span><span class="p">:[</span><span class="s1">'R2'</span><span class="p">,</span><span class="s1">'R3'</span><span class="p">,</span><span class="s1">'R4'</span><span class="p">]})</span>
+
+<span class="c1"># Row-wise concatenation (stacking), this simply puts one DataFrame below the other.</span>
+<span class="c1"># If columns differ, pandas aligns them by name, filling missing values with NaN.</span>
+<span class="n">row_concat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Row-wise concatenation (axis=0):"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">row_concat</span><span class="p">)</span>
+
+<span class="c1"># Column-wise concatenation (side-by-side)</span>
+<span class="c1"># Here we combine columns along axis=1 — useful when DataFrames share a common index.</span>
+<span class="n">col_concat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Column-wise concatenation (axis=1):"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">col_concat</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Row-wise concatenation (axis=0):
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>id</th>
+      <th>left_val</th>
+      <th>right_val</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>L1</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>L2</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>L3</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>2</td>
+      <td>NaN</td>
+      <td>R2</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>3</td>
+      <td>NaN</td>
+      <td>R3</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>4</td>
+      <td>NaN</td>
+      <td>R4</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Column-wise concatenation (axis=1):
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>id</th>
+      <th>left_val</th>
+      <th>id</th>
+      <th>right_val</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>L1</td>
+      <td>2</td>
+      <td>R2</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>L2</td>
+      <td>3</td>
+      <td>R3</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>L3</td>
+      <td>4</td>
+      <td>R4</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+</section>
+<section id="reshaping-melt-pivot-pivot-table-stack-unstack">
+<h2>Reshaping: melt, pivot, pivot_table, stack/unstack<a class="headerlink" href="#reshaping-melt-pivot-pivot-table-stack-unstack" title="Permalink to this heading">#</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">pivot_table</span></code> for aggregation and <code class="docutils literal notranslate"><span class="pre">melt</span></code> to normalize wide tables.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Original DataFrame</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s1">'id'</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
+    <span class="s1">'year'</span><span class="p">:</span> <span class="p">[</span><span class="mi">2020</span><span class="p">,</span> <span class="mi">2021</span><span class="p">,</span> <span class="mi">2020</span><span class="p">,</span> <span class="mi">2021</span><span class="p">],</span>
+    <span class="s1">'value'</span><span class="p">:</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">25</span><span class="p">]</span>
+<span class="p">})</span>
+
+<span class="c1"># Pivot: reshape long → wide</span>
+<span class="n">pivoted</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s1">'id'</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s1">'year'</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s1">'value'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Pivoted (id as index, years as columns):"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">pivoted</span><span class="p">)</span>
+
+<span class="c1"># Melt: reshape wide → long</span>
+<span class="n">melted</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">melt</span><span class="p">(</span><span class="n">id_vars</span><span class="o">=</span><span class="s1">'id'</span><span class="p">,</span> <span class="n">value_vars</span><span class="o">=</span><span class="p">[</span><span class="s1">'value'</span><span class="p">],</span>
+                 <span class="n">var_name</span><span class="o">=</span><span class="s1">'measurement'</span><span class="p">,</span> <span class="n">value_name</span><span class="o">=</span><span class="s1">'measurement_value'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Melted (long format again):"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">melted</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Pivoted (id as index, years as columns):
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>year</th>
+      <th>2020</th>
+      <th>2021</th>
+    </tr>
+    <tr>
+      <th>id</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1</th>
+      <td>10</td>
+      <td>15</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>20</td>
+      <td>25</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Melted (long format again):
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>id</th>
+      <th>measurement</th>
+      <th>measurement_value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>value</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1</td>
+      <td>value</td>
+      <td>15</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>2</td>
+      <td>value</td>
+      <td>20</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>2</td>
+      <td>value</td>
+      <td>25</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="reading-and-writing-csv-json-pickle-parquet-and-a-note-on-hdf5">
+<h2>Reading and writing: CSV, JSON, pickle, parquet, and a note on HDF5<a class="headerlink" href="#reading-and-writing-csv-json-pickle-parquet-and-a-note-on-hdf5" title="Permalink to this heading">#</a></h2>
+<p>Examples for <code class="docutils literal notranslate"><span class="pre">read_csv</span></code>, <code class="docutils literal notranslate"><span class="pre">to_csv</span></code>, <code class="docutils literal notranslate"><span class="pre">read_json</span></code>, <code class="docutils literal notranslate"><span class="pre">to_json</span></code>, <code class="docutils literal notranslate"><span class="pre">to_pickle</span></code>, <code class="docutils literal notranslate"><span class="pre">read_pickle</span></code>, <code class="docutils literal notranslate"><span class="pre">to_parquet</span></code>. HDF5 with <code class="docutils literal notranslate"><span class="pre">to_hdf</span></code> is shown as well.</p>
+<section id="file-format-comparison-tradeoffs">
+<h3>File format comparison: tradeoffs<a class="headerlink" href="#file-format-comparison-tradeoffs" title="Permalink to this heading">#</a></h3>
+<ul class="simple">
+<li><p>CSV: universal, verbose, slow to parse</p></li>
+<li><p>JSON: hierarchical, human-readable, bulkier</p></li>
+<li><p>Pickle: fast and python-specific (not portable/trust issues)</p></li>
+<li><p>Parquet/Feather: columnar, fast, compressed — preferred for large analytics</p></li>
+<li><p>HDF5: good for large arrays and on-disk table access but PyTables dependency</p></li>
+</ul>
+<p>Consider serialization speed, compatibility, compression, and whether schema evolution is needed.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tmp</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'/tmp/pandas_io_demo'</span><span class="p">)</span>
+<span class="n">tmp</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="c1"># small demo files</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'a'</span><span class="p">:[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span><span class="s1">'b'</span><span class="p">:[</span><span class="s1">'x'</span><span class="p">,</span><span class="s1">'y'</span><span class="p">,</span><span class="s1">'z'</span><span class="p">]})</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">tmp</span> <span class="o">/</span> <span class="s1">'demo.csv'</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'a'</span><span class="p">:[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span><span class="s1">'b'</span><span class="p">:[</span><span class="s1">'x'</span><span class="p">,</span><span class="s1">'y'</span><span class="p">,</span><span class="s1">'z'</span><span class="p">]})</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span><span class="n">tmp</span> <span class="o">/</span> <span class="s1">'demo.json'</span><span class="p">,</span> <span class="n">orient</span><span class="o">=</span><span class="s1">'records'</span><span class="p">)</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'a'</span><span class="p">:[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span><span class="s1">'b'</span><span class="p">:[</span><span class="s1">'x'</span><span class="p">,</span><span class="s1">'y'</span><span class="p">,</span><span class="s1">'z'</span><span class="p">]})</span><span class="o">.</span><span class="n">to_pickle</span><span class="p">(</span><span class="n">tmp</span> <span class="o">/</span> <span class="s1">'demo.pkl'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'written demo files to'</span><span class="p">,</span> <span class="n">tmp</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">tmp</span><span class="o">.</span><span class="n">iterdir</span><span class="p">()))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>written demo files to /tmp/pandas_io_demo
+[PosixPath('/tmp/pandas_io_demo/demo.json'), PosixPath('/tmp/pandas_io_demo/demo.pkl'), PosixPath('/tmp/pandas_io_demo/demo.csv')]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="hdf5-note">
+<h3>HDF5 note<a class="headerlink" href="#hdf5-note" title="Permalink to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">to_hdf</span></code> uses PyTables and is useful for on-disk table-like storage. Keep in mind concurrency and compatibility across pandas versions.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># requires to run pip install tables</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'a'</span><span class="p">:</span><span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="s1">'b'</span><span class="p">:</span><span class="nb">list</span><span class="p">(</span><span class="s1">'abcde'</span><span class="p">)})</span>
+    <span class="n">df</span><span class="o">.</span><span class="n">to_hdf</span><span class="p">(</span><span class="n">tmp</span> <span class="o">/</span> <span class="s1">'demo.h5'</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="s2">"df"</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">'w'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'HDF5 written'</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'HDF5 not available in this environment:'</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>HDF5 written
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="parquet-example-fast-columnar-storage">
+<h3>Parquet example (fast columnar storage)<a class="headerlink" href="#parquet-example-fast-columnar-storage" title="Permalink to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#requires to run pip install pyarrow fastparquet</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">df_small</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'x'</span><span class="p">:</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="s1">'y'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">10</span><span class="p">)})</span>
+    <span class="n">df_small</span><span class="o">.</span><span class="n">to_parquet</span><span class="p">(</span><span class="n">tmp</span> <span class="o">/</span> <span class="s1">'demo.parquet'</span><span class="p">)</span><span class="c1">#,engine="pyarrow")</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'parquet created'</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'parquet not available in this environment:'</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>parquet created
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="reading-would-be-as-easy-e-g">
+<h3>Reading would be as easy, e.g.<a class="headerlink" href="#reading-would-be-as-easy-e-g" title="Permalink to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_read</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_pickle</span><span class="p">(</span><span class="n">tmp</span> <span class="o">/</span> <span class="s1">'demo.pkl'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Read from pickle:"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_read</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Read from pickle:
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>a</th>
+      <th>b</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>x</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>y</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>z</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="root-files">
+<h3>ROOT files<a class="headerlink" href="#root-files" title="Permalink to this heading">#</a></h3>
+<p>ROOT is common in high-energy physics. pandas doesn’t natively read ROOT; use <code class="docutils literal notranslate"><span class="pre">uproot</span></code> (reads ROOT into arrays which you can wrap into DataFrame).
+Download <a class="reference external" href="https://www.dropbox.com/scl/fi/138im0euyaof8ie111bg4/example.root?rlkey=egflvhlk6i58n13bhsh2d54zi&amp;dl=1">example.root</a></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># requires to run install uproot</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">uproot</span>
+
+<span class="k">with</span> <span class="n">uproot</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"example.root"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">tree</span> <span class="o">=</span> <span class="n">f</span><span class="p">[</span><span class="s2">"events"</span><span class="p">]</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">tree</span><span class="o">.</span><span class="n">arrays</span><span class="p">(</span><span class="n">library</span><span class="o">=</span><span class="s2">"pd"</span><span class="p">)</span>
+
+<span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>event_id</th>
+      <th>pt</th>
+      <th>eta</th>
+      <th>phi</th>
+      <th>mass</th>
+      <th>charge</th>
+      <th>weight</th>
+      <th>px</th>
+      <th>py</th>
+      <th>pz</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>0</td>
+      <td>56.094341</td>
+      <td>0.176277</td>
+      <td>-0.862287</td>
+      <td>0.142090</td>
+      <td>1</td>
+      <td>1.022903</td>
+      <td>36.500755</td>
+      <td>-42.594254</td>
+      <td>9.939434</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1</td>
+      <td>29.200317</td>
+      <td>0.899123</td>
+      <td>2.779722</td>
+      <td>0.073243</td>
+      <td>-1</td>
+      <td>0.922179</td>
+      <td>-27.309191</td>
+      <td>10.337630</td>
+      <td>29.937948</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>2</td>
+      <td>65.009026</td>
+      <td>-1.472271</td>
+      <td>-1.538110</td>
+      <td>0.218586</td>
+      <td>0</td>
+      <td>1.006288</td>
+      <td>2.124535</td>
+      <td>-64.974297</td>
+      <td>-134.234467</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>3</td>
+      <td>68.811295</td>
+      <td>-0.285298</td>
+      <td>2.104623</td>
+      <td>0.207743</td>
+      <td>0</td>
+      <td>0.991444</td>
+      <td>-35.013363</td>
+      <td>59.237309</td>
+      <td>-19.899143</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>4</td>
+      <td>10.979297</td>
+      <td>0.829153</td>
+      <td>2.493517</td>
+      <td>0.094561</td>
+      <td>-1</td>
+      <td>0.865894</td>
+      <td>-8.753213</td>
+      <td>6.627686</td>
+      <td>10.183073</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+</section>
+<section id="visualization">
+<h2>Visualization<a class="headerlink" href="#visualization" title="Permalink to this heading">#</a></h2>
+<p>For production plots, construct matplotlib figures directly.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+
+<span class="c1"># ---- (1) Histogram of pT ----</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"pt"</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">histtype</span><span class="o">=</span><span class="s1">'stepfilled'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'steelblue'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"pT [GeV]"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Entries"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Transverse Momentum Distribution"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+
+<span class="c1"># ---- (2) 2D correlation plot: pT vs eta ----</span>
+<span class="n">h</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">hist2d</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"eta"</span><span class="p">],</span> <span class="n">df</span><span class="p">[</span><span class="s2">"pt"</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">),</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"viridis"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">h</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Counts"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"η (eta)"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"pT [GeV]"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"pT vs η Correlation"</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/0c44cb904a5e019fb7b04c8b41ea9650ae706f5902f93984ec724d26eaef64b0.png" src="_images/0c44cb904a5e019fb7b04c8b41ea9650ae706f5902f93984ec724d26eaef64b0.png" />
+</div>
+</div>
+<p>As an alternative <code class="docutils literal notranslate"><span class="pre">DataFrame.plot</span></code> as a convenience front-end to matplotlib.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'x'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">20</span><span class="p">),</span> <span class="s1">'y'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(),</span> <span class="s1">'g'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="s1">'A'</span><span class="p">,</span><span class="s1">'B'</span><span class="p">],</span><span class="mi">20</span><span class="p">)})</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">pivot_table</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s1">'x'</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s1">'g'</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s1">'y'</span><span class="p">,</span> <span class="n">aggfunc</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s1">'Example pivot plot'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/487f1190ed119758b0a66c5f90383ef1a79efe5c92e44dcb35bd43e835ce0acc.png" src="_images/487f1190ed119758b0a66c5f90383ef1a79efe5c92e44dcb35bd43e835ce0acc.png" />
+</div>
+</div>
+</section>
+<section id="a-complete-pipeline-cleaning-and-validating-a-dataset">
+<h2>A complete pipeline: cleaning and validating a dataset<a class="headerlink" href="#a-complete-pipeline-cleaning-and-validating-a-dataset" title="Permalink to this heading">#</a></h2>
+<p>Steps: load, inspect, coerce types, feature engineering or testing.</p>
+<section id="convert-age-to-numeric-fill-missing-data">
+<h3>Convert age to numeric, fill missing data<a class="headerlink" href="#convert-age-to-numeric-fill-missing-data" title="Permalink to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'age'</span><span class="p">:[</span><span class="s1">'25'</span><span class="p">,</span><span class="s1">'30'</span><span class="p">,</span> <span class="s1">'unknown'</span><span class="p">,</span> <span class="s1">'40'</span><span class="p">],</span> <span class="s1">'income'</span><span class="p">:[</span><span class="s1">'1000'</span><span class="p">,</span><span class="s1">'2000'</span><span class="p">,</span><span class="s1">'-'</span><span class="p">,</span><span class="s1">'3000'</span><span class="p">]})</span>
+<span class="c1"># coerce</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">'age'</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">'age'</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s1">'coerce'</span><span class="p">)</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">'income'</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">'income'</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'-'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span> <span class="n">errors</span><span class="o">=</span><span class="s1">'coerce'</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'after fill/validate:'</span><span class="p">)</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">'age'</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">'age'</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">'age'</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">())</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">'income'</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">'income'</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">df</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>age</th>
+      <th>income</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>25.0</td>
+      <td>1000.0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>30.0</td>
+      <td>2000.0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>40.0</td>
+      <td>3000.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>after fill/validate:
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>age</th>
+      <th>income</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>25.0</td>
+      <td>1000.0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>30.0</td>
+      <td>2000.0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>30.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>40.0</td>
+      <td>3000.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="rescaling-features">
+<h3>Rescaling features<a class="headerlink" href="#rescaling-features" title="Permalink to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">StandardScaler</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">scale_df</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">col</span><span class="p">,</span><span class="n">coln</span><span class="p">):</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">df</span><span class="p">[</span><span class="n">coln</span><span class="p">]</span> <span class="o">=</span> <span class="n">StandardScaler</span><span class="p">()</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">df</span><span class="p">[[</span><span class="n">col</span><span class="p">]])</span>
+    <span class="k">return</span> <span class="n">df</span>
+
+<span class="n">df</span> <span class="o">=</span> <span class="n">scale_df</span><span class="p">(</span><span class="n">df</span><span class="p">,</span><span class="s2">"age"</span><span class="p">,</span><span class="s2">"age_scaled"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>age</th>
+      <th>income</th>
+      <th>age_scaled</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>25.0</td>
+      <td>1000.0</td>
+      <td>-1.147079</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>30.0</td>
+      <td>2000.0</td>
+      <td>-0.229416</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>30.0</td>
+      <td>0.0</td>
+      <td>-0.229416</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>40.0</td>
+      <td>3000.0</td>
+      <td>1.605910</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="more-feature-engineering">
+<h3>More feature engineering<a class="headerlink" href="#more-feature-engineering" title="Permalink to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="p">[</span><span class="s1">'income_per_age'</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">'income'</span><span class="p">]</span> <span class="o">/</span> <span class="n">df</span><span class="p">[</span><span class="s1">'age'</span><span class="p">]</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">'high_income'</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">'income'</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">2000</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">'age_group'</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">cut</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">'age'</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">50</span><span class="p">],</span> <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="s1">'young'</span><span class="p">,</span> <span class="s1">'adult'</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">DataFrame with derived features:"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>DataFrame with derived features:
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>age</th>
+      <th>income</th>
+      <th>age_scaled</th>
+      <th>income_per_age</th>
+      <th>high_income</th>
+      <th>age_group</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>25.0</td>
+      <td>1000.0</td>
+      <td>-1.147079</td>
+      <td>40.000000</td>
+      <td>0</td>
+      <td>young</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>30.0</td>
+      <td>2000.0</td>
+      <td>-0.229416</td>
+      <td>66.666667</td>
+      <td>0</td>
+      <td>young</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>30.0</td>
+      <td>0.0</td>
+      <td>-0.229416</td>
+      <td>0.000000</td>
+      <td>0</td>
+      <td>young</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>40.0</td>
+      <td>3000.0</td>
+      <td>1.605910</td>
+      <td>75.000000</td>
+      <td>1</td>
+      <td>adult</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="testing-dataframe-pipelines">
+<h3>Testing DataFrame pipelines<a class="headerlink" href="#testing-dataframe-pipelines" title="Permalink to this heading">#</a></h3>
+<p>pandas provides <code class="docutils literal notranslate"><span class="pre">pandas.testing.assert_frame_equal</span></code> for deterministic tests of transforms.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas.testing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pdt</span>
+<span class="n">dfc</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="k">try</span><span class="p">:</span> 
+    <span class="n">pdt</span><span class="o">.</span><span class="n">assert_frame_equal</span><span class="p">(</span><span class="n">df</span><span class="p">,</span><span class="n">dfc</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"dfs are equal"</span><span class="p">)</span>
+<span class="k">except</span><span class="p">:</span> <span class="s2">"dfs are different"</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>dfs are equal
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id2">
+<h3>Visualization<a class="headerlink" href="#id2" title="Permalink to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">'age'</span><span class="p">],</span> <span class="n">df</span><span class="p">[</span><span class="s1">'income'</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="n">df</span><span class="p">[</span><span class="s1">'high_income'</span><span class="p">],</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'coolwarm'</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'Age'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'Income'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Income vs Age (colored by High Income)'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/412532ccc13807b29873e304517f83932ab766ade55e72fc3c38e511c41832c1.png" src="_images/412532ccc13807b29873e304517f83932ab766ade55e72fc3c38e511c41832c1.png" />
+</div>
+</div>
+</section>
+</section>
+<section id="performance-tips-and-scaling">
+<h2>Performance tips and scaling<a class="headerlink" href="#performance-tips-and-scaling" title="Permalink to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Use vectorized operations</p></li>
+<li><p>Reduce memory with categorical dtypes</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">eval</span></code>/<code class="docutils literal notranslate"><span class="pre">query</span></code> for large expressions</p></li>
+<li><p>Consider Dask, Polars or PySpark for &gt; RAM datasets</p></li>
+<li><p>Use chunked reading (<code class="docutils literal notranslate"><span class="pre">chunksize</span></code>) for large CSVs</p></li>
+</ul>
+<section id="exercises">
+<h3>Exercises<a class="headerlink" href="#exercises" title="Permalink to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Train with a messy socio-economic dataset stored in a CSV file (<a class="reference external" href="https://www.dropbox.com/scl/fi/n0s4h0ph8pzhvqomloril/people_data_large.csv?rlkey=amd4dq9bp5vcrlg3ieyyzxxvc&amp;dl=1">people_data_large.csv</a>
+):</p>
+<ul class="simple">
+<li><p>Load the dataset with <code class="docutils literal notranslate"><span class="pre">pandas.read_csv()</span></code> and inspect its shape, columns, and first few rows.</p></li>
+<li><p>Clean the data by replacing invalid entries (<code class="docutils literal notranslate"><span class="pre">&quot;-&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;unknown&quot;</span></code>, negative values) with <code class="docutils literal notranslate"><span class="pre">NaN</span></code>, converting types, and imputing or dropping missing values.</p></li>
+<li><p>Encode categorical variables (<code class="docutils literal notranslate"><span class="pre">city</span></code>, <code class="docutils literal notranslate"><span class="pre">has_car</span></code>, etc.) using label encoding and one-hot encoding (<code class="docutils literal notranslate"><span class="pre">pd.factorize</span></code>, <code class="docutils literal notranslate"><span class="pre">pd.get_dummies</span></code>).</p></li>
+<li><p>Create derived features such as <code class="docutils literal notranslate"><span class="pre">income_per_age</span></code>, <code class="docutils literal notranslate"><span class="pre">is_senior</span></code> (age &gt; 60), and <code class="docutils literal notranslate"><span class="pre">log_income</span></code>, and optionally scale or normalize numerical variables.</p></li>
+<li><p>Compute correlations and visualize relationships with histograms, scatter/hexbin plots (<code class="docutils literal notranslate"><span class="pre">age</span></code> vs. <code class="docutils literal notranslate"><span class="pre">income</span></code>), and correlation heatmaps.</p></li>
+</ul>
+</li>
+<li><p>Data concatenation and merging: generate and merge multiple synthetic CSV files:</p>
+<ul class="simple">
+<li><p>Create three small DataFrames (<code class="docutils literal notranslate"><span class="pre">people_part1.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">people_part2.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">people_part3.csv</span></code>) with overlapping but not identical columns (e.g. <code class="docutils literal notranslate"><span class="pre">age</span></code>, <code class="docutils literal notranslate"><span class="pre">income</span></code>, <code class="docutils literal notranslate"><span class="pre">city</span></code>, <code class="docutils literal notranslate"><span class="pre">education</span></code>, <code class="docutils literal notranslate"><span class="pre">has_car</span></code>).</p></li>
+<li><p>Save each DataFrame to disk with <code class="docutils literal notranslate"><span class="pre">to_csv()</span></code>, introducing small differences between them (missing columns, additional rows, or extra features).</p></li>
+<li><p>Load them back using <code class="docutils literal notranslate"><span class="pre">pd.read_csv()</span></code> and inspect column alignment and data consistency.</p></li>
+<li><p>Concatenate them vertically with <code class="docutils literal notranslate"><span class="pre">pd.concat([...],</span> <span class="pre">ignore_index=True)</span></code> and handle missing columns or conflicting types.</p></li>
+<li><p>Clean the merged dataset by filling or dropping <code class="docutils literal notranslate"><span class="pre">NaN</span></code>s and standardizing column names and types.</p></li>
+</ul>
+</li>
+<li><p>Practice feature engineering using a dataset read from a ROOT file with <code class="docutils literal notranslate"><span class="pre">uproot</span></code>:</p>
+<ul class="simple">
+<li><p>Read the ROOT file (<a class="reference external" href="https://www.dropbox.com/scl/fi/138im0euyaof8ie111bg4/example.root?rlkey=egflvhlk6i58n13bhsh2d54zi&amp;dl=1">example.root</a>
+) into a pandas DataFrame and inspect its structure.</p></li>
+<li><p>Compute derived physics features, such as total momentum <code class="docutils literal notranslate"><span class="pre">p</span></code>, transverse mass <code class="docutils literal notranslate"><span class="pre">mt</span></code>, and energy <code class="docutils literal notranslate"><span class="pre">E</span></code>, from the existing kinematic variables.</p></li>
+<li><p>Aggregate data per event using <code class="docutils literal notranslate"><span class="pre">groupby(&quot;event_id&quot;)</span></code>, computing summaries like total and mean <code class="docutils literal notranslate"><span class="pre">pT</span></code>, total charge, and summed energy.</p></li>
+<li><p>Engineer ML-friendly features: normalized components (<code class="docutils literal notranslate"><span class="pre">px/p</span></code>, <code class="docutils literal notranslate"><span class="pre">py/p</span></code>, <code class="docutils literal notranslate"><span class="pre">pz/p</span></code>), transformations (<code class="docutils literal notranslate"><span class="pre">log(pT)</span></code>, <code class="docutils literal notranslate"><span class="pre">|η|</span></code>).</p></li>
+<li><p>Visualize your results using histograms and 2D correlations to check distributions and relationships between engineered quantities.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="exercise">
+<h3>++ Exercise<a class="headerlink" href="#exercise" title="Permalink to this heading">#</a></h3>
+<p>You are given a large synthetic dataset, <a class="reference external" href="https://www.dropbox.com/scl/fi/978fvanm97etvopuep5wd/transactions_large.csv?rlkey=vazbdqpjjatwg8bz0f6bc1xhp&amp;dl=1">transactions_large.csv</a>, containing ~10 million financial transactions with the following columns:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>   - `user_id` (int): unique user identifier  
+   - `timestamp` (datetime): simulated transaction time  
+   - `region` (str): user region (`Europe`, `Asia`, `America`, `Africa`, `Oceania`)  
+   - `category` (str): purchase category (`electronics`, `clothing`, `groceries`, `sports`, `entertainment`)  
+   - `amount` (float): transaction amount in euros  
+   - `is_fraud` (bool): simulated fraud flag (~2% of cases)
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Load the dataset using a scalable data engine:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">Dask</span></code>: <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">dask.dataframe</span> <span class="pre">as</span> <span class="pre">dd;</span> <span class="pre">df</span> <span class="pre">=</span> <span class="pre">dd.read_csv(&quot;transactions_large.csv&quot;)</span></code></p></li>
+<li><p>or <code class="docutils literal notranslate"><span class="pre">Polars</span></code>: <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">polars</span> <span class="pre">as</span> <span class="pre">pl;</span> <span class="pre">df</span> <span class="pre">=</span> <span class="pre">pl.read_csv(&quot;transactions_large.csv&quot;)</span></code></p></li>
+<li><p>or <code class="docutils literal notranslate"><span class="pre">PySpark</span></code>: <code class="docutils literal notranslate"><span class="pre">spark.read.csv(&quot;transactions_large.csv&quot;,</span> <span class="pre">header=True,</span> <span class="pre">inferSchema=True)</span></code></p></li>
+</ul>
+</li>
+<li><p>Compute and visualize:</p>
+<ul>
+<li><p>total number of transactions and total amount per region</p></li>
+<li><p>average and median amount per category</p></li>
+<li><p>percentage of fraudulent transactions overall and per region</p></li>
+</ul>
+</li>
+<li><p>Filter the data to select:</p>
+<ul>
+<li><p>transactions above €1000</p></li>
+<li><p>fraudulent transactions in <code class="docutils literal notranslate"><span class="pre">Europe</span></code> or <code class="docutils literal notranslate"><span class="pre">America</span></code></p></li>
+<li><p>activity in the last simulated month</p></li>
+</ul>
+</li>
+<li><p>Visualize the filtered results using <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> or <code class="docutils literal notranslate"><span class="pre">seaborn</span></code>.</p></li>
+<li><p>Compare the time and memory usage of these operations when executed with pandas vs. your chosen backend (<code class="docutils literal notranslate"><span class="pre">Dask</span></code>, <code class="docutils literal notranslate"><span class="pre">Polars</span></code>, or <code class="docutils literal notranslate"><span class="pre">PySpark</span></code>).</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="numpy_scipy.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Advanced Computational Physics</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="Fourier.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Fourier series</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-about-python-functions-classes-and-symbolic-computing">More about Python: Functions, Classes and Symbolic computing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction-to-pandas">Introduction to Pandas</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#x-cid-vidal"><em>X. Cid Vidal</em></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#usc-october-2025">USC, October 2025</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Introduction to pandas</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-pandas">Why pandas?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pandas-in-physics-and-data-science">pandas in Physics and Data Science</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#further-reading-related-tools">Further reading &amp; related tools</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#series-vs-ndarray">Series vs ndarray</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#series-creation">Series creation</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dataframe-creation">DataFrame creation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#index-types-and-multiindex">Index types and MultiIndex</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dataframe-with-multiindex-columns-and-rows">DataFrame with MultiIndex (columns and rows)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#indexing-selection-slicing">Indexing, selection, slicing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-values-and-avoiding-chained-assignment-pitfalls">Setting values and avoiding chained-assignment pitfalls</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#advanced-selection-query-eval-and-callable-selection">Advanced selection: <code class="docutils literal notranslate"><span class="pre">.query()</span></code>, <code class="docutils literal notranslate"><span class="pre">.eval()</span></code>, and callable selection</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#operations-and-broadcasting">Operations and broadcasting</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#missing-data">Missing data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#grouping-and-aggregation">Grouping and aggregation</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#groupby-mechanics">GroupBy mechanics</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#named-aggregation">Named aggregation</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#apply-map-transform-agg">apply/map/transform/agg</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#merging-joining-concatenation">Merging, joining, concatenation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#concat-stacking-dataframes"><code class="docutils literal notranslate"><span class="pre">concat</span></code>: stacking DataFrames</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reshaping-melt-pivot-pivot-table-stack-unstack">Reshaping: melt, pivot, pivot_table, stack/unstack</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-and-writing-csv-json-pickle-parquet-and-a-note-on-hdf5">Reading and writing: CSV, JSON, pickle, parquet, and a note on HDF5</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#file-format-comparison-tradeoffs">File format comparison: tradeoffs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hdf5-note">HDF5 note</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#parquet-example-fast-columnar-storage">Parquet example (fast columnar storage)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-would-be-as-easy-e-g">Reading would be as easy, e.g.</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#root-files">ROOT files</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization">Visualization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-complete-pipeline-cleaning-and-validating-a-dataset">A complete pipeline: cleaning and validating a dataset</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#convert-age-to-numeric-fill-missing-data">Convert age to numeric, fill missing data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rescaling-features">Rescaling features</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#more-feature-engineering">More feature engineering</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-dataframe-pipelines">Testing DataFrame pipelines</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Visualization</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#performance-tips-and-scaling">Performance tips and scaling</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise">++ Exercise</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Xabier Cid Vidal, J. Ángel Hernando Morata
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

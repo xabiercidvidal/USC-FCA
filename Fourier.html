@@ -1,0 +1,990 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Fourier series &#8212; Física Computacional Avanzada - USC</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" href="_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/clipboard.min.js"></script>
+    <script src="_static/copybutton.js"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="_static/sphinx-thebe.js"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Fourier';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Numerical Methods for PDEs" href="PDEs_notebook.html" />
+    <link rel="prev" title="Advanced Computational Physics" href="pandas.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Física Computacional Avanzada - USC</p>
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="index.html">
+                    Advanced Computational Physics
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Preparing the course</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="setup.html">About the materials of this course</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">More about Python</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="python_intro.html">Introduction</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Functional programming</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="about_functions.html">Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about_list_expressions.html">List comprehensions, iterators and generators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about_testing.html">Decorators and testing</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Object-oriented Python</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="classes_intro.html">Introduction to classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="classes.html">Implementation of classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="classes_inheritance.html">Inheritance, exceptions and testing classes</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Scientific Python</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="concurrency_parallelism.html">Subprocesses, concurrency and parallelism</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sympy.html">Symbolic computing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numpy_scipy.html">NumPy and SciPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pandas.html">Pandas</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Fourier analysis and PDEs</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Fourier series and transforms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PDEs_notebook.html">Numerical Methods for PDEs</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="PDE_Fourier_more_exercises.html">More exercises on PDEs and Fourier</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Shortcuts</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="shortcut_matplotlib1.html">Matplotlib shortcut (1)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shortcut_matplotlib2.html">Matplotlib shortcut (2)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Cookbooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="cookbook_numpy.html">NumPy cookbook</a></li>
+
+
+
+
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="cookbook_pandas.html">Pandas cookbook</a></li>
+
+
+
+
+
+
+
+
+
+
+
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://mybinder.org/v2/gh/xabiercidvidal/USC-FCA/main?urlpath=tree/./Fourier.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch onBinder"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img src="_static/images/logo_binder.svg">
+  </span>
+<span class="btn__text-container">Binder</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/xabiercidvidal/USC-FCA/blob/main/./Fourier.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch onColab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img src="_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+<a href="https://github.com/xabiercidvidal/USC-FCA" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/Fourier.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Fourier series</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-setup-imports-and-plotting-defaults">Quick setup — imports and plotting defaults</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#continuous-fourier-series">Continuous Fourier Series</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#periodic-functions">Periodic functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#non-periodic-functions">Non-periodic functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-example">Worked example</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#discrete-fourier-transform-dft">Discrete Fourier Transform (DFT)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inverse-discrete-fourier-transform">Inverse Discrete Fourier Transform</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fast-fourier-transform-fft">Fast Fourier Transform (FFT)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#power-spectrum">Power Spectrum</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Worked example</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="fourier-series">
+<h1>Fourier series<a class="headerlink" href="#fourier-series" title="Permalink to this heading">#</a></h1>
+<section id="quick-setup-imports-and-plotting-defaults">
+<h2>Quick setup — imports and plotting defaults<a class="headerlink" href="#quick-setup-imports-and-plotting-defaults" title="Permalink to this heading">#</a></h2>
+<p>Run this cell first</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">animation</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTML</span><span class="p">,</span> <span class="n">display</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">'figure.figsize'</span><span class="p">:</span> <span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="mi">4</span><span class="p">),</span> <span class="s1">'image.cmap'</span><span class="p">:</span> <span class="s1">'viridis'</span><span class="p">})</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.integrate</span><span class="w"> </span><span class="kn">import</span> <span class="n">quad</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="continuous-fourier-series">
+<h2>Continuous Fourier Series<a class="headerlink" href="#continuous-fourier-series" title="Permalink to this heading">#</a></h2>
+<section id="periodic-functions">
+<h3>Periodic functions<a class="headerlink" href="#periodic-functions" title="Permalink to this heading">#</a></h3>
+<p>Let <span class="math notranslate nohighlight">\(f(t)\)</span> be an arbitrary periodic function with period <span class="math notranslate nohighlight">\(T\)</span>, that is, <span class="math notranslate nohighlight">\(f(t) = f(t+T)\)</span>.</p>
+<p>In this case, <span class="math notranslate nohighlight">\(f(t)\)</span> can be represented by an infinite series of sinusoids with harmonically related frequencies:</p>
+<p><span class="math notranslate nohighlight">\(f(t) \approx \frac{a_0}{2} + \sum_{k=1}^{\infty} \left[ a_k \cos\left(\frac{2\pi k}{T}t\right) + b_k \sin\left(\frac{2\pi k}{T}t\right) \right]\)</span></p>
+<p>where <span class="math notranslate nohighlight">\(\omega_0 = 2\pi/T\)</span> is called the fundamental frequency, and its multiples <span class="math notranslate nohighlight">\(2\omega_0, 3\omega_0, \dots\)</span> are called harmonics.
+Fourier series express <span class="math notranslate nohighlight">\(f(t)\)</span> as a linear combination of the basis functions: <span class="math notranslate nohighlight">\(1, \cos(\omega_0 t), \sin(\omega_0 t), \cos(2\omega_0 t), \sin(2\omega_0 t), \dots\)</span></p>
+<p>The coefficients above are calculated as:</p>
+<p><span class="math notranslate nohighlight">\(a_0 = \frac{2}{T} \int_{-T/2}^{T/2} f(t)\,dt\)</span></p>
+<p><span class="math notranslate nohighlight">\(a_k = \frac{2}{T} \int_{-T/2}^{T/2} f(t)\cos\left(\frac{2\pi k}{T}t\right)\,dt\)</span></p>
+<p><span class="math notranslate nohighlight">\(b_k = \frac{2}{T} \int_{-T/2}^{T/2} f(t)\sin\left(\frac{2\pi k}{T}t\right)\,dt\)</span></p>
+<p>The Fourier expansion can be written as</p>
+<p><span class="math notranslate nohighlight">\(f(t) \approx a_0 + \sum_{k=1}^{\infty} \left[ c_k \cos\left(\frac{2\pi k}{T}t + \theta_k\right) \right]\)</span></p>
+<p>where the coefficients are related by</p>
+<p><span class="math notranslate nohighlight">\(c_k = \sqrt{a_k^2 + b_k^2}\)</span></p>
+<p><span class="math notranslate nohighlight">\(\theta_k = -\tan^{-1}\left(\frac{b_k}{a_k}\right)\)</span></p>
+<p>Terms <span class="math notranslate nohighlight">\(a_0, a_k,\)</span> and <span class="math notranslate nohighlight">\(b_k\)</span> are integrated between the limits <span class="math notranslate nohighlight">\(0\)</span> and <span class="math notranslate nohighlight">\(T\)</span>. In fact, they should be computed by integrating over any full period. That is, they can be integrated between <span class="math notranslate nohighlight">\(-T/2\)</span> and <span class="math notranslate nohighlight">\(T/2\)</span>, or in general between any <span class="math notranslate nohighlight">\(t_0\)</span> and <span class="math notranslate nohighlight">\(t_0+T\)</span>.</p>
+<p>The coefficients <span class="math notranslate nohighlight">\(a_k\)</span> and <span class="math notranslate nohighlight">\(b_k\)</span> depend on the chosen integration limits, although <span class="math notranslate nohighlight">\(c_k = \sqrt{a_k^2 + b_k^2}\)</span> is constant.</p>
+<p>For symmetric intervals (<span class="math notranslate nohighlight">\(-T/2\)</span> and <span class="math notranslate nohighlight">\(T/2\)</span>,) and odd functions <span class="math notranslate nohighlight">\(a_0=a_k=0\)</span>. For symmetric intervals and even functions <span class="math notranslate nohighlight">\(b_k=0\)</span>.</p>
+<p>In addition to the trigonometric forms, the Fourier series can also be expressed in complex notation:</p>
+<p><span class="math notranslate nohighlight">\(f(t) \approx a_0 + \sum_{k=1}^{\infty} \left[ C_k e^{ik\omega_0 t} + D_k e^{-ik\omega_0 t} \right] = \sum_{n=-\infty}^{\infty} C_n e^{in\omega_0 t}\)</span></p>
+<p>with <span class="math notranslate nohighlight">\(\omega_0 = 2\pi/T\)</span>, where</p>
+<p><span class="math notranslate nohighlight">\(C_k = \tfrac{1}{2}(a_k - ib_k) = \tfrac{2}{T} \int_{-T/2}^{T/2} f(t) e^{-ik\omega_0 t} dt\)</span></p>
+<p><span class="math notranslate nohighlight">\(D_k = \tfrac{1}{2}(a_k + ib_k) = \tfrac{2}{T} \int_{-T/2}^{T/2} f(t) e^{ik\omega_0 t} dt\)</span></p>
+</section>
+<section id="non-periodic-functions">
+<h3>Non-periodic functions<a class="headerlink" href="#non-periodic-functions" title="Permalink to this heading">#</a></h3>
+<p>Suppose we have a non-periodic signal <span class="math notranslate nohighlight">\(f(t)\)</span>, and we want to describe a portion of it with a continuous Fourier series, for example between <span class="math notranslate nohighlight">\(t_a\)</span> and <span class="math notranslate nohighlight">\(t_b\)</span>.</p>
+<p>From <span class="math notranslate nohighlight">\(f(t)\)</span> we construct a periodic signal <span class="math notranslate nohighlight">\(g(t)\)</span> by simply repeating that segment. The period of the new signal is <span class="math notranslate nohighlight">\(T = t_b - t_a\)</span>. The new periodic signal <span class="math notranslate nohighlight">\(g(t)\)</span> can be analyzed with the continuous Fourier series. The results are only valid in the interval <span class="math notranslate nohighlight">\([t_a, t_b]\)</span>.</p>
+<table><tr><td align="center">
+  <img src="./img/fourier_fig2.jpg" alt="fig1" width="500">
+</td></tr></table>
+</section>
+<section id="worked-example">
+<h3>Worked example<a class="headerlink" href="#worked-example" title="Permalink to this heading">#</a></h3>
+<p>Plot <span class="math notranslate nohighlight">\(f(x)=|x|\)</span> for <span class="math notranslate nohighlight">\(x \in [-\pi,\pi]\)</span> and the associated Fourier Series for different number of harmonics, to see when it converges.</p>
+<p>It’s an even function, so <span class="math notranslate nohighlight">\(b_n = 0\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[
+a_0 = \frac{2}{\pi} \int_0^\pi x \, \mathrm{d}x = \frac{x^2}{\pi} \Big|_0^\pi = \pi
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+a_n = \frac{2}{\pi} \int_0^\pi x \, \cos n x \, \mathrm{d}x 
+= \frac{2}{\pi} \left( \frac{x}{n} \sin n x + \frac{1}{n^2} \cos n x\right) \Big|_0^\pi = 2 \frac{ ((-1)^n -1)}{\pi n^2}
+\]</div>
+<p>If <span class="math notranslate nohighlight">\(n\)</span> is even, <span class="math notranslate nohighlight">\(a_n = 0\)</span>, so</p>
+<div class="math notranslate nohighlight">
+\[
+a_k = \frac{-4}{\pi (2k+1)^2}, \; k = 0, 1, 2 \in \mathcal{N}
+\]</div>
+<p>And:</p>
+<div class="math notranslate nohighlight">
+\[
+S(x) = \frac{\pi}{2} - \frac{4}{\pi} \sum_k \frac{1}{(2k+1)^2} \cos (2k+1) x
+\]</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## define the Fourier series as a class with different number of harmonics</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">sx</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">N</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">N</span> <span class="o">=</span> <span class="n">N</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">fun</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">x</span><span class="p">):</span>
+        <span class="n">ss</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">/</span><span class="mi">2</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">N</span><span class="p">):</span>
+            <span class="n">ss</span> <span class="o">=</span> <span class="n">ss</span> <span class="o">+</span> <span class="o">-</span><span class="mi">4</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">((</span><span class="mi">2</span><span class="o">*</span><span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="n">x</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">*</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">))</span>
+        <span class="k">return</span>  <span class="n">ss</span>
+
+<span class="c1">## get a tuple (plot x axis)</span>
+<span class="n">xs</span>   <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="c1">## define the figure</span>
+<span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">gca</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'$x$'</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'f(x)'</span><span class="p">)</span>
+<span class="c1">## finally plot f(x) and some series</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="nb">abs</span><span class="p">(</span><span class="n">xs</span><span class="p">),</span><span class="n">label</span> <span class="o">=</span> <span class="s1">'f(x)=|x|'</span><span class="p">)</span>
+<span class="n">mysx</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">N</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">6</span><span class="p">):</span>
+    <span class="n">mysx</span><span class="p">[</span><span class="n">N</span><span class="p">]</span> <span class="o">=</span> <span class="n">sx</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">mysx</span><span class="p">[</span><span class="n">N</span><span class="p">]</span><span class="o">.</span><span class="n">fun</span><span class="p">(</span><span class="n">xs</span><span class="p">),</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">'S(x),N='</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">N</span><span class="p">))</span>
+<span class="n">a</span><span class="o">=</span><span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/5f45dd8f4c92487651e853b9a836cec4d98c18b3758ac435d875622dfc345c42.png" src="_images/5f45dd8f4c92487651e853b9a836cec4d98c18b3758ac435d875622dfc345c42.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## ALTERNATIVE USING NUMERICAL INTEGRAL</span>
+
+<span class="c1"># Fourier coefficients</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">a0</span><span class="p">():</span>
+    <span class="c1"># def f(x): return abs(x)</span>
+    <span class="n">val</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">quad</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">val</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">an</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="n">val</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">quad</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">n</span><span class="o">*</span><span class="n">x</span><span class="p">),</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">val</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span>
+
+<span class="c1"># Fourier series approximation with N terms</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">fourier_series</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">N</span><span class="p">):</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">a0</span><span class="p">()</span><span class="o">/</span><span class="mi">2</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+        <span class="n">s</span> <span class="o">+=</span> <span class="n">an</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">n</span><span class="o">*</span><span class="n">x</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">s</span>
+
+<span class="c1"># x grid</span>
+<span class="n">xs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mi">4000</span><span class="p">)</span>
+
+<span class="c1"># plot</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="nb">abs</span><span class="p">(</span><span class="n">xs</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s1">'$f(x)=|x|$'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'black'</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">N</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">10</span><span class="p">):</span>
+    <span class="n">ys</span> <span class="o">=</span> <span class="p">[</span><span class="n">fourier_series</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">N</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">]</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">ys</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">'N=</span><span class="si">{</span><span class="n">N</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'$x$'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'$f(x)$'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/c3084f399d45b762e7aab3baba49f5b5dcf4f167873e33a42f3f8bdc58d4ed24.png" src="_images/c3084f399d45b762e7aab3baba49f5b5dcf4f167873e33a42f3f8bdc58d4ed24.png" />
+</div>
+</div>
+<p><strong>Fourier 1. Exercise 1:</strong> We define a piecewise function <span class="math notranslate nohighlight">\(f(x)\)</span> on the interval <span class="math notranslate nohighlight">\([5,10]\)</span> as follows:</p>
+<p><span class="math notranslate nohighlight">\(f(x) = 
+\begin{cases}
+x - 5,~\mathrm{for}~5 \leq x &lt; 7 \\
+2,~ \mathrm{for}~7 \leq x &lt; 9 \\
+10 - x,~\mathrm{for}~ 9 \leq x &lt; 10
+\end{cases}\)</span></p>
+<p>The function is extended periodically with period <span class="math notranslate nohighlight">\(T=5\)</span>.</p>
+<p>Plot <span class="math notranslate nohighlight">\(f(x)\)</span> and its periodic extension on a larger interval, for example <span class="math notranslate nohighlight">\([-5,15]\)</span>.
+Compute Fourier coefficients, given by:</p>
+<p><span class="math notranslate nohighlight">\(a_0 = \frac{1}{T} \int_{5}^{10} f(x), dx\)</span></p>
+<p><span class="math notranslate nohighlight">\(a_k = \frac{2}{T} \int_{5}^{10} f(x)\cos(k\omega_0 x), dx\)</span></p>
+<p><span class="math notranslate nohighlight">\(b_k = \frac{2}{T} \int_{5}^{10} f(x)\sin(k\omega_0 x), dx\)</span></p>
+<p>Build the partial sums for <span class="math notranslate nohighlight">\(N=5\)</span>, <span class="math notranslate nohighlight">\(N=20\)</span> and <span class="math notranslate nohighlight">\(N=50\)</span></p>
+<p><span class="math notranslate nohighlight">\(S_N(x) = a_0 + \sum_{k=1}^{N} \Big[ a_k \cos(k \omega_0 x) + b_k \sin(k \omega_0 x) \Big]\)</span></p>
+<p>and plot them together with the original function on the interval <span class="math notranslate nohighlight">\([0,15]\)</span>. Compute the Fourier coefficients for up to <span class="math notranslate nohighlight">\(N=50\)</span> terms and plot the decay of <span class="math notranslate nohighlight">\(|a_k|\)</span> and <span class="math notranslate nohighlight">\(|b_k|\)</span> as a function of <span class="math notranslate nohighlight">\(k\)</span>.</p>
+<p><strong>Fourier 1. Exercise 2:</strong> Approximate the wave illustrated in the figure by the continuous Fourier series using the first <span class="math notranslate nohighlight">\(k=8\)</span> terms.</p>
+<table><tr><td align="center">
+  <img src="./img/fourier_fig1.jpg" alt="fig1" width="500">
+</td></tr></table>
+<p><strong>Fourier 1. Exercise 3:</strong> We define the non-periodic function</p>
+<p><span class="math notranslate nohighlight">\(f(t) = t^2\)</span></p>
+<p>Approximate this function in the interval <span class="math notranslate nohighlight">\((t_a=1, t_b=3)\)</span> with the continuous Fourier series using the first <span class="math notranslate nohighlight">\(k=8\)</span> terms.</p>
+</section>
+</section>
+<section id="discrete-fourier-transform-dft">
+<h2>Discrete Fourier Transform (DFT)<a class="headerlink" href="#discrete-fourier-transform-dft" title="Permalink to this heading">#</a></h2>
+<p>Let <span class="math notranslate nohighlight">\(f(t)\)</span> be a continuous function of time. To analyze it with digital tools, we first represent it by a finite set of <span class="math notranslate nohighlight">\(N\)</span> discrete, equally spaced samples:</p>
+<ul class="simple">
+<li><p>The sample points are indexed by <span class="math notranslate nohighlight">\(n = 0, 1, \dots, N-1\)</span>.</p></li>
+<li><p>The sampling interval is <span class="math notranslate nohighlight">\(\Delta t\)</span>, so that <span class="math notranslate nohighlight">\(t_n = n \Delta t\)</span>.</p></li>
+<li><p>The sampled values are <span class="math notranslate nohighlight">\(y_n = f(t_n)\)</span>.</p></li>
+</ul>
+<p>Because the data set is finite, we usually make the assumption that the signal is <strong>periodic</strong> with period <span class="math notranslate nohighlight">\(N \Delta t\)</span>. This assumption ensures that the Fourier expansion is well defined on the discrete samples.</p>
+<p>The Fourier coefficients are obtained by</p>
+<div class="math notranslate nohighlight">
+\[
+F_k = \frac{1}{N} \sum_{n=0}^{N-1} y_n \, e^{-i \frac{2\pi k n}{N}} \quad \text{for } k = 0, 1, \dots, N-1
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(F_k\)</span> represents the amplitude of the frequency component at frequency</p>
+<div class="math notranslate nohighlight">
+\[
+f_k = \frac{k}{N \Delta t}.
+\]</div>
+<p>In many contexts, the DFT is defined without the factor <span class="math notranslate nohighlight">\(1/N\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+C_k = \sum_{n=0}^{N-1} y_n \, e^{-i \frac{2\pi k n}{N}}.
+\]</div>
+<p>The two conventions are related by</p>
+<div class="math notranslate nohighlight">
+\[
+F_k = \frac{C_k}{N}.
+\]</div>
+<p>This distinction is important when comparing formulas across books or software libraries.</p>
+<p>For instance, consider a sequence of <span class="math notranslate nohighlight">\(N = 4\)</span> samples:</p>
+<div class="math notranslate nohighlight">
+\[
+y = [1, \; 0, \; -1, \; 0].
+\]</div>
+<p>We compute the DTF coefficients</p>
+<div class="math notranslate nohighlight">
+\[
+C_k = \sum_{n=0}^{N-1} y_n \, e^{-i \frac{2\pi k n}{N}}, \quad k = 0, 1, 2, 3.
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+C_0 = \sum_{n=0}^{3} y_n \cdot e^{-i \frac{2\pi \cdot 0 \cdot n}{4}}
+= (1)(1) + (0)(1) + (-1)(1) + (0)(1) = 0.
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+C_1 = \sum_{n=0}^{3} y_n \cdot e^{-i \frac{2\pi \cdot 1 \cdot n}{4}}.
+\]</div>
+<ul class="simple">
+<li><p>For <span class="math notranslate nohighlight">\(n=0\)</span>: <span class="math notranslate nohighlight">\((1)(1) = 1\)</span></p></li>
+<li><p>For <span class="math notranslate nohighlight">\(n=1\)</span>: <span class="math notranslate nohighlight">\((0)(e^{-i \pi/2}) = 0\)</span></p></li>
+<li><p>For <span class="math notranslate nohighlight">\(n=2\)</span>: <span class="math notranslate nohighlight">\((-1)(e^{-i \pi}) = (-1)(-1) = 1\)</span></p></li>
+<li><p>For <span class="math notranslate nohighlight">\(n=3\)</span>: <span class="math notranslate nohighlight">\((0)(e^{-i 3\pi/2}) = 0\)</span></p></li>
+</ul>
+<p>So</p>
+<div class="math notranslate nohighlight">
+\[
+C_1 = 1 + 0 + 1 + 0 = 2.
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+C_2 = \sum_{n=0}^{3} y_n \cdot e^{-i \frac{2\pi \cdot 2 \cdot n}{4}}.
+\]</div>
+<ul class="simple">
+<li><p>For <span class="math notranslate nohighlight">\(n=0\)</span>: <span class="math notranslate nohighlight">\((1)(1) = 1\)</span></p></li>
+<li><p>For <span class="math notranslate nohighlight">\(n=1\)</span>: <span class="math notranslate nohighlight">\((0)(e^{-i \pi}) = 0\)</span></p></li>
+<li><p>For <span class="math notranslate nohighlight">\(n=2\)</span>: <span class="math notranslate nohighlight">\((-1)(e^{-i 2\pi}) = (-1)(1) = -1\)</span></p></li>
+<li><p>For <span class="math notranslate nohighlight">\(n=3\)</span>: <span class="math notranslate nohighlight">\((0)(e^{-i 3\pi}) = 0\)</span></p></li>
+</ul>
+<p>So</p>
+<div class="math notranslate nohighlight">
+\[
+C_2 = 1 + 0 - 1 + 0 = 0.
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+C_3 = \sum_{n=0}^{3} y_n \cdot e^{-i \frac{2\pi \cdot 3 \cdot n}{4}}.
+\]</div>
+<ul class="simple">
+<li><p>For <span class="math notranslate nohighlight">\(n=0\)</span>: <span class="math notranslate nohighlight">\((1)(1) = 1\)</span></p></li>
+<li><p>For <span class="math notranslate nohighlight">\(n=1\)</span>: <span class="math notranslate nohighlight">\((0)(e^{-i 3\pi/2}) = 0\)</span></p></li>
+<li><p>For <span class="math notranslate nohighlight">\(n=2\)</span>: <span class="math notranslate nohighlight">\((-1)(e^{-i 3\pi}) = (-1)(-1) = 1\)</span></p></li>
+<li><p>For <span class="math notranslate nohighlight">\(n=3\)</span>: <span class="math notranslate nohighlight">\((0)(e^{-i 9\pi/2}) = 0\)</span></p></li>
+</ul>
+<p>So</p>
+<div class="math notranslate nohighlight">
+\[
+C_3 = 1 + 0 + 1 + 0 = 2.
+\]</div>
+<p>The DFT coefficients are</p>
+<div class="math notranslate nohighlight">
+\[
+C = [\, C_0, C_1, C_2, C_3 \,] = [\, 0, \; 2, \; 0, \; 2 \,].
+\]</div>
+<p>This tells us the sequence <span class="math notranslate nohighlight">\([1, 0, -1, 0]\)</span> has contributions only at frequencies <span class="math notranslate nohighlight">\(k=1\)</span> and <span class="math notranslate nohighlight">\(k=3\)</span> (which is the symmetric negative frequency).</p>
+<section id="inverse-discrete-fourier-transform">
+<h3>Inverse Discrete Fourier Transform<a class="headerlink" href="#inverse-discrete-fourier-transform" title="Permalink to this heading">#</a></h3>
+<p>From the coefficients <span class="math notranslate nohighlight">\(C_k\)</span> we can reconstruct the original signal values <span class="math notranslate nohighlight">\(y_n\)</span> via the <strong>inverse DFT</strong>:</p>
+<div class="math notranslate nohighlight">
+\[
+y_n = \frac{1}{N} \sum_{k=0}^{N-1} C_k \, e^{i \frac{2\pi k n}{N}}.
+\]</div>
+<p>This shows that the DFT is a reversible operation: no information is lost as long as we keep all <span class="math notranslate nohighlight">\(N\)</span> coefficients.</p>
+</section>
+<section id="fast-fourier-transform-fft">
+<h3>Fast Fourier Transform (FFT)<a class="headerlink" href="#fast-fourier-transform-fft" title="Permalink to this heading">#</a></h3>
+<p>Directly computing the DFT requires <span class="math notranslate nohighlight">\(N^2\)</span> operations. For large <span class="math notranslate nohighlight">\(N\)</span>, this becomes computationally expensive.</p>
+<p>The <strong>Fast Fourier Transform (FFT)</strong> is a family of algorithms that computes the same result as the DFT, but with only <span class="math notranslate nohighlight">\(O(N \log N)\)</span> operations. This efficiency gain is enormous and explains why Fourier analysis is practical in modern applications.</p>
+<p>In Python, FFT algorithms are implemented in packages such as <strong>NumPy</strong> (<code class="docutils literal notranslate"><span class="pre">numpy.fft</span></code>) and <strong>SciPy</strong>.</p>
+</section>
+<section id="power-spectrum">
+<h3>Power Spectrum<a class="headerlink" href="#power-spectrum" title="Permalink to this heading">#</a></h3>
+<p>One way to analyze a signal is through its <strong>power spectrum</strong>, which shows how the energy of the signal is distributed among frequencies. The power at frequency <span class="math notranslate nohighlight">\(f_k\)</span> is defined as</p>
+<div class="math notranslate nohighlight">
+\[
+P_k = |F_k|^2.
+\]</div>
+<p>Plotting <span class="math notranslate nohighlight">\(P_k\)</span> versus <span class="math notranslate nohighlight">\(f_k\)</span> reveals the dominant frequency components of the signal.</p>
+<p>Sometimes the <strong>total power</strong> is also written as</p>
+<div class="math notranslate nohighlight">
+\[
+P_{\text{total}} = \sum_{k=0}^{N-1} |F_k|^2,
+\]</div>
+<p>which gives a single number representing the energy content of the entire signal.</p>
+<p>If the chosen sampling window (time interval <span class="math notranslate nohighlight">\(T = N \Delta t\)</span>) does not contain an integer number of oscillation periods of the signal, the frequency components do not align perfectly with the DFT frequency bins.</p>
+<p>As a result, the Fourier transform may show spurious frequencies around the true peak. This effect is called <strong>spectral leakage</strong>.</p>
+<p>To reduce leakage, one can:</p>
+<ul class="simple">
+<li><p>Choose <span class="math notranslate nohighlight">\(T\)</span> so that it contains an integer number of cycles of the signal, if possible.</p></li>
+<li><p>Apply a <strong>window function</strong> (e.g. Hann, Hamming, Blackman) to taper the edges of the data before computing the DFT.</p></li>
+</ul>
+</section>
+<section id="id1">
+<h3>Worked example<a class="headerlink" href="#id1" title="Permalink to this heading">#</a></h3>
+<p>Let us consider a signal composed of the sum of two cosine waves with different frequencies:</p>
+<div class="math notranslate nohighlight">
+\[
+y[n] = \cos\left(\frac{2\pi \cdot 2}{N} n\right) + 0.5 \cos\left(\frac{2\pi \cdot 3}{N} n\right), \quad n = 0, \dots, N-1.
+\]</div>
+<ul class="simple">
+<li><p>The first cosine has frequency bin <span class="math notranslate nohighlight">\(k=2\)</span>.</p></li>
+<li><p>The second cosine has frequency bin <span class="math notranslate nohighlight">\(k=3\)</span> and half the amplitude.</p></li>
+</ul>
+<p>When we compute the DFT, we should see <strong>two peaks</strong> in the spectrum at <span class="math notranslate nohighlight">\(k=2\)</span> and <span class="math notranslate nohighlight">\(k=3\)</span> (and symmetrically at <span class="math notranslate nohighlight">\(k=N-2\)</span> and <span class="math notranslate nohighlight">\(k=N-3\)</span> for the negative frequencies).</p>
+<p>Note: here we wrote the signal as a function of the sample index <span class="math notranslate nohighlight">\(n\)</span>. If we had a real sampling interval <span class="math notranslate nohighlight">\(\Delta t\)</span>, then the corresponding time would be <span class="math notranslate nohighlight">\(t_n = n \Delta t\)</span>, and the argument of the cosine would look like <span class="math notranslate nohighlight">\(2\pi f t_n\)</span>. In this simplified example, <span class="math notranslate nohighlight">\(\Delta t=1\)</span> so the “time axis” is implicit in the index <span class="math notranslate nohighlight">\(n\)</span>.</p>
+<p>This is a realistic situation: real-world signals (audio, vibrations, etc.) often consist of multiple frequency components added together. The DFT helps us identify those components.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="c1"># Number of samples</span>
+<span class="n">N</span> <span class="o">=</span> <span class="mi">32</span>
+<span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+
+<span class="c1"># Construct signal: mixture of two cosines</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">n</span> <span class="o">/</span> <span class="n">N</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">n</span> <span class="o">/</span> <span class="n">N</span><span class="p">)</span>
+
+<span class="c1"># Compute DFT with numpy</span>
+<span class="n">C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fft</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+<span class="n">freqs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>  <span class="c1"># frequency bins</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Plot the time-domain signal</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">stem</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">basefmt</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Time-domain signal y[n]"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"n (sample)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Amplitude"</span><span class="p">)</span>
+
+<span class="c1"># Plot the frequency-domain magnitude</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">stem</span><span class="p">(</span><span class="n">freqs</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">C</span><span class="p">),</span> <span class="n">basefmt</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"DFT magnitude |C_k|"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Frequency bin k"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Magnitude"</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/2f31a082cba6bb5705a6226a2f962bc9dc051b06124e4ed3ba431acdd120f1db.png" src="_images/2f31a082cba6bb5705a6226a2f962bc9dc051b06124e4ed3ba431acdd120f1db.png" />
+</div>
+</div>
+<p><strong>Fourier 2. Exercise 1:</strong> Given the function</p>
+<p><span class="math notranslate nohighlight">\(f(t) = \cos(2\pi f_1 t + \phi) + 0.5 \sin(2\pi f_2 t)\)</span></p>
+<p>compute its discrete Fourier transform using <span class="math notranslate nohighlight">\(N=2000\)</span> samples in the interval <span class="math notranslate nohighlight">\(0 \leq t &lt; 2\)</span> s, with</p>
+<p><span class="math notranslate nohighlight">\(f_1 = 30\)</span> Hz</p>
+<p><span class="math notranslate nohighlight">\(f_2 = 80\)</span> Hz</p>
+<p><span class="math notranslate nohighlight">\(\phi = \pi/4\)</span></p>
+<p>Plot the real part and imaginary part of the Fourier coefficients versus frequency.</p>
+<p>Plot the power spectrum <span class="math notranslate nohighlight">\(P_k = |F_k|^2\)</span> versus frequency.</p>
+<p>Identify the frequencies where the peaks appear and explain how they relate to <span class="math notranslate nohighlight">\(f_1\)</span> and <span class="math notranslate nohighlight">\(f_2\)</span>.</p>
+<p><strong>Fourier 2. Exercise 2:</strong> Given the function</p>
+<p><span class="math notranslate nohighlight">\(f(t) = \cos(2\pi f t)\)</span></p>
+<p>Obtain the discrete Fourier transform using <span class="math notranslate nohighlight">\(N=10000\)</span> samples in the interval <span class="math notranslate nohighlight">\(0 \leq t &lt; 5s\)</span>, with <span class="math notranslate nohighlight">\(f = 250\)</span> Hz. Plot the real part versus frequency.</p>
+<p><strong>Fourier 2. Exercise 3:</strong> Given the function</p>
+<p><span class="math notranslate nohighlight">\(f(t) = \sin(2\pi f_1 t) + 2\cos(2\pi f_2 t)\)</span></p>
+<p>Obtain the discrete Fourier transform using <span class="math notranslate nohighlight">\(N=1000\)</span> samples in the interval <span class="math notranslate nohighlight">\(0 \leq t &lt; 5s\)</span>, with <span class="math notranslate nohighlight">\(f_1 = 10\)</span> Hz and <span class="math notranslate nohighlight">\(f_2 = 50\)</span> Hz. Plot the real part, the imaginary part, and the power versus frequency.</p>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="pandas.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Advanced Computational Physics</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="PDEs_notebook.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Numerical Methods for PDEs</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-setup-imports-and-plotting-defaults">Quick setup — imports and plotting defaults</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#continuous-fourier-series">Continuous Fourier Series</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#periodic-functions">Periodic functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#non-periodic-functions">Non-periodic functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-example">Worked example</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#discrete-fourier-transform-dft">Discrete Fourier Transform (DFT)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inverse-discrete-fourier-transform">Inverse Discrete Fourier Transform</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fast-fourier-transform-fft">Fast Fourier Transform (FFT)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#power-spectrum">Power Spectrum</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Worked example</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Xabier Cid Vidal, J. Ángel Hernando Morata
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
