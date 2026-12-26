@@ -1,0 +1,56 @@
+# Table of contents, following the order of index.ipynb
+# Learn more at https://jupyterbook.org/customize/toc.html
+#
+# Not published yet (not listed in index.ipynb): Fourier.ipynb,
+# PDEs_notebook.ipynb, PDE_Fourier_more_exercises.ipynb
+
+format: jb-book
+root: index
+
+parts:
+  - caption: Preparing the course
+    chapters:
+      - file: setup
+        title: "About the materials of this course"
+  - caption: More about Python
+    chapters:
+      - file: python_intro
+        title: "Introduction"
+  - caption: Functional programming
+    chapters:
+      - file: about_functions
+        title: "Functions"
+      - file: about_list_expressions
+        title: "List comprehensions, iterators and generators"
+      - file: about_testing
+        title: "Decorators and testing"
+  - caption: Object-oriented Python
+    chapters:
+      - file: classes_intro
+        title: "Introduction to classes"
+      - file: classes
+        title: "Implementation of classes"
+      - file: classes_inheritance
+        title: "Inheritance, exceptions and testing classes"
+  - caption: Scientific Python
+    chapters:
+      - file: concurrency_parallelism
+        title: "Subprocesses, concurrency and parallelism"
+      - file: sympy
+        title: "Symbolic computing"
+      - file: numpy_scipy
+        title: "NumPy and SciPy"
+      - file: pandas
+        title: "Pandas"
+  - caption: Shortcuts
+    chapters:
+      - file: shortcut_matplotlib1
+        title: "Matplotlib shortcut (1)"
+      - file: shortcut_matplotlib2
+        title: "Matplotlib shortcut (2)"
+  - caption: Cookbooks
+    chapters:
+      - file: cookbook_numpy
+        title: "NumPy cookbook"
+      - file: cookbook_pandas
+        title: "Pandas cookbook"

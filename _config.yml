@@ -1,0 +1,50 @@
+# Book settings
+# Learn more at https://jupyterbook.org/customize/config.html
+#
+# Built with jupyter-book 0.15.x (same as the other USC course books).
+# The 2.x series is a rewrite on the MyST engine and does not read this file.
+
+title: Física Computacional Avanzada - USC
+author: Xabier Cid Vidal, J. Ángel Hernando Morata
+copyright: USC 2026
+
+# The notebooks are NOT executed when building: the outputs saved in each
+# notebook are shown as they are. Re-run a notebook locally to refresh them.
+execute:
+  execute_notebooks: "off"
+
+# Only the files listed in _toc.yml go into the book.
+only_build_toc_files: true
+
+parse:
+  myst_enable_extensions:
+    - amsmath
+    - colon_fence
+    - dollarmath
+    - html_image
+    - linkify
+    - substitution
+    - tasklist
+  myst_url_schemes: [mailto, http, https]
+  myst_dmath_double_inline: true
+
+repository:
+  url: https://github.com/xabiercidvidal/USC-FCA
+  path_to_book: .
+  branch: main
+
+html:
+  use_issues_button: false
+  use_repository_button: true
+
+sphinx:
+  config:
+    html_show_copyright: false
+    show_authors: false
+    language: en
+
+# Buttons to open each notebook in an executable environment.
+launch_buttons:
+  notebook_interface: "classic"
+  binderhub_url: "https://mybinder.org"
+  colab_url: "https://colab.research.google.com"
