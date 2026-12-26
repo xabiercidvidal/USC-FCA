@@ -8,7 +8,7 @@
 # the book shows the outputs saved in each notebook.
 #
 # Manual fallback, from your own computer:
-#     jupyter-book build . && ghp-import -n -p -f _build/html
+#     jupyter-book build . && cp -r img _build/html/img && ghp-import -n -p -f _build/html
 
 name: Build and publish the book
 
@@ -50,6 +50,9 @@ jobs:
         run: |
           jupyter-book build .
           test -f _build/html/index.html
+          # Some notebooks insert figures with raw <img src="./img/..."> tags,
+          # which jupyter-book does not copy: publish the folder as it is.
+          cp -r img _build/html/img
 
       - name: Publish to gh-pages
         run: |
